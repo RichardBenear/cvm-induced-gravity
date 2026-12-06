@@ -1,5 +1,7 @@
 # Static interactions forecast from a counted lattice vacuum
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24909222.svg)](https://doi.org/10.5281/zenodo.24909222)
+
 This repository holds the paper and the reproducibility material for an induced-gravity test on a lattice, in the
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
@@ -67,6 +69,11 @@ recomputation scripts, and exits non-zero on any mismatch.
 The lapse and metric are prescribed backgrounds on a fixed, labelled lattice. The model shows how such a vacuum
 *responds*, not why local rates exist. Everything is static and weak-field. The full list of limits and recorded
 failures is in the paper's Limits section.
+
+## How to cite
+
+Benear, R. (2026). *Static interactions forecast from a counted lattice vacuum: an induced-gravity test* (v1.0.0).
+Zenodo. https://doi.org/10.5281/zenodo.24909222
 
 ## License
 
