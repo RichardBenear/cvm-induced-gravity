@@ -66,6 +66,21 @@ Section~\ref{sec:limits} lists the limits.
 Every $k$-cell (site, link, plaquette, cube) is assigned a rate: its site's lapse for a site, and for larger cells a
 mean of the lapse at its vertices. We use the geometric mean (rule G) as primary and the arithmetic mean (rule A) as
 an alternative; the choice sets the size of the induced stiffness, not its sign.
+Figure~\ref{fig:schematic} shows the two kinds of source used in Section~\ref{sec:forecast}.
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.495\textwidth]{figures/schematic_planar.pdf}\hfill
+  \includegraphics[width=0.495\textwidth]{figures/schematic_knots.pdf}
+  \caption{The two test geometries (schematic). (a) Planar mass defects: a mass shift $\delta$ on two planes $d$ apart
+  in a periodic $32^3$ lattice, with the lapse $N_x$ varying from plane to plane. The lower panel is the measured
+  plane-integrated charge $q_x$ of one isolated defect at $N = 1$ (rule G, $\delta = 0.03$); it extends beyond the
+  defect plane, with a net charge of $-0.19$. (b) Two bound $B = 1$ Skyrme knots a distance $d$ apart (centre to
+  centre); the shading is a schematic of the active charge density that sources $\delta N = N - 1$, and the arrows
+  mark the lapse-mediated pull that is measured. $Q_a$ is the charge that sources the lapse; $Q_p$ is the charge
+  inferred from the knot's response to an imposed lapse gradient. In both geometries the forecast is built the same
+  way: compute the empty-vacuum response, calibrate each source in isolation, then forecast the pair interaction.}
+  \label{fig:schematic}
+\end{figure}
 
 \paragraph{Counted Dirac--K\"ahler matter.} The matter field is a Dirac--K\"ahler fermion: a set of cochains on the
 lattice with the operator $d + d^\dagger$, which squares to the lattice Laplacian, so no Wilson regulator is needed.
