@@ -98,6 +98,16 @@ In each case the forecast commit is an ancestor of the results commit (`git merg
 | `data/gc98/records/speed_h0.25_C.json` | `results/EX-GC98/records/speed_h0.25_C.json` | `2b32b1ba77aeac80ec2a8e59b1afc612721923bbc31c2aea275321025ec9b9b0` |
 | `data/gc98/records/speed_h0.25_R1.json` | `results/EX-GC98/records/speed_h0.25_R1.json` | `69dbd1b89e4c46944871448afb32e9bcc3fb681c1ea0560a50469681983942bf` |
 | `data/gc98/records/speed_h0.25_R2.json` | `results/EX-GC98/records/speed_h0.25_R2.json` | `a6fc8f770890c2941a724f12265af2135cf8207006dd3eb3191ea0bf7e18ccfa` |
+| `data/tensor/gc108_results.json` | `results/EX-GC108/EX-GC108_results.json` | `ecc400e64c32d17138d3e2e546ed87d07a8c65dce245e69489e5ce8b87387083` |
+| `docs/reviews/GC108_note.md` | `results/EX-GC108/EX-GC108_note.md` | `e60cf2fc04148b27dcb5e03837e366edf6f0f5deffc457dda7fbcbea047bfd9d` |
+| `data/tensor/gc111_results.json` | `results/EX-GC111/EX-GC111_results.json` | `f7f7589d55fd2dcbf6e487124941ee575fae9adfb1dd96b5e2f46c9a20eaef0f` |
+| `docs/reviews/GC111_note.md` | `results/EX-GC111/EX-GC111_note.md` | `7fa4f8ff2570203599366e406267ecbb52f22da6148dae4b5dea1f796c532eef` |
+| `data/tensor/gc112_results.json` | `results/EX-GC112/EX-GC112_results.json` | `4095b1d08aa5b2fa7f4abfcbde7e2d471dc5a9a5ed954a30f6562129c997df42` |
+| `docs/reviews/GC112_note.md` | `results/EX-GC112/EX-GC112_note.md` | `2c641d2bcb00d69e6b8f777bc71ee1176300e4876cbea15fd2b2682b0083d69c` |
+| `data/tensor/gc118_results.json` | `results/EX-GC118/EX-GC118_results.json` | `e222136e2c388e709f0c60217e8606ef5df31e22452d3f97853f5f3d5e3d5ab1` |
+| `docs/reviews/GC118_note.md` | `results/EX-GC118/EX-GC118_note.md` | `c9fe0b56f03c32147bea31a3cfcfdb27d0dfd4c668fdc060280a8b64423299d8` |
+| `data/tensor/gc119_results.json` | `results/EX-GC119/EX-GC119_results.json` | `07ad19283fff854fb986e8dbfac16b3154e2e246290e5a14c86223a74aa8e6c2` |
+| `docs/reviews/GC119_note.md` | `results/EX-GC119/EX-GC119_note.md` | `e204301d4c4026e039423927af418c472eab0f2a2a3a3d8e161d23543de1492e` |
 
 ## Code
 
