@@ -57,16 +57,73 @@ are collected in Section~\ref{sec:limits}.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The counted lattice}\label{sec:lattice}
-% TODO (2.5 pp): five model choices (lattice and rates; rule U; DK matter; extension matter; local normal ordering).
-% Rule U = N^{1+l+d(p-1)} and its tested scope (first-order fermion and gauge terms; Klein-Gordon application fails).
-% Light under the site rule vs the two-cell rule (speed exponent 3.008 / 2.005; bending 2.99-3.12 / 1.98-2.06).
-% Contact counting weight: Eotvos miss -(3-s)E_int/E, zero at 2.9997 counted sites in 2D.
+The CVM is defined by five choices. We state each as an assumption.
 
-% ---------------------------------------------------------------------------------------------------------------
+\begin{enumerate}
+\item \textbf{Lattice and rates.} A fixed hypercubic lattice carries a lapse field $N_x$, the local tick rate. (In the
+  extension of Section~\ref{sec:tensor} it also carries a cell metric.) These are prescribed backgrounds; we compute the
+  vacuum's response to them.
+\item \textbf{Counting rule U.} Every lattice variable is a count on a cell: fermion number on a site, electric flux
+  through a face, magnetic circulation around a plaquette. A term is weighted by
+  \begin{equation}
+    N^{\,1 + \ell + d(p-1)},
+  \end{equation}
+  one factor for the event's tick, one per link crossed ($\ell$), and $d$ for each extra density sharing a cell
+  ($p$ densities in $d$ space dimensions). With proper cell sizes supplying the remaining geometry, this reproduces the
+  covariant lapse weight of the fermion mass, hop, link phase and four- and six-fermion contacts, and of the electric
+  ($E^2 N^{d-1}$) and magnetic ($B^2 N^{5-d}$) energies, in $d = 1, 2, 3$, with no rescaling of fields.
+\item \textbf{Matter, central claim.} Counted Dirac--K\"ahler fermions on cochains. No Wilson term is needed, because
+  $d + d^\dagger$ squares to the lattice Laplacian. Test bodies are planar mass defects and Skyrme knots coupled to the
+  lapse.
+\item \textbf{Matter, extension.} Clifford spinors coupled through a spin connection, with a Pauli--Villars spectrum
+  satisfying ${\rm STr}\,M^{0,2,4} = 0$ and either ${\rm STr}\,M^4\ln M^2 = 0$ or ${\rm STr}\,M^6 = 0$ (Section~\ref{sec:tensor}).
+\item \textbf{Subtraction, central claim.} Local normal ordering: a site's zero-point energy is measured against the
+  vacuum of a uniform lattice running at that site's own rate. It is chosen, not derived.
+\end{enumerate}
+The induced action is read off the vacuum's second-order response to the lapse (and, in the extension, the metric).
+No gravitational action is put in.
+
+\paragraph{Scope of rule U.} The weights above are an algebraic check of the rule against the covariant form, and
+they cover the first-order fermion and gauge terms tested. Applied to a second-order Klein--Gordon scalar in the
+same way, the rule gives a light-cone exponent $N^{3/2}$ and a deflection factor 1.5 instead of 2 (measured 1.513
+and 1.47--1.54). That rules out this application of the rule to scalars, not scalars as such.
+
+\paragraph{Light.} Light provides a dynamical check of the counting. Counting the magnetic energy by the sites a
+plaquette touches weights it $N^4$; light then travels as $N^3$ and bends three times the Newtonian amount (measured
+speed exponent 3.008, bending 2.99--3.12). Counting it as a two-cell coincidence, which is what rule U does, gives
+speed exponent 2.005 and bending 1.98--2.06, the general-relativistic factor of 2. % TODO: Figure 4.
+
+\paragraph{Contacts.} For a body bound by a contact interaction, free fall is universal only if the contact carries
+the right counting weight. In 2D solitary waves, a contact counted over $s$ sites falls with a relative error
+$-(3-s)E_{\rm int}/E$, forecast from flat-lattice energies alone and measured to within 0.04\% for $s = 1, 2, 4$; the
+Eötvös parameter vanishes at $s = 2.9997$. This pins the counting weight of a contact (a $d$-simplex's worth in $d=2$).
+It does not show that a triangle is the only geometry that realises it.
+
 \section{The induced lapse stiffness}\label{sec:stiffness}
-% TODO (2.5 pp): counted Dirac-Kahler vacuum (d + d^dagger squares to the lattice Laplacian, no Wilson term),
-% local normal ordering (chosen, not derived), K_DK = +4.86 with all axial modes positive, 1 - N = Q/(4 pi K r) to 1-2%.
-% Sign controls: minimal Wilson regulator gives an unstable lapse; cube-local Hodge gives negative stiffness.
+Integrating out the counted Dirac--K\"ahler field at fixed $N_x$ and expanding the renormalised vacuum energy to
+second order in $N - 1$ gives a static quadratic form $\frac12\sum_k \Pi(k)\,|\delta N_k|^2$. Its long-wavelength
+coefficient is the lapse stiffness $K$, with $\Pi(k) \simeq K\lambda(k)$ and $\lambda(k)$ the lattice Laplacian
+eigenvalue. A positive $K$ means the static field equation for $N$ is a Poisson equation with the attractive sign, and
+$G = 1/(4\pi K)$ in lattice units. % TODO: state the normalisation of K and of the source term explicitly (App. A).
+
+\emph{Result.} With geometric-mean cell rates, $K_{\rm DK} = +4.859$ at fermion mass 0.2 and $+4.851$ at 0.5, in a
+$32^3$ box. Every axial mode $j = 1$--16 is positive, as is the face-diagonal mode. Using arithmetic-mean cell rates
+instead halves the stiffness ($K_{\rm DK} = 2.471$), and the other lapse ordering lowers it by 4\%; both remain positive.
+So the cell-rate rule sets the size of $G$, but not its sign.
+
+\emph{Local normal ordering.} Without a subtraction, the vacuum also produces a tadpole and a lapse mass term far
+larger than $K$. Local normal ordering removes both by construction, since it is built from uniform $N$. What is
+tested is that the non-uniform response joins the uniform one at long wavelength: the remnant is $4.7\times10^{-6}$ of
+the mass term at $L = 32$ and falls with box size. With it, a smooth localised source gives $1 - N = Q/(4\pi K r)$
+outside the source to within 1--2\% at $r = 6$--10, and a single quantum's lapse charge is $E(1+v^2)$, the
+$T^{00} + T^{ii}$ weight of general relativity.
+
+\emph{The sign is not automatic.} Two controls show that the positive sign is a property of the construction, not of
+counting in general. A Wilson fermion with the minimal, componentwise curved regulator gives $K = -1.85$: the uniform
+lapse is then unstable to long-wave static variations. The sign there depends on how the regulator couples to
+curvature, a lattice version of Sakharov's $\xi R$ ambiguity. And a cube-local Hodge operator, used for metric shear
+rather than the lapse, gives a negative shear stiffness along the lattice axes. The Dirac--K\"ahler construction needs
+no separate regulator, which is why we use it.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Forecast static interactions}\label{sec:forecast}
