@@ -35,7 +35,7 @@ the subtracted two-derivative response; the unsubtracted response keeps a large 
 \section{Introduction}\label{sec:intro}
 Sakharov proposed that the Einstein--Hilbert action need not be fundamental: the vacuum fluctuations of matter fields
 on a curved background generate it, with Newton's constant set by the matter spectrum and the
-cutoff~\cite{Sakharov1967,Visser2002}. In the continuum the coefficients diverge and the cutoff is supplied by hand.
+cutoff~\cite{Sakharov1967,Adler1982,Visser2002}. In the continuum the coefficients diverge and the cutoff is supplied by hand.
 On a lattice every coefficient is finite, so induced gravity becomes a calculation whose output can be checked
 against measurements made in the same model.
 
@@ -53,7 +53,7 @@ knots (Section~\ref{sec:knots}), and dissimilar knots (Section~\ref{sec:ep}). Th
 we show that failure beside the successes, because it is what motivated the last test.
 
 The model is ours and we call it the Counted-Vacuum Model (CVM). Each matter term is weighted by counting local tick
-rates: a site whose clock runs at rate $N_x$ (the lapse) contributes with a weight fixed by the ticks and crossed
+rates: a site whose clock runs at rate $N_x$ (the lapse~\cite{ADM1962}) contributes with a weight fixed by the ticks and crossed
 links the term involves. The lapse is a prescribed background on a fixed, labelled lattice; we compute how the
 vacuum responds to it, not why local rates exist. Everything is static and weak-field. Section~\ref{sec:tensor}
 describes a separate extension in the tensor sector, with different matter and a stated subtraction; it is not part
@@ -82,7 +82,7 @@ Figure~\ref{fig:schematic} shows the two kinds of source used in Section~\ref{se
   \label{fig:schematic}
 \end{figure}
 
-\paragraph{Counted Dirac--K\"ahler matter.} The matter field is a Dirac--K\"ahler fermion: a set of cochains on the
+\paragraph{Counted Dirac--K\"ahler matter.} The matter field is a Dirac--K\"ahler fermion~\cite{Kahler1962,BecherJoos1982,Rabin1982}: a set of cochains on the
 lattice with the operator $d + d^\dagger$, which squares to the lattice Laplacian, so no Wilson regulator is needed.
 Each coupling from a $k$-cell to a $(k+1)$-cell carries the Hodge weight of the two cells' rates, the lapse enters as a
 factor of the cell rate, and the mass term on a $k$-cell is $(-1)^k m N_c$. The weights follow from a single counting
@@ -108,7 +108,7 @@ With charges in mass units, $G = 1/(4\pi K)$ in lattice units (Appendix~\ref{app
 
 \paragraph{Stiffness.} For the counted Dirac--K\"ahler sea with rule G, $K = +4.859$ at $m = 0.2$ in a $32^3$ box,
 and every axial mode $j = 1$--16 is positive, as is the face-diagonal mode. Rule A halves it ($K = 2.471$) and the
-other lapse ordering lowers it by 4\%; both stay positive. The sign is not automatic: a Wilson fermion with the
+other lapse ordering lowers it by 4\%; both stay positive. The sign is not automatic: a Wilson fermion~\cite{Wilson1974} with the
 minimal componentwise curved regulator gives a negative stiffness ($-1.85$), so the uniform lapse is unstable, and the
 sign there depends on how the regulator meets curvature, a lattice form of Sakharov's $\xi R$ ambiguity.
 
@@ -170,7 +170,7 @@ only axial modes, so the test says nothing about the three-dimensional fall-off.
 \end{figure}
 
 \subsection{Bound knots: slope, and the amplitude miss}\label{sec:knots}
-Next the sources are bound bodies: two $B = 1$ Skyrme knots at rest, on a lattice of spacing $h$, minimally coupled
+Next the sources are bound bodies: two $B = 1$ Skyrme~\cite{Skyrme1962} knots at rest, on a lattice of spacing $h$, minimally coupled
 to the counted lapse. The knot is a reference model of extended, self-bound matter, not part of the CVM. Each knot
 sources the lapse through its active charge $q = \partial E/\partial N$, which for a static body is $\rho + 3p$ and
 equals $1.064\,E$ at $h = 0.2$.
@@ -222,7 +222,7 @@ runs.
 
 \emph{Result.} The measured ratio is 0.98110 against a forecast of 0.98122 at $h = 0.2$ ($-0.013\%$), and 0.98974
 against 0.98991 at $h = 0.15$ ($-0.017\%$) (Fig.~\ref{fig:ep}). The imbalance shrinks by a factor 0.543 between the
-two spacings, inside the band forecast from the exponent. The inertial mass equals Laue's $E + \int T_{xx}$ to 0.1\%
+two spacings, inside the band forecast from the exponent. The inertial mass equals Laue's~\cite{Laue1911} $E + \int T_{xx}$ to 0.1\%
 at $h = 0.1$, and the response to stress approaches the stress the body sources ($\Sigma = 0.866 \to 0.970$).
 
 \emph{What this test distinguishes.} It validates the passive-charge account prospectively, but for a ratio. Any
@@ -262,7 +262,7 @@ $2K_+/K_N = 0.2490$ at $q \to 0$ and lightest mass $\mu = 0.05$, speed ratios 0.
 forms carry the Weyl coefficient $-56$ instead of the Dirac value $+24$.
 
 \emph{Spinor Pauli--Villars spectrum.} Clifford spinors coupled through a spin connection restore the Weyl coefficient
-($+23.6$ measured) but leave uncancelled lattice-scale terms. These are cancelled by heavy spinor Pauli--Villars fields
+($+23.6$ measured) but leave uncancelled lattice-scale terms. These are cancelled by heavy spinor Pauli--Villars~\cite{PauliVillars1949} fields
 chosen so that ${\rm STr}\,M^{0,2,4} = 0$, with no bosonic forms; the regulator fields have negative norm by
 construction. Supertrace balance and the subtraction are separate choices. With the further condition
 ${\rm STr}\,M^4\ln M^2 = 0$, the subtracted two-derivative response at $q = 0.01$ gives $2K_+/K_N = 0.2500$, inferred
@@ -341,8 +341,8 @@ with the registered tolerance set before the run.
 
 \section*{Acknowledgements}
 The model, the studies and their direction are the author's. Implementation, runs, analysis and first drafts of the
-study notes were done with AI assistance: Claude (Anthropic) for most implementation and analysis, and ChatGPT/Codex
-(OpenAI) for independent reviews and recomputations. All forecasts, records and reviews are archived in the
+study notes were done with AI assistance: Claude (Anthropic) for most implementation and analysis and for
+suggestions, and ChatGPT/Codex (OpenAI) for analysis, suggestions, independent reviews and recomputations. All forecasts, records and reviews are archived in the
 accompanying repositories.
 
 \section*{Data and code availability}
@@ -442,12 +442,32 @@ triangle is the only geometry that realises it.
 % ---------------------------------------------------------------------------------------------------------------
 \section{Entanglement per area}\label{app:entanglement}
 For the spinor Pauli--Villars designs, the induced Newton constant can be compared with the entanglement entropy of
-the lattice vacuum across a plane. With a staggered Hamiltonian for the same spectrum, the ratio of entropy per area
+the lattice vacuum across a plane, in the spirit of the entanglement interpretation of induced gravity~\cite{BKLS1986,Srednicki1993,Jacobson1994,SusskindUglum1994}. With a staggered~\cite{KogutSusskind1975} Hamiltonian for the same spectrum, the ratio of entropy per area
 to $1/(4G)$ differs from unity by $+3.7\%$ and $-1.6\%$ for the two $M^4\ln M^2$ designs, and by $+12.8\%$ for the
 ${\rm STr}\,M^6 = 0$ design, which fails the registered 10\% criterion. The $M^6$ gap falls to 3.1\% at half the mass
 and is attributed, post hoc, to a lattice $m^4\ln m^2$ term in the staggered discretisation. The entanglement
 coefficient per field agrees with the continuum value to 1\%. This is a consistency check of the induced $G$ against
-an independent observable, with a different regulator for the entropy.
+an independent observable, with a different regulator for the entropy (Table~\ref{tab:entanglement}).
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lccccc}
+\toprule
+ & & & \multicolumn{3}{c}{deviation (\%)}\\
+\cmidrule(l){4-6}
+Design & $S/A$ & $4\pi F(0)$ & vs $4\pi F(0)$ & vs cont., $\mu = 0.1$ & vs cont., $\mu = 0.05$\\
+\midrule
+  ${\rm STr}\,M^4\ln M^2 = 0$ & $1.852\times10^{-3}$ & $1.785\times10^{-3}$ & $+3.7$ & $+3.0$ & $-0.4$ \\
+  both conditions & $1.184\times10^{-3}$ & $1.203\times10^{-3}$ & $-1.6$ & $-2.1$ & $-0.4$ \\
+  ${\rm STr}\,M^6 = 0$ & $2.980\times10^{-3}$ & $2.643\times10^{-3}$ & $+12.8$ & $+14.8$ & $+3.1$ \\
+  tuned mixture (post hoc) & $2.448\times10^{-3}$ & $2.238\times10^{-3}$ & $+9.4$ & $+10.3$ & $+1.8$ \\
+\bottomrule
+\end{tabular}
+\caption{Entanglement entropy per unit area $S/A$ of the staggered lattice vacuum across a plane ($\mu = 0.1$),
+against $4\pi F(0) = 1/(4G)$ from the induced stiffness, and against the continuum value
+${\rm STr}\,m^2\ln m^2/(12\pi)$ at two masses. The registered criterion was agreement with $4\pi F(0)$ within 10\%;
+the tuned mixture was not part of the registered test. Read from the scored output of the original study.}
+\label{tab:entanglement}
+\end{table}
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}

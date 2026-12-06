@@ -108,6 +108,8 @@ In each case the forecast commit is an ancestor of the results commit (`git merg
 | `docs/reviews/GC118_note.md` | `results/EX-GC118/EX-GC118_note.md` | `c9fe0b56f03c32147bea31a3cfcfdb27d0dfd4c668fdc060280a8b64423299d8` |
 | `data/tensor/gc119_results.json` | `results/EX-GC119/EX-GC119_results.json` | `07ad19283fff854fb986e8dbfac16b3154e2e246290e5a14c86223a74aa8e6c2` |
 | `docs/reviews/GC119_note.md` | `results/EX-GC119/EX-GC119_note.md` | `e204301d4c4026e039423927af418c472eab0f2a2a3a3d8e161d23543de1492e` |
+| `data/tensor/gc120_results.json` | `results/EX-GC120/EX-GC120_results.json` | `4e794335d5f7e6ba9855eb362c1b822ee40e8823b57091926b7e1bc28beab4f3` |
+| `docs/reviews/GC120_note.md` | `results/EX-GC120/EX-GC120_note.md` | `0ee146f6797807daf3ee6b3b244a6acba29d9ae984603c2a138b2561b0d97fd6` |
 
 ## Code
 
