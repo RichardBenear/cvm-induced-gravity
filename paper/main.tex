@@ -91,7 +91,14 @@ and 1.47--1.54). That rules out this application of the rule to scalars, not sca
 \paragraph{Light.} Light provides a dynamical check of the counting. Counting the magnetic energy by the sites a
 plaquette touches weights it $N^4$; light then travels as $N^3$ and bends three times the Newtonian amount (measured
 speed exponent 3.008, bending 2.99--3.12). Counting it as a two-cell coincidence, which is what rule U does, gives
-speed exponent 2.005 and bending 1.98--2.06, the general-relativistic factor of 2. % TODO: Figure 4.
+speed exponent 2.005 and bending 1.98--2.06, the general-relativistic factor of 2 (Fig.~\ref{fig:light}).
+\begin{figure}[t]
+  \centering\includegraphics[width=\textwidth]{figures/fig4_light.pdf}
+  \caption{Light packets in a static lapse well under three weightings of the Maxwell energy. Left: speed exponent
+  $k$ in $c \propto N^k$ at two lattice spacings. Right: deflection relative to the Newtonian value against impact
+  parameter ($h = 0.125$). The two-cell rule and the covariant weighting coincide. Plotted from the stored records.}
+  \label{fig:light}
+\end{figure}
 
 \paragraph{Contacts.} For a body bound by a contact interaction, free fall is universal only if the contact carries
 the right counting weight. In 2D solitary waves, a contact counted over $s$ sites falls with a relative error
@@ -215,7 +222,7 @@ its inertial mass (from the momentum of a boosted snapshot).
 squeezed--stretched pair, $F_l/F_u$, which differs from 1 because the bodies' passive and active charges differ by
 different amounts. The forecast was committed before the pair runs.
 
-\emph{Result.} The measured ratio is $0.98110$ against a forecast of $0.98122$ at $h=0.2$ ($-0.013\%$), and $0.98974$
+\emph{Result (Fig.~\ref{fig:ep}).} The measured ratio is $0.98110$ against a forecast of $0.98122$ at $h=0.2$ ($-0.013\%$), and $0.98974$
 against $0.98991$ at $h = 0.15$ ($-0.017\%$). The imbalance itself shrinks by a factor 0.543 between the two
 spacings, inside the band forecast from the exponent. The inertial mass equals Laue's $E + \int T_{xx}$ to 0.1\% at
 $h = 0.1$, and the response to stress approaches the stress it sources ($\Sigma = 0.866 \to 0.970$).
@@ -225,14 +232,52 @@ spacings, a power $h^{2.14}$; the stress and inertia gaps fall as $h^{2.18}$--$h
 to zero by construction, so these fits cannot by themselves establish exact equality in the continuum. Fits that
 allow a constant give intercepts between $-0.007$ and $+0.005$. We therefore state the result as: in the tested
 preparations, the gap shrinks approximately as $h^2$.
-% TODO: Figure 3 (dissimilar-pair ratio; gap against h) once the GC96 records are copied.
+\begin{figure}[t]
+  \centering\includegraphics[width=\textwidth]{figures/fig3_ep.pdf}
+  \caption{Left: force ratio between a squeezed (lower) and a stretched (upper) knot, measured (circles) and forecast
+  from the single-body charges before the pair runs (bars). Right: active--passive gap $1 - Q_p/Q_a$ of single knots
+  against lattice spacing, with an $h^2$ guide. Reconstructed by \texttt{reproduce/check\_static.py}.}
+  \label{fig:ep}
+\end{figure}
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Extension: the tensor sector}\label{sec:tensor}
-% TODO (3.5 pp): different matter sector (spinor PV, STr M^{0,2,4} = 0 plus STr M^4 ln M^2 = 0 or STr M^6 = 0) and
-% different response prescription (subtracted). 2K+/K_N = 0.2490 at q -> 0; speeds 0.993-0.995; one G 0.2500 and
-% speed ratios 1.0000 +- 0.0002 (M4ln). Uniform term ~530x the gradient term at q = 0.01, stated beside the headline.
-% Ghost check scope: one polarisation, zero momentum, continued below 2 mu. Figure 5.
+This section is an extension, not part of the central claim. It uses a different matter sector and a different
+prescription for reading the vacuum response. We include it because it shows how far the same counting idea goes
+toward the two-derivative structure of linearised general relativity, and where it stops.
+
+\emph{Set-up.} The lattice now carries a cell metric $g = \exp(h)$ as well as the lapse. The vacuum's second-order
+response to a tensor perturbation of wavevector $q$ is computed in the Euclidean four-dimensional sea, and the
+two-derivative coefficients ($K_+$, $K_\times$ for the two shear polarisations, $K_N$ for the lapse) are read from the
+response after subtracting its value at $q = 0$. In linearised general relativity one Newton constant fixes all of
+them, which requires $2K_+/K_N = 1/4$ and equal speeds for every polarisation and direction.
+
+\emph{Balanced spectra.} A single lattice flavour gives anisotropic, superluminal tensor speeds and the wrong ratio
+(about 0.11). Lattice-scale contributions cancel when the flavours are balanced so that ${\rm STr}\,1 = {\rm STr}\,M^2 =
+{\rm STr}\,M^4 = 0$. With Dirac--K\"ahler fermions balanced against Hodge-coupled bosonic forms, the ratio approaches
+the general-relativistic value as the masses fall: $2K_+/K_N = 0.2490$ at $q \to 0$ and $\mu = 0.05$, with speeds
+0.993--0.995 and the coefficients within 1.5\% of the continuum Sakharov values. That spectrum, however, has a
+negative-norm sector: the Hodge-coupled Grassmann forms carry the Weyl coefficient $-56$ instead of the Dirac value
+$+24$, so the fermions violate spin--statistics.
+
+\emph{Spinor Pauli--Villars spectrum.} Replacing the fermions by Clifford spinors coupled through a spin connection
+fixes the Weyl coefficient ($+23.6$ measured) but leaves uncancelled lattice-scale terms. These are cancelled by heavy
+spinor Pauli--Villars fields chosen so that ${\rm STr}\,M^{0,2,4} = 0$, with no bosonic forms. Adding the condition
+${\rm STr}\,M^4\ln M^2 = 0$ gives, at $q = 0.01$, one Newton constant ($2K_+/K_N = 0.2500$), speed ratios $1.0000 \pm
+0.0002$, and a full gauge-identity residual of 2.1\% and 0.6\% in the two tested channels. The alternative condition
+${\rm STr}\,M^6 = 0$ gives 0.2468 and speeds 0.989--0.992.
+
+\emph{What survives.} These numbers come from the subtracted response. The unsubtracted response keeps a uniform
+lattice tensor term, about 530 times the gradient term at $q = 0.01$ in the $M^4\ln M^2$ design. It is not of the
+covariant cosmological-constant form, which cannot enter the transverse-traceless channel along $g = \exp(h)$; it is a
+non-covariant lattice graviton mass. Its sign differs between the two designs, so a mixture tunes it to zero, at the
+cost of one tuning. A massless raw tensor spectrum is therefore not shown.
+
+\emph{Ghost check.} For the spinor spectrum, the transverse-traceless response was fitted along Euclidean frequency
+and continued below the first pair threshold $2\mu$. No zero with the ghost sign was found, and all six registered
+predictions passed. The check covers one polarisation at zero spatial momentum; it is not a ghost-free propagation
+result (Section~\ref{sec:limits}).
+% TODO: Figure 5 (tensor speeds and 2K+/K_N against mu, uniform term marked) once the records are copied.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
@@ -277,7 +322,7 @@ study notes were done with AI assistance: Claude (Anthropic) for most implementa
 accompanying repositories.
 
 \section*{Data and code availability}
-All numbers in Sections~\ref{sec:planar} and~\ref{sec:knots} are reconstructed from archived run records by
+All numbers in Section~\ref{sec:forecast} are reconstructed from archived run records by
 \texttt{reproduce/check\_static.py} in the accompanying repository; \texttt{PROVENANCE.md} lists the source commit,
 the SHA-256 of every copied file, and the commits showing that each forecast was frozen before its test.
 

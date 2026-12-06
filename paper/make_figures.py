@@ -1,5 +1,5 @@
 """Figures for the paper, computed from committed records only (data/). Run: python paper/make_figures.py
-Writes paper/figures/fig1_planar.pdf/.png and fig2_knots.pdf/.png. Reuses the reconstruction in reproduce/check_static.py."""
+Writes paper/figures/fig1_planar, fig2_knots and fig3_ep (.pdf and .png). Reuses the reconstruction in reproduce/check_static.py."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -66,5 +66,42 @@ def fig2():
     fig.tight_layout(); [fig.savefig(OUT / f'fig2_knots.{e}') for e in ('pdf', 'png')]; plt.close(fig)
 
 
+def fig3():
+    c = C.gc96(); H = np.array(C.HS)
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.8))
+    for i, (h, v) in enumerate(sorted(c['pairs'].items(), key=lambda x: -float(x[0]))):
+        ax[0].plot(i, v['forecast_frozen'], '_', ms=18, mew=1.5, color='#1f4e79', label='frozen forecast' if i == 0 else None)
+        ax[0].plot(i, v['ratio'], 'o', ms=5, mfc='none', color='#c2702b', label='measured' if i == 0 else None)
+        ax[0].annotate(f'{v["dev"]:+.3%}', (i, v['ratio']), textcoords='offset points', xytext=(8, -3), fontsize=7)
+    ax[0].axhline(1, color='k', lw=0.5); ax[0].set_xticks([0, 1], ['h = 0.2', 'h = 0.15']); ax[0].set_xlim(-0.5, 1.6)
+    ax[0].set_ylabel(r'$F_l/F_u$ (squeezed / stretched)'); ax[0].legend(frameon=False, fontsize=7, loc='lower right')
+    for b, (m, col, lab) in {'r': ('o', '#1f4e79', 'relaxed'), 'c': ('s', '#3a8f5c', 'squeezed'), 'd': ('^', '#c2702b', 'stretched')}.items():
+        g = [1 - c['body'][f'{h:g}_{b}']['Qp_Qa'] for h in H]
+        ax[1].plot(H, g, m, ms=4, mfc='none', color=col, label=lab)
+    ax[1].plot(H, c['gap_relaxed'][0] * (H / H[0]) ** 2, 'k--', lw=0.7, label=r'$\propto h^2$')
+    ax[1].set_xscale('log'); ax[1].set_yscale('log'); ax[1].set_xlabel('lattice spacing h')
+    ax[1].set_ylabel(r'$1 - Q_p/Q_a$'); ax[1].legend(frameon=False, fontsize=7)
+    from matplotlib.ticker import ScalarFormatter, NullFormatter
+    ax[1].xaxis.set_major_formatter(ScalarFormatter()); ax[1].xaxis.set_minor_formatter(NullFormatter()); ax[1].set_xticks(list(H))
+    fig.tight_layout(); [fig.savefig(OUT / f'fig3_ep.{e}') for e in ('pdf', 'png')]; plt.close(fig)
+
+
+def fig4():
+    """Light under two counting rules, from the stored speed and bending records (data/gc98)."""
+    D = ROOT / 'data' / 'gc98' / 'records'; J = lambda n: json.loads((D / n).read_text())
+    sty = {'R1': ('s', '#c2702b', 'site rule'), 'R2': ('o', '#1f4e79', 'two-cell rule'), 'C': ('+', 'k', 'covariant')}
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.6), gridspec_kw=dict(width_ratios=[1, 1.4]))
+    for i, (r, (m, col, lab)) in enumerate(sty.items()):
+        k = [J(f'speed_h{h:g}_{r}.json')['k'] for h in (0.25, 0.125)]
+        ax[0].plot([i - 0.1, i + 0.1], k, m, color=col, mfc='none', ms=6)
+        b = [6, 8, 10]; ax[1].plot(b, [J(f'bend_h0.125_{r}_b{x}.json')['ratio'] for x in b], m + '-', color=col, mfc='none',
+                                   ms=6, lw=0.8, label=lab)
+    for y in (2, 3): ax[0].axhline(y, color='0.7', lw=0.5); ax[1].axhline(y, color='0.7', lw=0.5)
+    ax[0].set_xticks([0, 1, 2], [v[2] for v in sty.values()], fontsize=7); ax[0].set_ylabel(r'speed exponent ($c \propto N^k$)')
+    ax[0].set_title('left: h = 0.25, right: h = 0.125', fontsize=7)
+    ax[1].set_xlabel('impact parameter b'); ax[1].set_ylabel('bending / Newtonian'); ax[1].legend(frameon=False, fontsize=7)
+    fig.tight_layout(); [fig.savefig(OUT / f'fig4_light.{e}') for e in ('pdf', 'png')]; plt.close(fig)
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); print('wrote', *sorted(p.name for p in OUT.iterdir()))
+    fig1(); fig2(); fig3(); fig4(); print('wrote', *sorted(p.name for p in OUT.iterdir()))

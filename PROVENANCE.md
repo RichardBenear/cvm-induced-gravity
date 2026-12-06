@@ -16,6 +16,7 @@ The commit history of Model-Gc shows the order:
 |---|---|---|
 | Planar defects (GC92) | `1446996`, 2026-12-03 14:53 UTC, "calibration record frozen before pair runs" | `2fc8fd3`, 15:00 UTC |
 | Bound knots (GC95) | `249e81f`, 2026-12-03 21:21 UTC, "calibration and forecasts frozen (before any pair job)" | `7d4d88c`, 21:44 UTC |
+| Dissimilar knots (GC96) | `7b25942`, 2026-12-03 23:59 UTC, "pair forecast frozen before the pair runs" | `201af05`, 2026-12-04 00:31 UTC |
 
 In each case the forecast commit is an ancestor of the results commit (`git merge-base --is-ancestor`).
 
@@ -52,12 +53,57 @@ In each case the forecast commit is an ancestor of the results commit (`git merg
 | `data/gc95/records/fa20.json` | `results/EX-GC95/records/fa20.json` | `eb99cbef985c9f03cddf4bc014840b65d6ac0a57d9f38d18c5dc84ac0fff715b` |
 | `data/gc95/records/fa28.json` | `results/EX-GC95/records/fa28.json` | `1e55e5e5c764d5403feabbc5469d41a65333721d70557c9a5d75acb05d440863` |
 | `data/gc95/records/floor.json` | `results/EX-GC95/records/floor.json` | `1ae8343554d14c4735deaee551f5e2658c3d48f3343333ac36a46bfbb464fd9c` |
+| `data/gc96/forecast.json` | `results/EX-GC96/EX-GC96_forecast.json` | `53bb67215f21c264319273e789549c1e7c5d1b359daf3064169d96b69431ede1` |
+| `data/gc96/scored_results.json` | `results/EX-GC96/EX-GC96_results.json` | `337d58f94677c590ee05c07ba2d02dcc9996c7d47dc2c5584b597a5af33cd5d0` |
+| `data/gc96/recompute.json` | `results/EX-GC96/EX-GC96_recompute.json` | `dda92332f0923d9c4f0f7426f8a95bc735004b9553810bac6322ce43229aafe0` |
+| `docs/reviews/GC96_note.md` | `results/EX-GC96/EX-GC96_note.md` | `1aa9afdd15c0613c49298224391990219d04fe16f8506f1ca21bc968fabffb65` |
+| `data/gc96/records/pair_h0.15.json` | `results/EX-GC96/records/pair_h0.15.json` | `e7e9ef4e00fbe29eeae52177d3d049795dfa395324d015301cdb09074bc37419` |
+| `data/gc96/records/pair_h0.2.json` | `results/EX-GC96/records/pair_h0.2.json` | `77db7a8b27e454c53772ff237de34fdd02c12e32a1987d0b23251cb940b4c054` |
+| `data/gc96/records/single_h0.12_c.json` | `results/EX-GC96/records/single_h0.12_c.json` | `cbc3bc80edffd4a4b240bde55409fb284613e91e2c9e2fc0350337fcbb114dd6` |
+| `data/gc96/records/single_h0.12_d.json` | `results/EX-GC96/records/single_h0.12_d.json` | `525b412fcb992f6fd35289b9402d5823a7638f7d9c63caa65ea3d168a109a87d` |
+| `data/gc96/records/single_h0.12_r.json` | `results/EX-GC96/records/single_h0.12_r.json` | `3ca0fe0070c8b32d10d8fbbefdcab04537778735367cf8f0649a25a69df7b720` |
+| `data/gc96/records/single_h0.15_c.json` | `results/EX-GC96/records/single_h0.15_c.json` | `177b206e76e17b9bc5182e86af6a61497e2cc53909e5a3e39afa7259e5b0fa40` |
+| `data/gc96/records/single_h0.15_d.json` | `results/EX-GC96/records/single_h0.15_d.json` | `612d0173f75f018723dd606263f38fff37ab1abbc888df0a3db51779e1bb7c25` |
+| `data/gc96/records/single_h0.15_r.json` | `results/EX-GC96/records/single_h0.15_r.json` | `7c380f9462b1f712f591719a7bbfa02add396c1d6a84bfd507986957e28b46b1` |
+| `data/gc96/records/single_h0.1_c.json` | `results/EX-GC96/records/single_h0.1_c.json` | `af8222099af5daa034898849b86120f6b27ae423139e7e730c66daf29eabf753` |
+| `data/gc96/records/single_h0.1_d.json` | `results/EX-GC96/records/single_h0.1_d.json` | `3251351b351286ac5f172fd83be02f80d9f7ce877ac3f9cb2ca4908a984b380a` |
+| `data/gc96/records/single_h0.1_r.json` | `results/EX-GC96/records/single_h0.1_r.json` | `8d13c0fc761485932b253311562b125ea8c73b67347054032ff64c0bbe5ac56f` |
+| `data/gc96/records/single_h0.2_c.json` | `results/EX-GC96/records/single_h0.2_c.json` | `981059b7a51eb42031f389d493f3d121ca42dd2446d18d38b7ff3323e0729cc4` |
+| `data/gc96/records/single_h0.2_d.json` | `results/EX-GC96/records/single_h0.2_d.json` | `57d42db015011712bc5c4ba3dd52ccd77ab593cc4e80cc528c439052fbf31110` |
+| `data/gc96/records/single_h0.2_r.json` | `results/EX-GC96/records/single_h0.2_r.json` | `447763b545fd7672eda2cf71dc844e10134ce941f16e4dab6583d0f9a2d679eb` |
+| `data/gc98/scored_results.json` | `results/EX-GC98/EX-GC98_results.json` | `3ca6f86e0878d9389b98b48ad07390b66052ae748544adce48beb47bd13a99a1` |
+| `data/gc98/recompute.json` | `results/EX-GC98/EX-GC98_recompute.json` | `0be56244149d08e4ffc8443b6c7ba045e10ba017fdc9f65b0ce50c69ece98e16` |
+| `docs/reviews/GC98_note.md` | `results/EX-GC98/EX-GC98_note.md` | `171257e45325795fd850176e53df9336bbcdddaaacae32895a9532ed0d2fbe3e` |
+| `data/gc98/records/bend_h0.125_C_b10.json` | `results/EX-GC98/records/bend_h0.125_C_b10.json` | `9cd8b85403985d2caad2b525d63ed4a3d93e9787e4b75fb39af2c7e4906570d0` |
+| `data/gc98/records/bend_h0.125_C_b6.json` | `results/EX-GC98/records/bend_h0.125_C_b6.json` | `105aa4b95383dd6ceefc17bf89e5e7fdaaee0ed8d56fc3204b5e7a15f1bf8c2a` |
+| `data/gc98/records/bend_h0.125_C_b8.json` | `results/EX-GC98/records/bend_h0.125_C_b8.json` | `736169e4209790f51337b2ba584733caae30c0559be1c37e911ed052f625a362` |
+| `data/gc98/records/bend_h0.125_R1_b10.json` | `results/EX-GC98/records/bend_h0.125_R1_b10.json` | `de0057a54c5984a97dafb1bd7bbbae6fb15547c836fc009eb22ccdea01bd4bee` |
+| `data/gc98/records/bend_h0.125_R1_b6.json` | `results/EX-GC98/records/bend_h0.125_R1_b6.json` | `b141d4e0c159c8097fa8e12189ec23a02cca08ed33825030b2b6f5372b513c2d` |
+| `data/gc98/records/bend_h0.125_R1_b8.json` | `results/EX-GC98/records/bend_h0.125_R1_b8.json` | `440b474f7ce375848d1286ed5dada0e2326b79deb4aa9d12dc86eedd040f3633` |
+| `data/gc98/records/bend_h0.125_R2_b10.json` | `results/EX-GC98/records/bend_h0.125_R2_b10.json` | `233de485475aa4a1ec26c8fddd3f3bfceda56f6831e63c6e4ba5f8d1ea9061eb` |
+| `data/gc98/records/bend_h0.125_R2_b6.json` | `results/EX-GC98/records/bend_h0.125_R2_b6.json` | `a38ec853a4c44c893483116418917dc6374f1f17de2feff73590fafb9f6f5f68` |
+| `data/gc98/records/bend_h0.125_R2_b8.json` | `results/EX-GC98/records/bend_h0.125_R2_b8.json` | `f851b873e0b84a63c7a7cfc99148d3460c1ecdb18bd48ed93eef5edf085511d3` |
+| `data/gc98/records/bend_h0.25_C_b10.json` | `results/EX-GC98/records/bend_h0.25_C_b10.json` | `bebcbb9d0b19d6f0bbe5620121851c7d50362f17e12fa127b3407597525c74dd` |
+| `data/gc98/records/bend_h0.25_C_b6.json` | `results/EX-GC98/records/bend_h0.25_C_b6.json` | `3b2f0da92f627413c97286341909c7fb56406dd886d85d6c9d5122e897dabd42` |
+| `data/gc98/records/bend_h0.25_C_b8.json` | `results/EX-GC98/records/bend_h0.25_C_b8.json` | `7742d435756ea971d848d8c0149c8423879f7060ec4b5a9ad7efc6c25dcd4e38` |
+| `data/gc98/records/bend_h0.25_R1_b10.json` | `results/EX-GC98/records/bend_h0.25_R1_b10.json` | `b8ae2d894bb26bf7b4d4e52ef10260ed70eec8639319ff75840ef270b87c0e47` |
+| `data/gc98/records/bend_h0.25_R1_b6.json` | `results/EX-GC98/records/bend_h0.25_R1_b6.json` | `cd21b2a6ea7419f49a7ff1c05977c03f07626d0cc4256e750d3baef216bf6e07` |
+| `data/gc98/records/bend_h0.25_R1_b8.json` | `results/EX-GC98/records/bend_h0.25_R1_b8.json` | `adaa7fcc55c0888c0f3d28122e54922d1645ec64216a887c00367b326d20c200` |
+| `data/gc98/records/bend_h0.25_R2_b10.json` | `results/EX-GC98/records/bend_h0.25_R2_b10.json` | `d021c3f77b436bd508e1b2ab9140967a78b7591ec8fd2c9c2c7decbb2d845aae` |
+| `data/gc98/records/bend_h0.25_R2_b6.json` | `results/EX-GC98/records/bend_h0.25_R2_b6.json` | `d0c28ad557b2a873704d6da1697fe3021d337cab75262845981c240667c34284` |
+| `data/gc98/records/bend_h0.25_R2_b8.json` | `results/EX-GC98/records/bend_h0.25_R2_b8.json` | `8d9307ff0baf6a78cbffdeb727ccd89ab5b9961357e98c2fa13652b57638e3d8` |
+| `data/gc98/records/speed_h0.125_C.json` | `results/EX-GC98/records/speed_h0.125_C.json` | `d9a60bf24d250e38e3989be5bc8aaeb6d039d4f2b0a908e3eeddeb204a8667a8` |
+| `data/gc98/records/speed_h0.125_R1.json` | `results/EX-GC98/records/speed_h0.125_R1.json` | `b88194d62bfeef4a3994707da725523e05828982faf471899a51ae8c07f5048f` |
+| `data/gc98/records/speed_h0.125_R2.json` | `results/EX-GC98/records/speed_h0.125_R2.json` | `792fcdf37b37bbd436c356e08ff94faf41725bf29d469ab473e440a65e8f6851` |
+| `data/gc98/records/speed_h0.25_C.json` | `results/EX-GC98/records/speed_h0.25_C.json` | `2b32b1ba77aeac80ec2a8e59b1afc612721923bbc31c2aea275321025ec9b9b0` |
+| `data/gc98/records/speed_h0.25_R1.json` | `results/EX-GC98/records/speed_h0.25_R1.json` | `69dbd1b89e4c46944871448afb32e9bcc3fb681c1ea0560a50469681983942bf` |
+| `data/gc98/records/speed_h0.25_R2.json` | `results/EX-GC98/records/speed_h0.25_R2.json` | `a6fc8f770890c2941a724f12265af2135cf8207006dd3eb3191ea0bf7e18ccfa` |
 
 ## Code
 
 `reproduce/check_static.py` and `paper/make_figures.py` are new. They import nothing from Model-Gc. The reconstruction
 in `check_static.py` follows the same method as Model-Gc's separate recomputation scripts
-(`src/exgc92_recompute.py`, `src/exgc95_recompute.py` at the source commit) and is checked against their archived outputs
+(`src/exgc92_recompute.py`, `src/exgc95_recompute.py`, `src/exgc96_recompute.py` at the source commit) and is checked against their archived outputs
 to 1e-12.
 
 The simulation codes that produced the records (Model-Gc `src/exgc90.py`, `exgc91.py`, `exgc92.py`, `exgc95.py`,
