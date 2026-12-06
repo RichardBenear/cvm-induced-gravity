@@ -30,9 +30,30 @@ Einstein--Hilbert stiffness is small in lattice units.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
-% TODO (2 pp): Sakharov induced gravity; why a lattice (finite, countable vacuum); the claim (static interactions
-% forecast with no fit, from the vacuum kernel plus isolated-source measurements) and what is not claimed (dynamics,
-% existence of local rates, ghost freedom beyond the fitted check). Test protocol: forecasts frozen before runs.
+Sakharov proposed that the Einstein--Hilbert action need not be fundamental: the vacuum fluctuations of matter fields
+on a curved background generate it, with Newton's constant set by the spectrum of the matter fields and by the
+cutoff~\cite{Sakharov1967,Visser2002}. In the continuum this is a statement about divergent coefficients, and the
+cutoff has to be supplied by hand. On a lattice the cutoff is built in and every coefficient is finite, so the idea
+becomes a calculation whose outputs can be compared with measurements made in the same model.
+
+This paper carries out that calculation for one specific lattice model, which we call the Counted-Vacuum Model (CVM).
+Its premise is simple. Each matter term is weighted by counting local tick rates: a site whose clock runs at rate
+$N_x$ (the lapse) contributes its terms with a weight fixed by how many ticks and crossed links the term involves.
+The lapse is prescribed, not dynamical. We then ask how the zero-point energy of the counted matter responds to it.
+That response, a stiffness of the lapse, is the induced gravitational action in its static sector.
+
+The central claim is deliberately narrow. \emph{A specified counted Dirac--K\"ahler vacuum predicts the static
+interaction between two sources from an independently computed response kernel and from measurements on each source
+in isolation, with no parameter fitted to the interaction.} We test this in three steps of increasing realism:
+planar mass defects (Section~\ref{sec:planar}), pairs of bound Skyrme knots (Section~\ref{sec:knots}), and pairs of
+dissimilar knots (Section~\ref{sec:ep}). In every step the forecast was committed to a public repository before the
+run that tested it, and we report the one place where a frozen forecast failed beside the places where it held.
+
+We do not claim that the CVM explains why local rates exist; the lapse and metric are backgrounds on a fixed,
+labelled lattice. We do not claim anything about dynamics, radiation or strong fields. Section~\ref{sec:tensor}
+describes a separate extension, with a different matter sector and a stated subtraction, in which the two-derivative
+tensor coefficients come close to linearised general relativity; it is not part of the central claim. The limits
+are collected in Section~\ref{sec:limits}.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The counted lattice}\label{sec:lattice}
@@ -51,8 +72,33 @@ Einstein--Hilbert stiffness is small in lattice units.
 \section{Forecast static interactions}\label{sec:forecast}
 
 \subsection{Planar defects: a held-out forecast}\label{sec:planar}
-% TODO: method (charges calibrated at each strength, frozen; periodic mean-zero Green function from Pi(k));
-% the earlier failure that motivated calibrating at actual strength; results; scope (1D Green function).
+The simplest source is a planar mass defect: a change $\delta$ of the fermion mass (0.2 in lattice units) on one
+lattice plane of a periodic $32^3$ box ($L = 32$ planes of $L_\perp^2 = 32^2$ sites). Two equal defects a distance $d$ apart then interact only through axial (plane-wave) modes of the
+lapse, so the whole problem reduces to a one-dimensional Green function. The test has three parts.
+
+\emph{Calibration.} For each strength $\delta$ and each of two cell-rate rules (geometric mean, G, and arithmetic
+mean, A), we relax the lapse around a single isolated defect and record its charge profile $q_x = \partial E/\partial
+N_x$. Separately, the vacuum kernel $\Pi(k)$ is computed from the empty sea. The forecast is
+\begin{equation}
+  E_N^{\rm pred}(d) = -\sum_{x,y} q_x\, G_{xy}\, q_{y+d}, \qquad
+  G_{xy} = \frac{1}{L L_\perp^2}\sum_{k\neq 0}\frac{\cos\!\big(2\pi k(x-y)/L\big)}{\Pi(k)},
+\end{equation}
+with the $k=0$ mode excluded because the mean lapse is held fixed. These charges and forecasts were committed before
+any pair was run.
+
+\emph{Why the charges are calibrated at the strength used.} An earlier version of this test forecast from the
+weak-limit charge, extrapolated linearly in $\delta$, and failed: the charges are nonlinear in $\delta$ at the 10\%
+level ($Q/\delta = -6.38,\,-6.09,\,-5.82$ at $\delta=0.03,\,0.02,\,0.01$, against $-5.559$ in the limit). The test
+reported here was registered afterwards, on new, weaker strengths, with charges measured at those strengths.
+
+\emph{Result.} With nothing fitted, the forecast matches the interaction energy from exact relaxation of the lapse
+(Fig.~\ref{fig:planar}). Over $d = 4$--16 the worst miss is 0.70\% in energy and 0.75\% in the one-plane force for
+rule G, and 0.57\% and 0.64\% for rule A, at $\delta = 0.03$. The miss shrinks in proportion to $\delta$ (0.75\%,
+0.52\%, 0.27\% in force for rule G), as expected for the next order in the source. The force is attractive at every
+separation. The two rules give interactions differing by a factor 1.965 at $d=16$, against 1.966 from their kernels.
+
+\emph{Scope.} This is the weak-field response to externally imposed defects in one periodic box. It cannot test an
+inverse-square law, and the full kernel and its long-wavelength limit are barely distinguished by it.
 \begin{figure}[t]
   \centering\includegraphics[width=\textwidth]{figures/fig1_planar.pdf}
   \caption{Two equal static planar defects in a periodic box of 32 planes. Top: interaction energy $E_N$ from exact
@@ -64,9 +110,34 @@ Einstein--Hilbert stiffness is small in lattice units.
 \end{figure}
 
 \subsection{Bound knots: slope, and the amplitude miss}\label{sec:knots}
-% TODO: knot charge q = dE/dN; free-space Green function; fields-on minus fields-off force; 12/12 attractive;
-% slope -2.007; axis vs face diagonal 3.4e-4. Registered amplitude test FAILED (4.4% low). Post hoc passive charge
-% 0.9575 Q (h 0.2), 0.9775 Q (h 0.15); with it 0.996-0.999 at d >= 8. Label as retrospective.
+Next we replace the imposed defects with bound bodies: two $B=1$ Skyrme knots at rest, on a lattice of spacing $h$,
+minimally coupled to the counted lapse. The knot is a reference model of extended, self-bound matter, not part of the
+CVM itself. Each knot sources the lapse through its active charge $q = \partial E/\partial N$, which for a static
+body is $\rho + 3p$ and equals $1.064\,E$ at $h = 0.2$.
+
+\emph{Forecast.} The lapse field is obtained from a free-space Green function built from the infinite-lattice
+Poisson Green function scaled by the vacuum stiffness, plus a short-range correction from the full Dirac--K\"ahler
+kernel; there are no periodic images. One unit conversion, between the sea's energy unit and the knot's, has to be
+declared, so the overall coupling $\kappa_0 = 4\pi \times 0.01$ is an input, not a prediction. Everything else, the
+sign, the amplitude at that coupling and the dependence on separation and direction, was forecast from one isolated
+knot's calibrated charge and committed before any pair job.
+
+\emph{Measurement.} The pull is the initial rate of change of a knot's momentum with the lapse field switched on,
+minus the same quantity with it off, so the direct Skyrme interaction cancels exactly.
+
+\emph{Result.} All twelve scored pairs attract (Fig.~\ref{fig:knots}). Along the lattice axis the pull falls as
+$d^{-2.007}$ over $d = 6$--20, and pulls along the axis and the face diagonal agree to $3.4\times10^{-4}$ at matched
+separation. \textbf{The amplitude forecast failed.} The measured pull is 0.953--0.957 of the frozen forecast at every
+$d \ge 8$, on both rays and at both coupling strengths, and 0.969--0.971 at $d=6$, where the two knots' charges
+overlap by about 1\%. The registered amplitude criterion (within 2\% plus the stated uncertainty) is not met.
+
+\emph{A correction found after the data.} The miss does not depend on the coupling strength, so it is not the
+mutual-field effect we had anticipated. A diagnostic run afterwards measured the knot's \emph{passive} charge: the
+force on one knot in a uniform imposed lapse gradient. It is $0.9575$ times the active charge at $h=0.2$ and
+$0.9775$ at $h=0.15$. Dividing the measured pulls by that factor gives 0.996--0.999 at $d \ge 8$. This is a lattice
+mismatch between the charge a body sources and the charge it feels. It is consistent with the data, but it was
+identified retrospectively and shares the force estimator with the pair runs; the next subsection tests it
+prospectively.
 \begin{figure}[t]
   \centering\includegraphics[width=0.5\textwidth]{figures/fig2_knots.pdf}
   \caption{Two rest Skyrme knots in the counted Dirac--K\"ahler vacuum (lattice spacing $h=0.2$). Top: lapse-mediated
@@ -78,9 +149,26 @@ Einstein--Hilbert stiffness is small in lattice units.
 \end{figure}
 
 \subsection{A second prospective test}\label{sec:ep}
-% TODO: active / passive / inertial charges for relaxed, squeezed, stretched knots; dissimilar-pair force ratio
-% forecast to 0.017%; Laue inertia to 0.1%; gap ~ h^2 (h^2.1-2.2) in tested preparations, a fit through zero cannot
-% establish exact continuum equality. Figure 3.
+If the miss of Section~\ref{sec:knots} is an active--passive mismatch, it should be predictable for bodies of
+different internal stress, and it should shrink as the lattice is refined. We prepared relaxed, squeezed and stretched
+knots at $h = 0.2,\,0.15,\,0.12,\,0.1$ and measured, for each body alone, its active charge, its passive charge and
+its inertial mass (from the momentum of a boosted snapshot).
+
+\emph{Forecast.} From the single-body charges alone, we forecast the ratio of the forces on the two members of a
+squeezed--stretched pair, $F_l/F_u$, which differs from 1 because the bodies' passive and active charges differ by
+different amounts. The forecast was committed before the pair runs.
+
+\emph{Result.} The measured ratio is $0.98110$ against a forecast of $0.98122$ at $h=0.2$ ($-0.013\%$), and $0.98974$
+against $0.98991$ at $h = 0.15$ ($-0.017\%$). The imbalance itself shrinks by a factor 0.543 between the two
+spacings, inside the band forecast from the exponent. The inertial mass equals Laue's $E + \int T_{xx}$ to 0.1\% at
+$h = 0.1$, and the response to stress approaches the stress it sources ($\Sigma = 0.866 \to 0.970$).
+
+\emph{The trend with $h$.} The active--passive gap $1 - Q_p/Q_a$ is 0.0424, 0.0224, 0.0140 and 0.0096 at the four
+spacings, a power $h^{2.14}$; the stress and inertia gaps fall as $h^{2.18}$--$h^{2.20}$. A pure power law extrapolates
+to zero by construction, so these fits cannot by themselves establish exact equality in the continuum. Fits that
+allow a constant give intercepts between $-0.007$ and $+0.005$. We therefore state the result as: in the tested
+preparations, the gap shrinks approximately as $h^2$.
+% TODO: Figure 3 (dissimilar-pair ratio; gap against h) once the GC96 records are copied.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Extension: the tensor sector}\label{sec:tensor}
@@ -111,5 +199,5 @@ the SHA-256 of every copied file, and the commits showing that each forecast was
 % TODO (1 p): both M4 ln M^2 designs (+3.7%, -1.6%) and the failed M6 case (+12.8%).
 
 \bibliographystyle{unsrtnat}
-% \bibliography{refs}
+\bibliography{refs}
 \end{document}
