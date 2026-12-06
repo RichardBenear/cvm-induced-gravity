@@ -4,7 +4,8 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear. AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** in preparation. The paper source is a skeleton; the first reproducibility check is complete.
+**Status:** complete draft, reviewed (Codex); a prospective absolute-amplitude test of the knot result is planned
+before publication on Zenodo.
 
 ## The claim, in one paragraph
 
@@ -65,3 +66,7 @@ recomputation scripts, and exits non-zero on any mismatch.
 The lapse and metric are prescribed backgrounds on a fixed, labelled lattice. The model shows how such a vacuum
 *responds*, not why local rates exist. Everything is static and weak-field. The full list of limits and recorded
 failures is in the paper's Limits section.
+
+## License
+
+Code and data: MIT (`LICENSE`). Paper and figures: CC BY 4.0 (`paper/LICENSE.md`).
