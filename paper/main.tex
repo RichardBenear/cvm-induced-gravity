@@ -229,10 +229,42 @@ preparations, the gap shrinks approximately as $h^2$.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Extension: the tensor sector}\label{sec:tensor}
-% TODO (3.5 pp): different matter sector (spinor PV, STr M^{0,2,4} = 0 plus STr M^4 ln M^2 = 0 or STr M^6 = 0) and
-% different response prescription (subtracted). 2K+/K_N = 0.2490 at q -> 0; speeds 0.993-0.995; one G 0.2500 and
-% speed ratios 1.0000 +- 0.0002 (M4ln). Uniform term ~530x the gradient term at q = 0.01, stated beside the headline.
-% Ghost check scope: one polarisation, zero momentum, continued below 2 mu. Figure 5.
+This section is an extension, not part of the central claim. It uses a different matter sector and a different
+prescription for reading the vacuum response. We include it because it shows how far the same counting idea goes
+toward the two-derivative structure of linearised general relativity, and where it stops.
+
+\emph{Set-up.} The lattice now carries a cell metric $g = \exp(h)$ as well as the lapse. The vacuum's second-order
+response to a tensor perturbation of wavevector $q$ is computed in the Euclidean four-dimensional sea, and the
+two-derivative coefficients ($K_+$, $K_\times$ for the two shear polarisations, $K_N$ for the lapse) are read from the
+response after subtracting its value at $q = 0$. In linearised general relativity one Newton constant fixes all of
+them, which requires $2K_+/K_N = 1/4$ and equal speeds for every polarisation and direction.
+
+\emph{Balanced spectra.} A single lattice flavour gives anisotropic, superluminal tensor speeds and the wrong ratio
+(about 0.11). Lattice-scale contributions cancel when the flavours are balanced so that ${\rm STr}\,1 = {\rm STr}\,M^2 =
+{\rm STr}\,M^4 = 0$. With Dirac--K\"ahler fermions balanced against Hodge-coupled bosonic forms, the ratio approaches
+the general-relativistic value as the masses fall: $2K_+/K_N = 0.2490$ at $q \to 0$ and $\mu = 0.05$, with speeds
+0.993--0.995 and the coefficients within 1.5\% of the continuum Sakharov values. That spectrum, however, has a
+negative-norm sector: the Hodge-coupled Grassmann forms carry the Weyl coefficient $-56$ instead of the Dirac value
+$+24$, so the fermions violate spin--statistics.
+
+\emph{Spinor Pauli--Villars spectrum.} Replacing the fermions by Clifford spinors coupled through a spin connection
+fixes the Weyl coefficient ($+23.6$ measured) but leaves uncancelled lattice-scale terms. These are cancelled by heavy
+spinor Pauli--Villars fields chosen so that ${\rm STr}\,M^{0,2,4} = 0$, with no bosonic forms. Adding the condition
+${\rm STr}\,M^4\ln M^2 = 0$ gives, at $q = 0.01$, one Newton constant ($2K_+/K_N = 0.2500$), speed ratios $1.0000 \pm
+0.0002$, and a full gauge-identity residual of 2.1\% and 0.6\% in the two tested channels. The alternative condition
+${\rm STr}\,M^6 = 0$ gives 0.2468 and speeds 0.989--0.992.
+
+\emph{What survives.} These numbers come from the subtracted response. The unsubtracted response keeps a uniform
+lattice tensor term, about 530 times the gradient term at $q = 0.01$ in the $M^4\ln M^2$ design. It is not of the
+covariant cosmological-constant form, which cannot enter the transverse-traceless channel along $g = \exp(h)$; it is a
+non-covariant lattice graviton mass. Its sign differs between the two designs, so a mixture tunes it to zero, at the
+cost of one tuning. A massless raw tensor spectrum is therefore not shown.
+
+\emph{Ghost check.} For the spinor spectrum, the transverse-traceless response was fitted along Euclidean frequency
+and continued below the first pair threshold $2\mu$. No zero with the ghost sign was found, and all six registered
+predictions passed. The check covers one polarisation at zero spatial momentum; it is not a ghost-free propagation
+result (Section~\ref{sec:limits}).
+% TODO: Figure 5 (tensor speeds and 2K+/K_N against mu, uniform term marked) once the records are copied.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
