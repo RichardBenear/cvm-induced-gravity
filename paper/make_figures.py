@@ -46,23 +46,29 @@ def fig1():
 
 def fig2():
     b = C.gc95(); rows = [r for r in b['rows'].values() if r['h'] == 0.2]
+    sc = json.loads((C.D95 / 'scored_results.json').read_text())['rows']
     sty = {('axis', 1.0): ('o', '#1f4e79', r'axis, $\kappa_0$'), ('face', 1.0): ('s', '#3a8f5c', r'face diagonal, $\kappa_0$'),
            ('axis', 0.5): ('^', '#c2702b', r'axis, $\kappa_0/2$')}
-    fig, ax = plt.subplots(2, 1, figsize=(3.4, 4.6), sharex=True, gridspec_kw=dict(height_ratios=[2, 1]))
+    from matplotlib.ticker import ScalarFormatter, NullFormatter
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 3.0))
+    umax = max(r['u_rel'] for t, r in sc.items() if r['h'] == 0.2)
+    ax[1].axhspan(0.98 - umax, 1.02 + umax, color='0.88', lw=0, label='registered tolerance')
     for k, (m, c, lab) in sty.items():
         R = sorted((r for r in rows if (r['ray'], r['kappa']) == k), key=lambda r: r['d'])
         d = np.array([r['d'] for r in R]); ax[0].plot(d, [r['F'] for r in R], m, ms=4, color=c, mfc='none', label=lab)
         ax[0].plot(d, [r['F_pred'] for r in R], '-', lw=0.8, color=c)
-        ax[1].plot(d, [r['ratio'] for r in R], m, ms=4, color=c, mfc='none')
-        ax[1].plot(d, [r['ratio_passive'] for r in R], m, ms=3, color=c, alpha=0.5)
+        ax[1].plot(d, [r['ratio'] for r in R], m, ms=4.5, color=c, mfc='none')
+        ax[1].plot(d, [r['ratio_passive'] for r in R], m, ms=3.5, color=c, alpha=0.55)
     ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_ylabel('pull F (lines: frozen forecast)')
-    ax[0].legend(frameon=False, fontsize=7); ax[0].set_title(f'slope {b["axis_exponent"]:.3f}', fontsize=8)
+    ax[0].set_xlabel('separation d'); ax[0].legend(frameon=False, fontsize=7)
+    ax[0].set_title(f'axial fit: $F \\propto d^{{{b["axis_exponent"]:.3f}}}$', fontsize=8)
     ax[1].axhline(1, color='k', lw=0.5); ax[1].set_ylabel('measured / forecast'); ax[1].set_xlabel('separation d')
-    ax[1].text(0.98, 0.5, 'open: frozen forecast\nfilled: post hoc passive', transform=ax[1].transAxes, fontsize=6.5,
-               ha='right', va='center')
-    from matplotlib.ticker import ScalarFormatter, NullFormatter
-    ax[1].xaxis.set_major_formatter(ScalarFormatter()); ax[1].xaxis.set_minor_formatter(NullFormatter())
-    ax[1].set_xticks([6, 8, 10, 12, 16, 20])
+    ax[1].text(0.97, 0.80, 'filled: / (Q$_p$/Q$_a$), post hoc', transform=ax[1].transAxes, fontsize=6.5, ha='right')
+    ax[1].text(0.97, 0.12, 'open: frozen forecast (failed)', transform=ax[1].transAxes, fontsize=6.5, ha='right')
+    ax[1].legend(frameon=False, fontsize=6.5, loc='upper right')
+    for a in ax:
+        a.set_xscale('log'); a.xaxis.set_major_formatter(ScalarFormatter()); a.xaxis.set_minor_formatter(NullFormatter())
+        a.set_xticks([6, 8, 10, 12, 16, 20])
     fig.tight_layout(); [fig.savefig(OUT / f'fig2_knots.{e}') for e in ('pdf', 'png')]; plt.close(fig)
 
 
