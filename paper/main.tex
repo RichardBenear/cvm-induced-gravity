@@ -4,6 +4,7 @@
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
 \usepackage[numbers,sort&compress]{natbib}
+\usepackage[section]{placeins}
 \hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
 \newcommand{\gc}[2]{\href{https://github.com/RichardBenear/Model-Gc/blob/4f414d065e2999ebe07ff531ecf54c73a0285e14/src/#1}{\texttt{#2}}}
 
@@ -18,19 +19,15 @@
 Can a vacuum response computed without any sources, together with charges measured on isolated sources, predict the
 interaction between two sources with nothing fitted? We test this in the Counted-Vacuum Model (CVM), a lattice model
 in which matter terms are weighted by counting local tick rates (the lapse) and the zero-point response of counted
-Dirac--K\"ahler fermions gives the lapse a positive, attractive stiffness. Each test follows four steps: compute the
-vacuum response, calibrate isolated sources, commit the forecast, and compare with the pair run. For two planar mass
-defects the forecast predicted held-out pair energies to 0.7\% and forces to 0.75\%; this is a strong amplitude test,
-though in this geometry the full response kernel and its long-wavelength limit give nearly the same forecast. For two
-bound Skyrme knots the pull fell as $d^{-2.007}$ along the lattice axis and agreed between the axis and the face
-diagonal, but the frozen amplitude forecast missed by 4.4\%. A mismatch between the charge a knot sources and the
-charge it feels, identified after the data, accounts for the miss. A force-ratio forecast for two dissimilar knots,
-built on that account and committed in advance, then held to 0.017\%. A ratio can hide a shared normalisation, so we
-then froze a forecast of the absolute pull between two knots at a lattice spacing never used for a pair. The measured
-pull came within 0.24\% of it at separation 10 and 0.02\% at separation 8, while the forecast without the correction
-missed by 1.6\% and 1.4\%. As a labelled extension, a spinor
-Pauli--Villars spectrum gives speed ratios and a one-$G$ ratio close to linearised general relativity, inferred from
-the subtracted two-derivative response; the unsubtracted response keeps a large uniform lattice term.
+Dirac--K\"ahler fermions gives the lapse a positive, attractive stiffness. Every forecast was committed before the
+run that tested it. For two planar mass defects the forecast predicted held-out pair energies to 0.7\% and forces to
+0.75\%. For two bound Skyrme knots the pull fell as $d^{-2.007}$, but the first amplitude forecast missed by 4.4\%;
+after the data, we traced the miss to a difference between the charge a knot sources (active) and the charge it feels
+(passive). Forecasts that use both charges then passed two prospective tests: a force ratio between dissimilar knots
+(to 0.017\%), and the absolute pull between two knots at a lattice spacing never used for a pair (to 0.24\% and
+0.02\% at two separations), where the active-only forecast fell outside the 0.75\% tolerance fixed in advance. As a
+labelled extension, a spinor Pauli--Villars spectrum gives tensor-sector ratios close to linearised general
+relativity, read from a subtracted response.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -70,7 +67,7 @@ Every $k$-cell (site, link, plaquette, cube) is assigned a rate: its site's laps
 mean of the lapse at its vertices. We use the geometric mean (rule G) as primary and the arithmetic mean (rule A) as
 an alternative; the choice sets the size of the induced stiffness, not its sign.
 Figure~\ref{fig:schematic} shows the two kinds of source used in Section~\ref{sec:forecast}.
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering
   \includegraphics[width=0.495\textwidth]{figures/schematic_planar.pdf}\hfill
   \includegraphics[width=0.495\textwidth]{figures/schematic_knots.pdf}
@@ -102,8 +99,11 @@ long wavelength.
 \begin{equation}\label{eq:quad}
   E_{\rm ren}[N] = E_0 + \sum_x q_x\,\delta N_x + \tfrac12\sum_{x,y}\delta N_x A_{xy}\,\delta N_y + O(\delta N^3),
 \end{equation}
-where $q_x = \partial E/\partial N_x$ is the charge density of whatever sources are present, and $A$ is the vacuum
-response. In a translation-invariant sea $A$ is diagonal in momentum, with eigenvalues $\Pi(k)$ per lattice site, and
+where $q_x = \partial E/\partial N_x$ is the charge density of whatever sources are present, and $A$ is the
+Hessian. With sources present, a source can also change the Hessian, at the same order in $\delta N$. The forecasts
+in this paper are an approximation: they keep the calibrated linear source term and replace $A$ by the
+\emph{empty-vacuum} response. The pair runs, which relax the full energy, test how well that approximation predicts
+the interaction. In a translation-invariant sea $A$ is diagonal in momentum, with eigenvalues $\Pi(k)$ per lattice site, and
 at long wavelength $\Pi(k) \simeq K \hat k^2$ with $\hat k^2 = \sum_i 4\sin^2(k_i/2)$. In that limit
 Eq.~\eqref{eq:quad} is the energy $\frac K2\int(\nabla N)^2 + \int q\,\delta N$, whose minimum solves $K\nabla^2\delta
 N = q$, so a compact charge $Q$ gives $1 - N = Q/(4\pi K r)$ and two charges attract with energy $-Q_1Q_2/(4\pi K d)$.
@@ -162,7 +162,7 @@ response and the isolated charges. It has little power over the response's momen
 its long-wavelength form $K\hat k^2$ changes the worst force miss (rule G, $\delta = 0.03$) only from 0.745\% to
 0.747\%. Planar sources excite
 only axial modes, so the test says nothing about the three-dimensional fall-off.
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig1_planar.pdf}
   \caption{Two equal static planar defects in a periodic box of 32 planes. Top: interaction energy $E_N$ from exact
   relaxation of the lapse (points) and the forecast frozen before the pair runs (lines), for three held-out strengths
@@ -175,8 +175,9 @@ only axial modes, so the test says nothing about the three-dimensional fall-off.
 \subsection{Bound knots: slope, and the amplitude miss}\label{sec:knots}
 Next the sources are bound bodies: two $B = 1$ Skyrme~\cite{Skyrme1962} knots at rest, on a lattice of spacing $h$, minimally coupled
 to the counted lapse. The knot is a reference model of extended, self-bound matter, not part of the CVM. Each knot
-sources the lapse through its active charge $q = \partial E/\partial N$, which for a static body is $\rho + 3p$ and
-equals $1.064\,E$ at $h = 0.2$.
+sources the lapse through its local charge density $q_x = \partial E/\partial N_x = \rho + \sum_i T_{ii}$ (that is,
+$\rho + 3p$ with $p$ the mean diagonal stress). Its integral, the active charge $Q_a = \sum_x q_x$, equals $1.064\,E$
+at $h = 0.2$.
 
 \emph{Forecast.} The lapse field is obtained from a free-space Green function: the infinite-lattice Poisson Green
 function divided by the vacuum stiffness, plus a short-range correction from the full Dirac--K\"ahler response, with
@@ -201,7 +202,7 @@ force on one knot in a uniform imposed lapse gradient. It is 0.9575 of the activ
 $h = 0.15$. Dividing the measured pulls by that factor gives 0.996--0.999 at $d \ge 8$. This is a lattice mismatch
 between the charge a body sources and the charge it feels. It is consistent with the data but retrospective, and it
 shares the force estimator with the pair runs.
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig2_knots.pdf}
   \caption{Two rest Skyrme knots in the counted Dirac--K\"ahler vacuum ($h = 0.2$). Left: lapse-mediated pull against
   separation for the axis and face diagonal at coupling $\kappa_0$ and the axis at $\kappa_0/2$, with the
@@ -237,7 +238,7 @@ spacings, a power $h^{2.14}$; the stress and inertia gaps fall as $h^{2.18}$--$h
 to zero by construction, so these fits cannot by themselves establish exact equality in the continuum; fits that allow
 a constant give intercepts between $-0.007$ and $+0.005$. In the tested preparations the gap shrinks approximately as
 $h^2$.
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig3_ep.pdf}
   \caption{Left: force ratio between a squeezed (lower) and a stretched (upper) knot, measured (circles) and forecast
   from the single-body charges before the pair runs (bars). Right: active--passive gap $1 - Q_p/Q_a$ of single knots
@@ -260,8 +261,9 @@ same declared coupling rule and the knot's isolated charge. Before the run we fi
 spread of the earlier corrected comparisons, and required the forecast without the correction to fall outside it, so
 that the test could tell the two apart. The forecast and the tolerance were committed before the pair runs.
 
-\emph{Result.} Both separations pass (Table~\ref{tab:abs}). The pull falls as $d^{-2.009}$ between them.
-\begin{table}[h]
+\emph{Result.} Both separations pass (Table~\ref{tab:abs}). The two-point slope between them is $-2.009$; the
+separation sweep of Section~\ref{sec:knots} is the broader test of the fall-off.
+\begin{table}[!htbp]
   \centering
   \begin{tabular}{cccc}
   \hline
@@ -277,8 +279,9 @@ that the test could tell the two apart. The forecast and the tolerance were comm
   \label{tab:abs}
 \end{table}
 
-\emph{What this test distinguishes.} Unlike the ratio, it tests every common factor: the unit conversion, the Green
-function's amplitude and the self-field correction of the charges. It covers one spacing and one preparation. A small
+\emph{What this test distinguishes.} Unlike the ratio, it tests the combined amplitude at the declared coupling: the
+product of the unit conversion, the Green function's amplitude and the charge normalisation. One force measurement
+cannot verify these factors separately. It covers one spacing and one preparation. A small
 residual of about $-0.2\%$ at $d \approx 10$ also appears, after the fact, at $h = 0.2$ and $0.15$; it is inside the
 tolerance and not explained here.
 
@@ -318,7 +321,7 @@ spectrum is not shown.
 \emph{Ghost check.} The transverse-traceless response of the spinor spectrum was fitted along Euclidean frequency and
 continued below the first pair threshold $2\mu$; no zero with the ghost sign was found. The check covers one
 polarisation at zero spatial momentum, so it is not a ghost-free propagation result.
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig5_tensor.pdf}
   \caption{Extension. Left: deviation from 1 of tensor speed ratios inferred from the subtracted two-derivative
   response, for three polarisation--direction channels, for the balanced Dirac--K\"ahler plus Hodge-boson spectrum
@@ -341,12 +344,13 @@ geometry barely probes, or about full three-dimensional isotropy, which two rays
 \paragraph{What the amplitude failure taught.} The knot forecast assumed that the charge a body sources is the charge
 it feels. On the lattice it is not: the two differ by a few per cent at $h = 0.2$, by an amount that depends on the
 body's internal stress and falls roughly as $h^2$. The dissimilar-knot test then predicted the consequence of that
-difference in advance. In general relativity active and passive mass coincide; on this lattice they coincide only
-as the spacing goes to zero, and a forecast has to use both.
+difference in advance. In general relativity active and passive mass coincide. For the tested knot preparations,
+the active--passive gap decreases approximately as $h^2$ over the spacings studied; the continuum value of the gap
+remains unresolved. At finite spacing a forecast has to use both charges.
 
 \paragraph{The absolute amplitude.} The force ratio confirmed the passive-charge account up to a shared
-normalisation; the frozen absolute-pull forecast at $h = 0.12$ then confirmed the normalisation as well, at the 0.75\%
-level set in advance. What remains open is the continuum limit of the active--passive gap, other knot preparations,
+normalisation; the frozen absolute-pull forecast at $h = 0.12$ then verified the combined amplitude at the declared
+coupling, at the 0.75\% level set in advance, for one preparation. What remains open is the continuum limit of the active--passive gap, other knot preparations,
 and moving or time-dependent sources.
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -465,7 +469,7 @@ first-order terms tested.
 as $N^3$ and bends three times the Newtonian amount (measured speed exponent 3.008, bending 2.99--3.12). Counting it
 as a two-cell coincidence, as rule U does, gives speed exponent 2.005 and bending 1.98--2.06, the general-relativistic
 factor of 2 (Fig.~\ref{fig:light}).
-\begin{figure}[t]
+\begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig4_light.pdf}
   \caption{Light packets in a static lapse well under three weightings of the Maxwell energy. Left: speed exponent
   $k$ in $c \propto N^k$ at two lattice spacings. Right: deflection relative to the Newtonian value against impact
@@ -492,7 +496,7 @@ ${\rm STr}\,M^6 = 0$ design, which fails the registered 10\% criterion. The $M^6
 and is attributed, post hoc, to a lattice $m^4\ln m^2$ term in the staggered discretisation. The entanglement
 coefficient per field agrees with the continuum value to 1\%. This is a consistency check of the induced $G$ against
 an independent observable, with a different regulator for the entropy (Table~\ref{tab:entanglement}).
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering\small
 \begin{tabular}{lccccc}
 \toprule
