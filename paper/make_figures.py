@@ -103,5 +103,38 @@ def fig4():
     fig.tight_layout(); [fig.savefig(OUT / f'fig4_light.{e}') for e in ('pdf', 'png')]; plt.close(fig)
 
 
+def fig5():
+    """Extension: tensor speeds and the one-G ratio, read from the scored outputs of the tensor studies (data/tensor)."""
+    D = ROOT / 'data' / 'tensor'; J = lambda n: json.loads((D / f'gc{n}_results.json').read_text())
+    a108, a111, a112, s118, s119 = J(108), J(111), J(112), J(118), J(119)
+    mu = [0.4, 0.2, 0.1, 0.05]
+    dev = {k: [a108['P2']['dev'][m][k] for m in ('0.4', '0.2', '0.1')] + [a111['P2']['dev'][k]] for k in ('111_x', '110_p', '110_x')}
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.8))
+    for k, m in zip(dev, 'os^'):
+        ax[0].plot(mu, dev[k], m + '-', ms=4, lw=0.7, mfc='none', color='#1f4e79', label=f'DK + Hodge bosons, [{k[:3]}] {k[4:]}')
+    sp = {'PV, STr M$^6$=0': (s119['designs']['M6']['speeds'], 'D'), 'PV, STr M$^4$ln M$^2$=0': (s119['designs']['M4ln']['speeds'], '*')}
+    for lab, (v, m) in sp.items():
+        ax[0].plot([0.1] * 3, [max(abs(1 - x), 1e-5) for x in v.values()], m, ms=5, color='#c2702b', mfc='none', label='spinor ' + lab)
+    ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel(r'lightest mass $\mu$'); ax[0].set_ylabel(r'$|1 - c|$')
+    ax[0].legend(frameon=False, fontsize=5.5, loc='lower right')
+    g = [a108['P4']['ratio'][m] for m in ('0.4', '0.2', '0.1')] + [a111['P3']['oneG']]
+    ax[1].plot(mu, g, 'o-', ms=4, lw=0.7, mfc='none', color='#1f4e79', label='DK + Hodge bosons, finite q')
+    ax[1].plot([0.05], [a112['P1']['oneG']], 'o', ms=4, color='#1f4e79', label=r'same, $q \to 0$')
+    pts = [(s118['P4']['A'], 'P', 'spinor PV (STr $M^{0,2,4}$=0)'), (s119['designs']['M6']['oneG'], 'D', 'spinor PV, STr $M^6$=0'),
+           (s119['designs']['M4ln']['oneG'], '*', 'spinor PV, STr $M^4$ln$M^2$=0')]
+    for v, m, lab in pts:
+        ax[1].plot([0.1], [v], m, ms=5, mfc='none', color='#c2702b', label=lab)
+    u = s119['designs']['M4ln']; ratio = u['Pi0'] / (u['F0'] * 0.01 ** 2)
+    ax[1].annotate(f'uniform term = {ratio:.0f}x the\ngradient term at q = 0.01', (0.1, u['oneG']), xytext=(0.16, 0.242),
+                   fontsize=6, arrowprops=dict(arrowstyle='-', lw=0.5))
+    ax[1].axhline(0.25, color='k', lw=0.5); ax[1].set_xscale('log'); ax[1].set_xlabel(r'lightest mass $\mu$')
+    ax[1].set_ylabel(r'$2K_+/K_N$ (GR: 1/4)'); ax[1].legend(frameon=False, fontsize=5.5, loc='lower left')
+    for a in ax:
+        from matplotlib.ticker import ScalarFormatter, NullFormatter
+        a.xaxis.set_major_formatter(ScalarFormatter()); a.xaxis.set_minor_formatter(NullFormatter()); a.set_xticks(mu)
+    fig.tight_layout(); [fig.savefig(OUT / f'fig5_tensor.{e}') for e in ('pdf', 'png')]; plt.close(fig)
+    return ratio
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); print('wrote', *sorted(p.name for p in OUT.iterdir()))
+    fig1(); fig2(); fig3(); fig4(); print('uniform/gradient', fig5()); print('wrote', *sorted(p.name for p in OUT.iterdir()))

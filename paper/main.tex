@@ -277,7 +277,15 @@ cost of one tuning. A massless raw tensor spectrum is therefore not shown.
 and continued below the first pair threshold $2\mu$. No zero with the ghost sign was found, and all six registered
 predictions passed. The check covers one polarisation at zero spatial momentum; it is not a ghost-free propagation
 result (Section~\ref{sec:limits}).
-% TODO: Figure 5 (tensor speeds and 2K+/K_N against mu, uniform term marked) once the records are copied.
+\begin{figure}[t]
+  \centering\includegraphics[width=\textwidth]{figures/fig5_tensor.pdf}
+  \caption{Extension. Left: deviation of tensor speeds from 1 for three polarisation--direction channels, for the
+  balanced Dirac--K\"ahler plus Hodge-boson spectrum against its lightest mass (blue), and for the two spinor
+  Pauli--Villars designs (orange). Right: the one-$G$ ratio $2K_+/K_N$, whose general-relativistic value is 1/4. All
+  values are from the subtracted response; the unsubtracted uniform term of the $M^4\ln M^2$ design is marked.
+  Read from the scored outputs of the original studies.}
+  \label{fig:tensor}
+\end{figure}
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
@@ -329,9 +337,31 @@ the SHA-256 of every copied file, and the commits showing that each forecast was
 % ---------------------------------------------------------------------------------------------------------------
 \appendix
 \section{Lattice formulas and test protocol}\label{app:formulas}
-% TODO (3 pp)
+% TODO: lattice Dirac--Kahler operator and its counted weights; Hodge volumes and cell-rate rules G and A; the
+% quadratic vacuum response and its mapped Brillouin-zone quadrature; the normalisation of K and of the source term.
+
+\paragraph{Test protocol.} Every result in Section~\ref{sec:forecast} follows the same sequence. (i) A plan states
+the predictions, tolerances and the reading of each outcome. (ii) Calibrations on isolated sources and the forecast
+built from them are committed to the research repository before any test run. (iii) The runs are scored by the
+frozen criteria; a failed criterion is reported as failed and not re-scored. (iv) A separate recomputation path,
+which shares only the run records, reproduces every scored number. (v) Most studies were reviewed by an independent
+AI reviewer, whose corrections are kept verbatim in the record. The commit order that shows (ii) is listed in the
+repository's \texttt{PROVENANCE.md}.
+
+\paragraph{Reconstructs and reruns.} The accompanying repository distinguishes two kinds of check. A
+\emph{reconstruction} rebuilds a published number from archived run records in seconds; every number in
+Section~\ref{sec:forecast} has one. A \emph{rerun} repeats the simulation; these will be added per figure, with their
+run times.
+
 \section{Entanglement per area}\label{app:entanglement}
-% TODO (1 p): both M4 ln M^2 designs (+3.7%, -1.6%) and the failed M6 case (+12.8%).
+For the spinor Pauli--Villars designs, the induced Newton constant can be compared with the entanglement entropy of
+the lattice vacuum across a plane. With a staggered Hamiltonian for the same spectrum, the ratio of entropy per area
+to $1/(4G)$ is $+3.7\%$ and $-1.6\%$ from unity for the two $M^4\ln M^2$ designs, and $+12.8\%$ for the ${\rm STr}\,M^6
+= 0$ design, which fails the registered 10\% criterion. The $M^6$ gap falls to 3.1\% at half the mass and is
+attributed to a lattice $m^4\ln m^2$ term in the staggered discretisation; that attribution is post hoc. The
+entanglement coefficient per field agrees with the continuum value to 1\%. We report this as a consistency check of
+the induced $G$ against an independent observable, using a different regulator for the entropy.
+% TODO: copy the entanglement records and add the table.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
