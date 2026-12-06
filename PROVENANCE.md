@@ -16,6 +16,7 @@ The commit history of Model-Gc shows the order:
 |---|---|---|
 | Planar defects (GC92) | `1446996`, 2026-12-03 14:53 UTC, "calibration record frozen before pair runs" | `2fc8fd3`, 15:00 UTC |
 | Bound knots (GC95) | `249e81f`, 2026-12-03 21:21 UTC, "calibration and forecasts frozen (before any pair job)" | `7d4d88c`, 21:44 UTC |
+| Dissimilar knots (GC96) | `7b25942`, 2026-12-03 23:59 UTC, "pair forecast frozen before the pair runs" | `201af05`, 2026-12-04 00:31 UTC |
 
 In each case the forecast commit is an ancestor of the results commit (`git merge-base --is-ancestor`).
 
@@ -52,12 +53,30 @@ In each case the forecast commit is an ancestor of the results commit (`git merg
 | `data/gc95/records/fa20.json` | `results/EX-GC95/records/fa20.json` | `eb99cbef985c9f03cddf4bc014840b65d6ac0a57d9f38d18c5dc84ac0fff715b` |
 | `data/gc95/records/fa28.json` | `results/EX-GC95/records/fa28.json` | `1e55e5e5c764d5403feabbc5469d41a65333721d70557c9a5d75acb05d440863` |
 | `data/gc95/records/floor.json` | `results/EX-GC95/records/floor.json` | `1ae8343554d14c4735deaee551f5e2658c3d48f3343333ac36a46bfbb464fd9c` |
+| `data/gc96/forecast.json` | `results/EX-GC96/EX-GC96_forecast.json` | `53bb67215f21c264319273e789549c1e7c5d1b359daf3064169d96b69431ede1` |
+| `data/gc96/scored_results.json` | `results/EX-GC96/EX-GC96_results.json` | `337d58f94677c590ee05c07ba2d02dcc9996c7d47dc2c5584b597a5af33cd5d0` |
+| `data/gc96/recompute.json` | `results/EX-GC96/EX-GC96_recompute.json` | `dda92332f0923d9c4f0f7426f8a95bc735004b9553810bac6322ce43229aafe0` |
+| `docs/reviews/GC96_note.md` | `results/EX-GC96/EX-GC96_note.md` | `1aa9afdd15c0613c49298224391990219d04fe16f8506f1ca21bc968fabffb65` |
+| `data/gc96/records/pair_h0.15.json` | `results/EX-GC96/records/pair_h0.15.json` | `e7e9ef4e00fbe29eeae52177d3d049795dfa395324d015301cdb09074bc37419` |
+| `data/gc96/records/pair_h0.2.json` | `results/EX-GC96/records/pair_h0.2.json` | `77db7a8b27e454c53772ff237de34fdd02c12e32a1987d0b23251cb940b4c054` |
+| `data/gc96/records/single_h0.12_c.json` | `results/EX-GC96/records/single_h0.12_c.json` | `cbc3bc80edffd4a4b240bde55409fb284613e91e2c9e2fc0350337fcbb114dd6` |
+| `data/gc96/records/single_h0.12_d.json` | `results/EX-GC96/records/single_h0.12_d.json` | `525b412fcb992f6fd35289b9402d5823a7638f7d9c63caa65ea3d168a109a87d` |
+| `data/gc96/records/single_h0.12_r.json` | `results/EX-GC96/records/single_h0.12_r.json` | `3ca0fe0070c8b32d10d8fbbefdcab04537778735367cf8f0649a25a69df7b720` |
+| `data/gc96/records/single_h0.15_c.json` | `results/EX-GC96/records/single_h0.15_c.json` | `177b206e76e17b9bc5182e86af6a61497e2cc53909e5a3e39afa7259e5b0fa40` |
+| `data/gc96/records/single_h0.15_d.json` | `results/EX-GC96/records/single_h0.15_d.json` | `612d0173f75f018723dd606263f38fff37ab1abbc888df0a3db51779e1bb7c25` |
+| `data/gc96/records/single_h0.15_r.json` | `results/EX-GC96/records/single_h0.15_r.json` | `7c380f9462b1f712f591719a7bbfa02add396c1d6a84bfd507986957e28b46b1` |
+| `data/gc96/records/single_h0.1_c.json` | `results/EX-GC96/records/single_h0.1_c.json` | `af8222099af5daa034898849b86120f6b27ae423139e7e730c66daf29eabf753` |
+| `data/gc96/records/single_h0.1_d.json` | `results/EX-GC96/records/single_h0.1_d.json` | `3251351b351286ac5f172fd83be02f80d9f7ce877ac3f9cb2ca4908a984b380a` |
+| `data/gc96/records/single_h0.1_r.json` | `results/EX-GC96/records/single_h0.1_r.json` | `8d13c0fc761485932b253311562b125ea8c73b67347054032ff64c0bbe5ac56f` |
+| `data/gc96/records/single_h0.2_c.json` | `results/EX-GC96/records/single_h0.2_c.json` | `981059b7a51eb42031f389d493f3d121ca42dd2446d18d38b7ff3323e0729cc4` |
+| `data/gc96/records/single_h0.2_d.json` | `results/EX-GC96/records/single_h0.2_d.json` | `57d42db015011712bc5c4ba3dd52ccd77ab593cc4e80cc528c439052fbf31110` |
+| `data/gc96/records/single_h0.2_r.json` | `results/EX-GC96/records/single_h0.2_r.json` | `447763b545fd7672eda2cf71dc844e10134ce941f16e4dab6583d0f9a2d679eb` |
 
 ## Code
 
 `reproduce/check_static.py` and `paper/make_figures.py` are new. They import nothing from Model-Gc. The reconstruction
 in `check_static.py` follows the same method as Model-Gc's separate recomputation scripts
-(`src/exgc92_recompute.py`, `src/exgc95_recompute.py` at the source commit) and is checked against their archived outputs
+(`src/exgc92_recompute.py`, `src/exgc95_recompute.py`, `src/exgc96_recompute.py` at the source commit) and is checked against their archived outputs
 to 1e-12.
 
 The simulation codes that produced the records (Model-Gc `src/exgc90.py`, `exgc91.py`, `exgc92.py`, `exgc95.py`,

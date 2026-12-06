@@ -215,7 +215,7 @@ its inertial mass (from the momentum of a boosted snapshot).
 squeezed--stretched pair, $F_l/F_u$, which differs from 1 because the bodies' passive and active charges differ by
 different amounts. The forecast was committed before the pair runs.
 
-\emph{Result.} The measured ratio is $0.98110$ against a forecast of $0.98122$ at $h=0.2$ ($-0.013\%$), and $0.98974$
+\emph{Result (Fig.~\ref{fig:ep}).} The measured ratio is $0.98110$ against a forecast of $0.98122$ at $h=0.2$ ($-0.013\%$), and $0.98974$
 against $0.98991$ at $h = 0.15$ ($-0.017\%$). The imbalance itself shrinks by a factor 0.543 between the two
 spacings, inside the band forecast from the exponent. The inertial mass equals Laue's $E + \int T_{xx}$ to 0.1\% at
 $h = 0.1$, and the response to stress approaches the stress it sources ($\Sigma = 0.866 \to 0.970$).
@@ -225,7 +225,13 @@ spacings, a power $h^{2.14}$; the stress and inertia gaps fall as $h^{2.18}$--$h
 to zero by construction, so these fits cannot by themselves establish exact equality in the continuum. Fits that
 allow a constant give intercepts between $-0.007$ and $+0.005$. We therefore state the result as: in the tested
 preparations, the gap shrinks approximately as $h^2$.
-% TODO: Figure 3 (dissimilar-pair ratio; gap against h) once the GC96 records are copied.
+\begin{figure}[t]
+  \centering\includegraphics[width=\textwidth]{figures/fig3_ep.pdf}
+  \caption{Left: force ratio between a squeezed (lower) and a stretched (upper) knot, measured (circles) and forecast
+  from the single-body charges before the pair runs (bars). Right: active--passive gap $1 - Q_p/Q_a$ of single knots
+  against lattice spacing, with an $h^2$ guide. Reconstructed by \texttt{reproduce/check\_static.py}.}
+  \label{fig:ep}
+\end{figure}
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Extension: the tensor sector}\label{sec:tensor}
@@ -309,7 +315,7 @@ study notes were done with AI assistance: Claude (Anthropic) for most implementa
 accompanying repositories.
 
 \section*{Data and code availability}
-All numbers in Sections~\ref{sec:planar} and~\ref{sec:knots} are reconstructed from archived run records by
+All numbers in Section~\ref{sec:forecast} are reconstructed from archived run records by
 \texttt{reproduce/check\_static.py} in the accompanying repository; \texttt{PROVENANCE.md} lists the source commit,
 the SHA-256 of every copied file, and the commits showing that each forecast was frozen before its test.
 

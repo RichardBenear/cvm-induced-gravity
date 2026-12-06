@@ -21,7 +21,7 @@ pip install -r requirements.txt
 python reproduce/check_static.py
 ```
 
-This **reconstructs** two published comparisons from the archived run records. It does not rerun any simulation.
+This **reconstructs** three published comparisons from the archived run records. It does not rerun any simulation.
 
 1. **Planar defects.** For two equal, static planar mass defects in one periodic box, the forecast (calibrated
    charges contracted with the vacuum's response kernel) matches exact relaxation of the lapse. The worst miss is 0.70%
@@ -32,6 +32,9 @@ This **reconstructs** two published comparisons from the archived run records. I
    prints that residual for every pair. Beside it, the script shows a correction found *after* the data: the knot
    feels a lapse gradient with a "passive" charge 0.9575 times its "active" charge. Dividing by that factor gives
    0.996–0.999 at separations of 8 or more. The correction is labelled as post hoc wherever it appears.
+3. **Dissimilar knots, forecast after that correction.** The force ratio between a squeezed and a stretched knot was
+   forecast from single-body charges before the pair runs. It matches to 0.013% (h = 0.2) and 0.017% (h = 0.15). The
+   active–passive gap shrinks roughly as h² over h = 0.2 to 0.1.
 
 The script compares its output with `reproduce/expected.json` and with the archived outputs of the original
 recomputation scripts, and exits non-zero on any mismatch.
@@ -44,6 +47,7 @@ recomputation scripts, and exits non-zero on any mismatch.
 | `reproduce/expected.json` | Reference values for the check |
 | `data/gc92/` | Planar-defect test: frozen calibration (kernel, charges, forecast) and run records |
 | `data/gc95/` | Knot-pair test: frozen calibration and forecasts, per-pair records, passive-charge diagnostic |
+| `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
 | `paper/` | LaTeX source (`main.tex`) and `make_figures.py`, which reads committed records only |
 | `PROVENANCE.md` | Source commit and SHA-256 of every copied file, and the freeze-before-run commit order |
