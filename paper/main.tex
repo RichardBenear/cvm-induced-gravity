@@ -25,8 +25,10 @@ though in this geometry the full response kernel and its long-wavelength limit g
 bound Skyrme knots the pull fell as $d^{-2.007}$ along the lattice axis and agreed between the axis and the face
 diagonal, but the frozen amplitude forecast missed by 4.4\%. A mismatch between the charge a knot sources and the
 charge it feels, identified after the data, accounts for the miss. A force-ratio forecast for two dissimilar knots,
-built on that account and committed in advance, then held to 0.017\%. A ratio can hide a shared normalisation, so a
-prospective test of the corrected absolute amplitude is still needed. As a labelled extension, a spinor
+built on that account and committed in advance, then held to 0.017\%. A ratio can hide a shared normalisation, so we
+then froze a forecast of the absolute pull between two knots at a lattice spacing never used for a pair. The measured
+pull came within 0.24\% of it at separation 10 and 0.02\% at separation 8, while the forecast without the correction
+missed by 1.6\% and 1.4\%. As a labelled extension, a spinor
 Pauli--Villars spectrum gives speed ratios and a one-$G$ ratio close to linearised general relativity, inferred from
 the subtracted two-derivative response; the unsubtracted response keeps a large uniform lattice term.
 \end{abstract}
@@ -48,9 +50,10 @@ with no parameter fitted to the interaction?} Every test below follows the same 
 \item combine the two into a forecast and commit it to a public repository;
 \item run the two-source system and compare.
 \end{enumerate}
-We apply this to three systems of increasing difficulty: planar mass defects (Section~\ref{sec:planar}), bound Skyrme
-knots (Section~\ref{sec:knots}), and dissimilar knots (Section~\ref{sec:ep}). The knot amplitude forecast failed, and
-we show that failure beside the successes, because it is what motivated the last test.
+We apply this to planar mass defects (Section~\ref{sec:planar}), bound Skyrme knots (Section~\ref{sec:knots}),
+dissimilar knots (Section~\ref{sec:ep}), and the absolute pull between knots at a new lattice spacing
+(Section~\ref{sec:abs}). The first knot amplitude forecast failed, and we show that failure beside the successes,
+because it is what motivated the last two tests.
 
 The model is ours and we call it the Counted-Vacuum Model (CVM). Each matter term is weighted by counting local tick
 rates: a site whose clock runs at rate $N_x$ (the lapse~\cite{ADM1962}) contributes with a weight fixed by the ticks and crossed
@@ -227,7 +230,7 @@ at $h = 0.1$, and the response to stress approaches the stress the body sources 
 
 \emph{What this test distinguishes.} It validates the passive-charge account prospectively, but for a ratio. Any
 normalisation common to both bodies, such as the unit conversion or the Green function's amplitude, cancels in it.
-The corrected \emph{absolute} amplitude of the knot pull has so far been checked only retrospectively.
+The corrected \emph{absolute} amplitude is tested separately in Section~\ref{sec:abs}.
 
 \emph{The trend with $h$.} The active--passive gap $1 - Q_p/Q_a$ is 0.0424, 0.0224, 0.0140 and 0.0096 at the four
 spacings, a power $h^{2.14}$; the stress and inertia gaps fall as $h^{2.18}$--$h^{2.20}$. A pure power law extrapolates
@@ -241,6 +244,43 @@ $h^2$.
   against lattice spacing, with an $h^2$ guide. Reconstructed by \texttt{reproduce/check\_static.py}.}
   \label{fig:ep}
 \end{figure}
+
+\subsection{Absolute amplitude at a new spacing: a prospective test}\label{sec:abs}
+The passive-charge account was found at $h = 0.2$ and tested prospectively only for a ratio. To test the absolute
+amplitude we chose a lattice spacing, $h = 0.12$, at which no knot pair had been run, and two relaxed knots on the
+lattice axis at separations $d = 10.08$ (primary) and $d = 7.92$.
+
+\emph{Forecast.} On one isolated knot we measured the active charge and the passive charge as in
+Section~\ref{sec:ep}, giving $Q_p/Q_a = 0.98601$. The forecast is
+\begin{equation}
+F_{\rm pred}(d) = \frac{Q_p}{Q_a}\,F_{aa}(d),
+\end{equation}
+where $F_{aa}$ is the active--active forecast of Section~\ref{sec:knots}, computed with the same Green function, the
+same declared coupling rule and the knot's isolated charge. Before the run we fixed a tolerance of 0.75\%, from the
+spread of the earlier corrected comparisons, and required the forecast without the correction to fall outside it, so
+that the test could tell the two apart. The forecast and the tolerance were committed before the pair runs.
+
+\emph{Result.} Both separations pass (Table~\ref{tab:abs}). The pull falls as $d^{-2.009}$ between them.
+\begin{table}[h]
+  \centering
+  \begin{tabular}{cccc}
+  \hline
+  $d$ & $F/F_{\rm pred}$ & $F/F_{aa}$ (no correction) & verdict \\
+  \hline
+  10.08 & 0.99765 ($-0.235\%$) & 0.98369 ($-1.63\%$) & pass \\
+  7.92 & 0.99977 ($-0.023\%$) & 0.98578 ($-1.42\%$) & pass \\
+  \hline
+  \end{tabular}
+  \caption{Absolute pull between two relaxed knots at $h = 0.12$, against the forecast frozen from one isolated knot's
+  active and passive charges, and against the forecast without the passive correction. Tolerance 0.75\%, fixed before
+  the run. Reconstructed by \texttt{reproduce/check\_static.py}.}
+  \label{tab:abs}
+\end{table}
+
+\emph{What this test distinguishes.} Unlike the ratio, it tests every common factor: the unit conversion, the Green
+function's amplitude and the self-field correction of the charges. It covers one spacing and one preparation. A small
+residual of about $-0.2\%$ at $d \approx 10$ also appears, after the fact, at $h = 0.2$ and $0.15$; it is inside the
+tolerance and not explained here.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Extension: the tensor sector}\label{sec:tensor}
@@ -293,7 +333,8 @@ polarisation at zero spatial momentum, so it is not a ghost-free propagation res
 \paragraph{What the static tests establish.} Within the CVM, the vacuum response computed with no sources and charges
 measured on isolated sources predict the static interaction between those sources, with nothing fitted. For planar
 defects the amplitude held to better than 1\% at three held-out strengths and under two cell-rate rules. For bound
-knots the sign, the axial fall-off and the axis--diagonal agreement held. These are statements about the counted
+knots the sign, the axial fall-off and the axis--diagonal agreement held, and, once both the active and the passive
+charge are used, the absolute pull at a new spacing held to 0.24\%. These are statements about the counted
 vacuum's linear response; they are not yet statements about the momentum dependence of the kernel, which the planar
 geometry barely probes, or about full three-dimensional isotropy, which two rays do not establish.
 
@@ -303,10 +344,10 @@ body's internal stress and falls roughly as $h^2$. The dissimilar-knot test then
 difference in advance. In general relativity active and passive mass coincide; on this lattice they coincide only
 as the spacing goes to zero, and a forecast has to use both.
 
-\paragraph{The next decisive test.} The force ratio confirms the passive-charge account up to a shared normalisation.
-The open part is the absolute amplitude. The decisive test is a frozen prediction of the absolute pull between two
-knots from independently measured active and passive charges, at a new lattice spacing or for a new knot preparation,
-with the registered tolerance set before the run.
+\paragraph{The absolute amplitude.} The force ratio confirmed the passive-charge account up to a shared
+normalisation; the frozen absolute-pull forecast at $h = 0.12$ then confirmed the normalisation as well, at the 0.75\%
+level set in advance. What remains open is the continuum limit of the active--passive gap, other knot preparations,
+and moving or time-dependent sources.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
@@ -315,9 +356,10 @@ with the registered tolerance set before the run.
   sectors and different vacuum prescriptions. No single implementation shows all three.
 \item \textbf{The metric is prescribed.} The lapse and metric are backgrounds on a fixed, labelled lattice. The CVM
   computes how a vacuum responds to local rates; it does not explain why local rates exist.
-\item \textbf{The knot amplitude.} The frozen amplitude forecast missed by 4.4\%. Its passive-charge account is
-  retrospective for the absolute amplitude and prospective only for a force ratio; the continuum limit of the gap is a
-  trend in the tested preparations.
+\item \textbf{The knot amplitude.} The first frozen amplitude forecast missed by 4.4\%. Its passive-charge account
+  was found after the data at $h = 0.2$; it was then confirmed prospectively for a force ratio and for the absolute
+  pull at one new spacing ($h = 0.12$, relaxed knots, two separations). The continuum limit of the gap is a trend in
+  the tested preparations.
 \item \textbf{One coupling is declared.} The unit conversion between the sea and the knot sets $\kappa_0$; $G$ in knot
   units is an input, not a prediction.
 \item \textbf{Subtractions.} Local normal ordering is chosen, not derived. The tensor coefficients are read from a
@@ -398,7 +440,9 @@ $\varepsilon = h/(K\kappa_0)$ is declared in advance.
 \gc{exgc92.py}{exgc92.py} (planar test),
 \gc{exgc75.py}{exgc75.py} (Skyrme knot),
 \gc{exgc95.py}{exgc95.py} (knot pairs and, with its gradient-check script, the passive charge), and
-\gc{exgc96.py}{exgc96.py} (dissimilar knots).
+\gc{exgc96.py}{exgc96.py} (dissimilar knots); and, at commit \texttt{b41caaf},
+\href{https://github.com/RichardBenear/Model-Gc/blob/b41caaf/src/exgc123.py}{\texttt{exgc123.py}} (absolute amplitude at
+$h = 0.12$).
 
 \paragraph{Test protocol.} Every result in Section~\ref{sec:forecast} follows the same sequence. (i) A plan states
 the predictions, tolerances and the reading of each outcome. (ii) Calibrations on isolated sources, and the forecast
