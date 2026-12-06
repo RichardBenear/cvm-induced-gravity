@@ -1,0 +1,70 @@
+"""Figures for the paper, computed from committed records only (data/). Run: python paper/make_figures.py
+Writes paper/figures/fig1_planar.pdf/.png and fig2_knots.pdf/.png. Reuses the reconstruction in reproduce/check_static.py."""
+import json, sys
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'reproduce'))
+import check_static as C  # noqa: E402
+
+OUT = ROOT / 'paper' / 'figures'; OUT.mkdir(parents=True, exist_ok=True)
+plt.rcParams.update({'font.size': 9, 'axes.linewidth': 0.7, 'savefig.dpi': 200})
+COL = {'0.03': '#1f4e79', '0.02': '#3a8f5c', '0.01': '#c2702b'}
+
+
+def planar_series(rule):
+    cal = json.loads((C.D92 / 'calibration.json').read_text()); res = json.loads((C.D92 / 'results.json').read_text())['runs']
+    L = LT = 32; x = np.arange(L); Pi = {int(k): v for k, v in cal['Pi' + rule].items()}
+    Gm = sum(np.cos(2 * np.pi * k * (x[:, None] - x[None, :]) / L) / Pi[min(k, L - k)] for k in range(1, L)) / (L * LT ** 2)
+    out = {}
+    for s in ('0.03', '0.02', '0.01'):
+        q = np.array(cal['C2'][rule][s]); D = lambda t: res[f'{rule}:{t}']['Delta']
+        d = np.arange(4, 17); EN = np.array([D(f'pair{s}_{k}') - 2 * D(f'single{s}') for k in d])
+        Ep = np.array([-q @ Gm @ np.roll(q, k) for k in d]); out[s] = (d, EN, Ep)
+    return out
+
+
+def fig1():
+    fig, ax = plt.subplots(2, 2, figsize=(6.6, 4.4), sharex=True, gridspec_kw=dict(height_ratios=[2, 1]))
+    for j, rule in enumerate('GA'):
+        for s, (d, EN, Ep) in planar_series(rule).items():
+            ax[0, j].plot(d, 1e6 * EN, 'o', ms=3.5, color=COL[s], label=f'exact, strength {s}')
+            ax[0, j].plot(d, 1e6 * Ep, '-', lw=0.9, color=COL[s])
+            dm = 0.5 * (d[1:] + d[:-1]); F, Fp = np.diff(EN), np.diff(Ep)
+            ax[1, j].plot(d, 100 * (EN / Ep - 1), 'o', ms=3, color=COL[s])
+            ax[1, j].plot(dm, 100 * (F / Fp - 1), 'x', ms=3.5, color=COL[s])
+        ax[0, j].axhline(0, color='k', lw=0.5); ax[0, j].set_title(f'cell-rate rule {rule}')
+        ax[1, j].axhline(0, color='k', lw=0.5); ax[1, j].set_xlabel('separation d (planes)')
+    ax[0, 0].set_ylabel(r'$E_N$ ($10^{-6}$; lines: frozen forecast)'); ax[1, 0].set_ylabel('miss (%)\n(o energy, x force)')
+    ax[0, 0].legend(frameon=False, fontsize=7, loc='lower right')
+    fig.tight_layout(); [fig.savefig(OUT / f'fig1_planar.{e}') for e in ('pdf', 'png')]; plt.close(fig)
+
+
+def fig2():
+    b = C.gc95(); rows = [r for r in b['rows'].values() if r['h'] == 0.2]
+    sty = {('axis', 1.0): ('o', '#1f4e79', r'axis, $\kappa_0$'), ('face', 1.0): ('s', '#3a8f5c', r'face diagonal, $\kappa_0$'),
+           ('axis', 0.5): ('^', '#c2702b', r'axis, $\kappa_0/2$')}
+    fig, ax = plt.subplots(2, 1, figsize=(3.4, 4.6), sharex=True, gridspec_kw=dict(height_ratios=[2, 1]))
+    for k, (m, c, lab) in sty.items():
+        R = sorted((r for r in rows if (r['ray'], r['kappa']) == k), key=lambda r: r['d'])
+        d = np.array([r['d'] for r in R]); ax[0].plot(d, [r['F'] for r in R], m, ms=4, color=c, mfc='none', label=lab)
+        ax[0].plot(d, [r['F_pred'] for r in R], '-', lw=0.8, color=c)
+        ax[1].plot(d, [r['ratio'] for r in R], m, ms=4, color=c, mfc='none')
+        ax[1].plot(d, [r['ratio_passive'] for r in R], m, ms=3, color=c, alpha=0.5)
+    ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_ylabel('pull F (lines: frozen forecast)')
+    ax[0].legend(frameon=False, fontsize=7); ax[0].set_title(f'slope {b["axis_exponent"]:.3f}', fontsize=8)
+    ax[1].axhline(1, color='k', lw=0.5); ax[1].set_ylabel('measured / forecast'); ax[1].set_xlabel('separation d')
+    ax[1].text(0.98, 0.5, 'open: frozen forecast\nfilled: post hoc passive', transform=ax[1].transAxes, fontsize=6.5,
+               ha='right', va='center')
+    from matplotlib.ticker import ScalarFormatter, NullFormatter
+    ax[1].xaxis.set_major_formatter(ScalarFormatter()); ax[1].xaxis.set_minor_formatter(NullFormatter())
+    ax[1].set_xticks([6, 8, 10, 12, 16, 20])
+    fig.tight_layout(); [fig.savefig(OUT / f'fig2_knots.{e}') for e in ('pdf', 'png')]; plt.close(fig)
+
+
+if __name__ == '__main__':
+    fig1(); fig2(); print('wrote', *sorted(p.name for p in OUT.iterdir()))

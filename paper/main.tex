@@ -1,0 +1,115 @@
+% Static interactions forecast from a counted lattice vacuum: an induced-gravity test
+% Build: pdflatex main && pdflatex main   (figures: python make_figures.py)
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+
+\title{Static interactions forecast from a counted lattice vacuum:\\ an induced-gravity test}
+\author{Richard Benear}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We define the Counted-Vacuum Model (CVM), a lattice model in which matter terms are weighted by counting local tick
+rates (the lapse). For the first-order fermion and gauge terms tested, one counting rule gives the covariant lapse
+weights. The zero-point response of counted Dirac--K\"ahler matter gives the lapse a positive stiffness, so the static
+interaction it mediates is attractive. Charges of isolated planar defects were calibrated before any pair run; the
+empty-vacuum kernel then predicted held-out pair energies to 0.7\% and forces to 0.75\%, with no fit. Two bound Skyrme
+knots attract on every tested ray, with the force falling as $d^{-2.007}$. Their frozen amplitude forecast missed by
+4.4\%; a passive-charge correction, identified after the data, accounts for the miss. The force ratio between two
+dissimilar knots was then predicted to 0.017\%, and in the tested preparations the active--passive gap shrinks
+approximately as $h^2$. As a labelled extension, a separate spinor Pauli--Villars spectrum with a stated subtraction
+gives two-derivative tensor coefficients close to linearised general relativity, while a uniform lattice term
+survives. The metric is prescribed on a fixed lattice, the regulator sector has negative norm, and the induced
+Einstein--Hilbert stiffness is small in lattice units.
+\end{abstract}
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Introduction}\label{sec:intro}
+% TODO (2 pp): Sakharov induced gravity; why a lattice (finite, countable vacuum); the claim (static interactions
+% forecast with no fit, from the vacuum kernel plus isolated-source measurements) and what is not claimed (dynamics,
+% existence of local rates, ghost freedom beyond the fitted check). Test protocol: forecasts frozen before runs.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{The counted lattice}\label{sec:lattice}
+% TODO (2.5 pp): five model choices (lattice and rates; rule U; DK matter; extension matter; local normal ordering).
+% Rule U = N^{1+l+d(p-1)} and its tested scope (first-order fermion and gauge terms; Klein-Gordon application fails).
+% Light under the site rule vs the two-cell rule (speed exponent 3.008 / 2.005; bending 2.99-3.12 / 1.98-2.06).
+% Contact counting weight: Eotvos miss -(3-s)E_int/E, zero at 2.9997 counted sites in 2D.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{The induced lapse stiffness}\label{sec:stiffness}
+% TODO (2.5 pp): counted Dirac-Kahler vacuum (d + d^dagger squares to the lattice Laplacian, no Wilson term),
+% local normal ordering (chosen, not derived), K_DK = +4.86 with all axial modes positive, 1 - N = Q/(4 pi K r) to 1-2%.
+% Sign controls: minimal Wilson regulator gives an unstable lapse; cube-local Hodge gives negative stiffness.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Forecast static interactions}\label{sec:forecast}
+
+\subsection{Planar defects: a held-out forecast}\label{sec:planar}
+% TODO: method (charges calibrated at each strength, frozen; periodic mean-zero Green function from Pi(k));
+% the earlier failure that motivated calibrating at actual strength; results; scope (1D Green function).
+\begin{figure}[t]
+  \centering\includegraphics[width=\textwidth]{figures/fig1_planar.pdf}
+  \caption{Two equal static planar defects in a periodic box of 32 planes. Top: interaction energy $E_N$ from exact
+  relaxation of the lapse (points) and the forecast frozen before the pair runs (lines), for three held-out strengths
+  and two cell-rate rules. Bottom: relative miss of the energy (circles) and of the one-plane force (crosses). The
+  energy miss is largest near its zero crossing. No parameter is fitted. Reconstructed by
+  \texttt{reproduce/check\_static.py}.}
+  \label{fig:planar}
+\end{figure}
+
+\subsection{Bound knots: slope, and the amplitude miss}\label{sec:knots}
+% TODO: knot charge q = dE/dN; free-space Green function; fields-on minus fields-off force; 12/12 attractive;
+% slope -2.007; axis vs face diagonal 3.4e-4. Registered amplitude test FAILED (4.4% low). Post hoc passive charge
+% 0.9575 Q (h 0.2), 0.9775 Q (h 0.15); with it 0.996-0.999 at d >= 8. Label as retrospective.
+\begin{figure}[t]
+  \centering\includegraphics[width=0.5\textwidth]{figures/fig2_knots.pdf}
+  \caption{Two rest Skyrme knots in the counted Dirac--K\"ahler vacuum (lattice spacing $h=0.2$). Top: lapse-mediated
+  pull against separation, with the active-charge forecast frozen before any pair run (lines). Bottom: measured
+  pull divided by the frozen forecast (open symbols; the registered amplitude test failed) and, after the data,
+  divided also by the passive-to-active charge ratio 0.9575 (filled). Reconstructed by
+  \texttt{reproduce/check\_static.py}.}
+  \label{fig:knots}
+\end{figure}
+
+\subsection{A second prospective test}\label{sec:ep}
+% TODO: active / passive / inertial charges for relaxed, squeezed, stretched knots; dissimilar-pair force ratio
+% forecast to 0.017%; Laue inertia to 0.1%; gap ~ h^2 (h^2.1-2.2) in tested preparations, a fit through zero cannot
+% establish exact continuum equality. Figure 3.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Extension: the tensor sector}\label{sec:tensor}
+% TODO (3.5 pp): different matter sector (spinor PV, STr M^{0,2,4} = 0 plus STr M^4 ln M^2 = 0 or STr M^6 = 0) and
+% different response prescription (subtracted). 2K+/K_N = 0.2490 at q -> 0; speeds 0.993-0.995; one G 0.2500 and
+% speed ratios 1.0000 +- 0.0002 (M4ln). Uniform term ~530x the gradient term at q = 0.01, stated beside the headline.
+% Ghost check scope: one polarisation, zero momentum, continued below 2 mu. Figure 5.
+
+% ---------------------------------------------------------------------------------------------------------------
+\section{Limits}\label{sec:limits}
+% TODO (1.5 pp): different sectors; prescribed metric; knot amplitude miss; uniform tensor term; narrow ghost check;
+% negative-norm regulators; subtraction choices; small stiffness (1/(16 pi G) ~ 4e-4 per cell); sign depends on
+% discretisation; point sources repel along some directions; static/linear only; recorded failures.
+
+\section*{Acknowledgements}
+% AI assistance disclosure (Claude, Codex): roles in implementation, analysis and review.
+
+\section*{Data and code availability}
+All numbers in Sections~\ref{sec:planar} and~\ref{sec:knots} are reconstructed from archived run records by
+\texttt{reproduce/check\_static.py} in the accompanying repository; \texttt{PROVENANCE.md} lists the source commit,
+the SHA-256 of every copied file, and the commits showing that each forecast was frozen before its test.
+
+% ---------------------------------------------------------------------------------------------------------------
+\appendix
+\section{Lattice formulas and test protocol}\label{app:formulas}
+% TODO (3 pp)
+\section{Entanglement per area}\label{app:entanglement}
+% TODO (1 p): both M4 ln M^2 designs (+3.7%, -1.6%) and the failed M6 case (+12.8%).
+
+\bibliographystyle{unsrtnat}
+% \bibliography{refs}
+\end{document}

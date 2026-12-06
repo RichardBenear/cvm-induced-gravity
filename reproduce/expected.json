@@ -1,0 +1,57 @@
+{
+ "gc92": {
+  "G0.03": {
+   "worst_rel_E": 0.006950722691283939,
+   "worst_rel_F": 0.007454449118609485,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.4513724383723456e-13
+  },
+  "G0.02": {
+   "worst_rel_E": 0.004987901505688841,
+   "worst_rel_F": 0.0051757413482305115,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.4491519923230953e-13
+  },
+  "G0.01": {
+   "worst_rel_E": 0.0026009298341911347,
+   "worst_rel_F": 0.002671191695180708,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.502442697505103e-13
+  },
+  "A0.03": {
+   "worst_rel_E": 0.005686114831618516,
+   "worst_rel_F": 0.006437897953832206,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.5557334026871104e-13
+  },
+  "A0.02": {
+   "worst_rel_E": 0.004216562492256326,
+   "worst_rel_F": 0.004524526557971864,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.5623947408348613e-13
+  },
+  "A0.01": {
+   "worst_rel_E": 0.0023501786267967617,
+   "worst_rel_F": 0.002405491311590957,
+   "attractive_all_d": true,
+   "vs_frozen_forecast": 2.617905892066119e-13
+  }
+ },
+ "gc95": {
+  "axis_exponent": -2.007165866100489,
+  "passive_over_active": {
+   "0.2": 0.9575234384706849,
+   "0.15": 0.9775443195289119
+  },
+  "ratio_range_h02": [
+   0.9532837933904565,
+   0.9713047684038405
+  ],
+  "ratio_mean_h02": 0.9580484237431145,
+  "passive_ratio_range_d_ge_8": [
+   0.9955722806253184,
+   0.999345535560692
+  ],
+  "attractive_all": true
+ }
+}

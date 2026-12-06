@@ -1,0 +1,61 @@
+# Static interactions forecast from a counted lattice vacuum
+
+This repository holds the paper and the reproducibility material for an induced-gravity test on a lattice, in the
+spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
+
+**Author:** Richard Benear. AI assistance (Claude, Codex) is disclosed in the paper.
+**Status:** in preparation. The paper source is a skeleton; the first reproducibility check is complete.
+
+## The claim, in one paragraph
+
+On a fixed lattice, each matter term is weighted by counting local tick rates (the lapse N). The zero-point response
+of counted Dirac–Kähler fermions then gives the lapse a positive stiffness. No gravity action is put in. From that
+stiffness, and from charges measured on *isolated* sources, one can forecast the static interaction between two
+sources with no fitted parameter. Forecasts were frozen in the research repository before the runs that tested them.
+The paper reports where they held and where they missed.
+
+## Check it yourself (seconds, numpy only)
+
+```
+pip install -r requirements.txt
+python reproduce/check_static.py
+```
+
+This **reconstructs** two published comparisons from the archived run records. It does not rerun any simulation.
+
+1. **Planar defects.** For two equal, static planar mass defects in one periodic box, the forecast (calibrated
+   charges contracted with the vacuum's response kernel) matches exact relaxation of the lapse. The worst miss is 0.70%
+   in energy and 0.75% in force over separations 4–16, for both cell-rate rules and three held-out strengths. The miss
+   shrinks in proportion to the strength.
+2. **Two bound knots.** Two rest Skyrme knots coupled to the lapse attract along every tested direction. The pull
+   falls as d^−2.007. **The frozen amplitude forecast missed:** the measured pull is about 4.4% below it. The script
+   prints that residual for every pair. Beside it, the script shows a correction found *after* the data: the knot
+   feels a lapse gradient with a "passive" charge 0.9575 times its "active" charge. Dividing by that factor gives
+   0.996–0.999 at separations of 8 or more. The correction is labelled as post hoc wherever it appears.
+
+The script compares its output with `reproduce/expected.json` and with the archived outputs of the original
+recomputation scripts, and exits non-zero on any mismatch.
+
+## Layout
+
+| Path | What it is |
+|---|---|
+| `reproduce/check_static.py` | The one-command check above |
+| `reproduce/expected.json` | Reference values for the check |
+| `data/gc92/` | Planar-defect test: frozen calibration (kernel, charges, forecast) and run records |
+| `data/gc95/` | Knot-pair test: frozen calibration and forecasts, per-pair records, passive-charge diagnostic |
+| `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
+| `paper/` | LaTeX source (`main.tex`) and `make_figures.py`, which reads committed records only |
+| `PROVENANCE.md` | Source commit and SHA-256 of every copied file, and the freeze-before-run commit order |
+
+## Two kinds of check
+
+- **Reconstructs:** rebuilds a published number from archived records, in seconds. That is everything here so far.
+- **Reruns:** repeats the simulation. The simulation code will be added per figure, with run times; PC-scale runs
+  will be marked.
+
+## What is not claimed
+
+The lapse and metric are prescribed backgrounds on a fixed, labelled lattice. The model shows how such a vacuum
+*responds*, not why local rates exist. Everything is static and weak-field. The full list of limits and recorded
+failures is in the paper's Limits section.
