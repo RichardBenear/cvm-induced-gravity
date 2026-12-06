@@ -3,9 +3,9 @@
 This repository holds the paper and the reproducibility material for an induced-gravity test on a lattice, in the
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
-**Author:** Richard Benear. AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** complete draft, reviewed (Codex); a prospective absolute-amplitude test of the knot result is planned
-before publication on Zenodo.
+**Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
+**Status:** version 1.0 (2026-12-06), reviewed (Codex). The prospective absolute-amplitude test of the knot result
+(GC123) was run and passed before release.
 
 ## The claim, in one paragraph
 
