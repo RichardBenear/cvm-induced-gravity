@@ -179,12 +179,45 @@ preparations, the gap shrinks approximately as $h^2$.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Limits}\label{sec:limits}
-% TODO (1.5 pp): different sectors; prescribed metric; knot amplitude miss; uniform tensor term; narrow ghost check;
-% negative-norm regulators; subtraction choices; small stiffness (1/(16 pi G) ~ 4e-4 per cell); sign depends on
-% discretisation; point sources repel along some directions; static/linear only; recorded failures.
+We list the limits plainly; the positive results should be read with them.
+\begin{itemize}
+\item \textbf{Different sectors.} The force law, the free-fall tests and the tensor sector come from different matter
+  sectors and different vacuum prescriptions. No single implementation shows all three.
+\item \textbf{The metric is prescribed.} The lapse and metric are backgrounds on a fixed, labelled lattice. The CVM
+  computes how a vacuum responds to local rates; it does not explain why local rates exist.
+\item \textbf{The knot amplitude miss.} The frozen amplitude forecast of Section~\ref{sec:knots} missed by 4.4\%. Its
+  passive-charge account is retrospective, and the continuum limit of the active--passive gap is a trend in the tested
+  preparations, not a proof.
+\item \textbf{Uniform tensor term.} In the extension, a uniform lattice tensor term survives: about 530 times the
+  gradient term at $q = 0.01$ in the $M^4\ln M^2$ design. A massless raw tensor spectrum is not shown.
+\item \textbf{The ghost check is narrow.} It fits one polarisation at zero spatial momentum and continues it below
+  the first pair threshold. A ghost-free propagation claim would need both polarisations at nonzero momentum,
+  residues and spectral weight in a declared window below the first Pauli--Villars threshold, and its own convergence
+  check.
+\item \textbf{Regulator sector.} The Pauli--Villars fields have negative norm. Their physical status is assumed, not
+  explained.
+\item \textbf{Subtraction choices.} Local normal ordering is chosen, not derived. The tensor coefficients are read
+  from a subtracted response.
+\item \textbf{Small stiffness.} The induced Einstein--Hilbert stiffness is small in lattice units:
+  $1/(16\pi G) \approx 4\times10^{-4}$ per cell with the tested masses.
+\item \textbf{The sign depends on the discretisation.} The sign of the lapse stiffness depends on how the regulator
+  meets curvature: a minimal Wilson regulator gives an unstable lapse, and a cube-local Hodge operator gives a
+  negative shear stiffness.
+\item \textbf{Point sources.} Point-like mass defects repel along some lattice directions, because their charge is
+  a sign-alternating cell pattern with a small net charge. Only smoothed sources attract on every ray, and no $1/r$
+  window was found in boxes up to $L=32$.
+\item \textbf{Scope.} Everything is static or linear: nothing is nonlinear, strong-field, radiating or moving in the
+  induced theory.
+\item \textbf{Recorded failures.} Registered tests that failed remain in the record and are cited, among them the
+  first planar test (linearly extrapolated charges), the knot amplitude, monopole-amplitude and mutual-field tests, two scored
+  checks in the gauge-bound meson test, and one grid-convergence gate in the tensor work.
+\end{itemize}
 
 \section*{Acknowledgements}
-% AI assistance disclosure (Claude, Codex): roles in implementation, analysis and review.
+The model, the studies and their direction are the author's. Implementation, runs, analysis and first drafts of the
+study notes were done with AI assistance: Claude (Anthropic) for most implementation and analysis, and ChatGPT/Codex
+(OpenAI) for independent reviews and recomputations. All forecasts, records and reviews are archived in the
+accompanying repositories.
 
 \section*{Data and code availability}
 All numbers in Sections~\ref{sec:planar} and~\ref{sec:knots} are reconstructed from archived run records by
