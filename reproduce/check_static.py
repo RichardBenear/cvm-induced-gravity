@@ -2,7 +2,7 @@
 
 One command:   python reproduce/check_static.py
 
-It RECONSTRUCTS (from committed records; it does not rerun any simulation) three comparisons:
+It RECONSTRUCTS (from committed records; it does not rerun any simulation) four comparisons:
 
   1. GC92  The frozen, held-out planar force comparison. Two equal static Dirac-Kahler (DK) mass defects in one
            periodic box. The forecast contracts the calibrated defect charges with a mean-zero periodic Green matrix
@@ -13,6 +13,8 @@ It RECONSTRUCTS (from committed records; it does not rerun any simulation) three
            the post hoc passive-charge reading (measured / forecast / (Q_passive / Q_active)).
   3. GC96  The second prospective test: the force ratio between a squeezed and a stretched knot, against the ratio
            forecast from single-body charges and committed before the pair runs; and the active-passive gap against h.
+  4. GC123 The prospective absolute-amplitude test: two relaxed knots at a new spacing h = 0.12, measured pull against
+           F_pred = (Q_passive/Q_active) F_active, frozen before the pair runs, and against the active-only forecast.
 
 The numbers it prints are compared with reproduce/expected.json; the exit code is non-zero on any mismatch.
 Only numpy is needed. No code from the Model-Gc repository is imported.
@@ -23,6 +25,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 D92, D95, D96 = ROOT / 'data' / 'gc92', ROOT / 'data' / 'gc95', ROOT / 'data' / 'gc96'
+D123 = ROOT / 'data' / 'gc123'
 HS = (0.2, 0.15, 0.12, 0.1)
 
 
@@ -98,6 +101,22 @@ def gc96():
     return dict(gap_relaxed=gap, gap_exponent=p, pairs=pairs, body=body)
 
 
+def gc123(tol=0.0075):
+    """Absolute pull of a relaxed knot pair at h = 0.12 vs the frozen forecast (Q_p/Q_a) F_aa and vs F_aa alone."""
+    s0 = json.loads((D123 / 'records' / 'stage0_h0.12.json').read_text()); F = s0['F']; h = s0['h']
+    ratio = (F['-0.0001_0.005'] - F['0.0001_0.005']) / 2e-4 / s0['Q_a']
+    fc = json.loads((D123 / 'forecast.json').read_text()); rows = {}
+    for j in (42, 33):
+        r = json.loads((D123 / 'records' / f'pair_h0.12_j{j}.json').read_text()); raw = r['raw']
+        Fm = ((raw['on_0.005'][0] - raw['off_0.005'][0]) - (raw['on_0.005'][1] - raw['off_0.005'][1])) / 2
+        E = fc['forecasts'][str(j)]['E']; Faa = (8 * (E[3] - E[1]) - (E[4] - E[0])) / (12 * h)
+        rows[str(j)] = dict(d=r['d'], F=Fm, F_over_pred=Fm / (ratio * Faa), F_over_active=Fm / Faa,
+                            vs_frozen=abs(ratio * Faa / fc['forecasts'][str(j)]['F_pred'] - 1),
+                            within_tol=bool(abs(Fm / (ratio * Faa) - 1) <= tol), active_only_out=bool(abs(Fm / Faa - 1) > tol))
+    slope = math.log(rows['42']['F'] / rows['33']['F']) / math.log(rows['42']['d'] / rows['33']['d'])
+    return dict(passive_over_active=ratio, rows=rows, slope=slope)
+
+
 def compare(got, exp, path='', tol=1e-9):
     bad = []
     if isinstance(exp, dict):
@@ -150,13 +169,24 @@ def main():
     arc96 = json.loads((D96 / 'recompute.json').read_text())
     x96 = max(abs(c['pairs'][h]['ratio'] - v['ratio']) for h, v in arc96['pairs'].items())
     print(f'      archive cross-check: pair ratios differ from Model-Gc recompute by {x96:.1e}')
+    e = gc123()
+    print('\nGC123 absolute pull, relaxed knots at a new spacing h = 0.12 (forecast frozen before the pair runs)')
+    print(f'      Q_pass/Q_act (isolated knot) {e["passive_over_active"]:.6f}; tolerance 0.75%')
+    for j, v in e['rows'].items():
+        print(f'      d {v["d"]:5.2f}  F/F_pred {v["F_over_pred"]:.5f} ({v["F_over_pred"] - 1:+.3%}, within: {v["within_tol"]})'
+              f'  F/F_active-only {v["F_over_active"]:.5f} (outside: {v["active_only_out"]})')
+    print(f'      pull exponent between the two separations: {e["slope"]:.3f}')
+    arc123 = json.loads((D123 / 'recompute.json').read_text())
+    x123 = max(abs(e['rows'][j]['F_over_pred'] - arc123[j]['F_over_pred']) for j in ('42', '33'))
+    x123 = max(x123, max(v['vs_frozen'] for v in e['rows'].values()))
+    print(f'      archive cross-check: differs from Model-Gc recompute / frozen forecast by {x123:.1e}')
     got = dict(gc92=a, gc95={k: v for k, v in b.items() if k != 'rows'},
-               gc96={k: v for k, v in c.items() if k != 'body'})
+               gc96={k: v for k, v in c.items() if k != 'body'}, gc123=e)
     exp_path = ROOT / 'reproduce' / 'expected.json'
     if '--write-expected' in sys.argv:
         exp_path.write_text(json.dumps(got, indent=1) + '\n'); print('\nwrote', exp_path.relative_to(ROOT)); return 0
     bad = compare(got, json.loads(exp_path.read_text()))
-    if max(x92, x95, x96) > 1e-12: bad.append(f'archive cross-check: {x92:.1e}, {x95:.1e}, {x96:.1e} > 1e-12')
+    if max(x92, x95, x96, x123) > 1e-12: bad.append(f'archive cross-check: {x92:.1e}, {x95:.1e}, {x96:.1e}, {x123:.1e} > 1e-12')
     print('\nCHECK', 'PASS: all values match reproduce/expected.json' if not bad else 'FAIL')
     for x in bad: print('  ', x)
     return 1 if bad else 0

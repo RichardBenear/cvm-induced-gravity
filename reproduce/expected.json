@@ -76,5 +76,29 @@
     "dev": -0.0001747808393229855
    }
   }
+ },
+ "gc123": {
+  "passive_over_active": 0.9860081550830342,
+  "rows": {
+   "42": {
+    "d": 10.08,
+    "F": 0.00014747814676495602,
+    "F_over_pred": 0.9976492024418906,
+    "F_over_active": 0.9836902495197891,
+    "vs_frozen": 0.0,
+    "within_tol": true,
+    "active_only_out": true
+   },
+   "33": {
+    "d": 7.92,
+    "F": 0.00023939786061085087,
+    "F_over_pred": 0.9997699732850368,
+    "F_over_active": 0.9857813468661935,
+    "vs_frozen": 0.0,
+    "within_tol": true,
+    "active_only_out": true
+   }
+  },
+  "slope": -2.0088021131426346
  }
 }

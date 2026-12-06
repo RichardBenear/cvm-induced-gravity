@@ -7,6 +7,8 @@ paper can be traced back to the original run.
 
 - **Source commit:** `4f414d065e2999ebe07ff531ecf54c73a0285e14` (Model-Gc `main`, 2026-12-06).
 - **Copied:** 2026-12-06. The SHA-256 of each copy was checked against the source file at that commit.
+- **Exception:** the GC123 files (`data/gc123/`, `docs/reviews/GC123_*`) come from the later Model-Gc commit
+  `b41caaf` (branch `claude/project-thread-yzw1l2`, 2026-12-06), checked the same way.
 
 ## Forecasts were frozen before the runs that tested them
 
@@ -17,6 +19,7 @@ The commit history of Model-Gc shows the order:
 | Planar defects (GC92) | `1446996`, 2026-12-03 14:53 UTC, "calibration record frozen before pair runs" | `2fc8fd3`, 15:00 UTC |
 | Bound knots (GC95) | `249e81f`, 2026-12-03 21:21 UTC, "calibration and forecasts frozen (before any pair job)" | `7d4d88c`, 21:44 UTC |
 | Dissimilar knots (GC96) | `7b25942`, 2026-12-03 23:59 UTC, "pair forecast frozen before the pair runs" | `201af05`, 2026-12-04 00:31 UTC |
+| Absolute knot amplitude (GC123) | `6b10b60`, 2026-12-06 20:45 UTC, "frozen absolute-amplitude forecast, before pair runs" | `b41caaf`, 21:03 UTC |
 
 In each case the forecast commit is an ancestor of the results commit (`git merge-base --is-ancestor`).
 
@@ -110,12 +113,20 @@ In each case the forecast commit is an ancestor of the results commit (`git merg
 | `docs/reviews/GC119_note.md` | `results/EX-GC119/EX-GC119_note.md` | `e204301d4c4026e039423927af418c472eab0f2a2a3a3d8e161d23543de1492e` |
 | `data/tensor/gc120_results.json` | `results/EX-GC120/EX-GC120_results.json` | `4e794335d5f7e6ba9855eb362c1b822ee40e8823b57091926b7e1bc28beab4f3` |
 | `docs/reviews/GC120_note.md` | `results/EX-GC120/EX-GC120_note.md` | `0ee146f6797807daf3ee6b3b244a6acba29d9ae984603c2a138b2561b0d97fd6` |
+| `data/gc123/forecast.json` | `results/EX-GC123/EX-GC123_forecast.json` | `ac8b38ba8dc4556cee855cda3f452a9c955b471ba9a20b7fa52171954d98b303` |
+| `data/gc123/scored_results.json` | `results/EX-GC123/EX-GC123_scored.json` | `544574832b0c2054b3268e798de6f5fcd87f6884cc8414f1a4e9e48eaca35729` |
+| `data/gc123/recompute.json` | `results/EX-GC123/EX-GC123_recompute.json` | `a713768b578e0269099650ab648681961e4c796e6b91060e7111e8f4f89e6b0b` |
+| `data/gc123/records/stage0_h0.12.json` | `results/EX-GC123/records/stage0_h0.12.json` | `d3c8860fbd39cec3e3572dd993d01bea3c3232db9498e98521fb09a441cacc4f` |
+| `data/gc123/records/pair_h0.12_j42.json` | `results/EX-GC123/records/pair_h0.12_j42.json` | `2a594abddec1fd79c616e31ee2a437c545708caa91f9ad5f9cda6cab3e721564` |
+| `data/gc123/records/pair_h0.12_j33.json` | `results/EX-GC123/records/pair_h0.12_j33.json` | `c733239b30fab82809afab8f7cb81a8e0f52eb429c80ce6604e93a56d8ddfc5d` |
+| `docs/reviews/GC123_note.md` | `results/EX-GC123/EX-GC123_note.md` | `a957b29659c6ded3badea3a707a69409df3a5265e5fe51ec3ce02d0c7c9bcfb1` |
+| `docs/reviews/GC123_plan.md` | `spec/EX-GC123_plan.md` | `28cc216aee007b3f52b295a2bfeadffb2597edbff0fb47983b46edf1d7dfcb73` |
 
 ## Code
 
 `reproduce/check_static.py` and `paper/make_figures.py` are new. They import nothing from Model-Gc. The reconstruction
 in `check_static.py` follows the same method as Model-Gc's separate recomputation scripts
-(`src/exgc92_recompute.py`, `src/exgc95_recompute.py`, `src/exgc96_recompute.py` at the source commit) and is checked against their archived outputs
+(`src/exgc92_recompute.py`, `src/exgc95_recompute.py`, `src/exgc96_recompute.py` at the source commit, and `src/exgc123_recompute.py` at `b41caaf`) and is checked against their archived outputs
 to 1e-12.
 
 The simulation codes that produced the records (Model-Gc `src/exgc90.py`, `exgc91.py`, `exgc92.py`, `exgc95.py`,
