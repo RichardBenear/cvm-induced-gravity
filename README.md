@@ -1,6 +1,6 @@
 # Induced Gravity from a Counted-Vacuum Model
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24943506.svg)](https://doi.org/10.5281/zenodo.24943506)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24909221.svg)](https://doi.org/10.5281/zenodo.24909221)
 
 This repository holds the paper and the reproducibility material for an induced-gravity test on a lattice, in the
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
@@ -72,8 +72,8 @@ failures is in the paper's Limits section.
 
 ## How to cite
 
-Benear, R. (2026). *Induced Gravity from a Counted-Vacuum Model* (v1.1.0).
-Zenodo. https://doi.org/10.5281/zenodo.24943506
+Benear, R. (2026). *Induced Gravity from a Counted-Vacuum Model*.
+Zenodo. https://doi.org/10.5281/zenodo.24909221
 
 ## License
 
