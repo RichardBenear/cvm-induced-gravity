@@ -1,5 +1,5 @@
 {
-  "title": "Static interactions forecast from a counted lattice vacuum: an induced-gravity test",
+  "title": "Induced Gravity from a Counted-Vacuum Model",
   "upload_type": "publication",
   "publication_type": "preprint",
   "description": "Can a vacuum response computed without any sources, together with charges measured on isolated sources, predict the interaction between two sources with nothing fitted? We test this in the Counted-Vacuum Model (CVM), a lattice model in which matter terms are weighted by counting local tick rates (the lapse) and the zero-point response of counted Dirac-Kähler fermions gives the lapse a positive, attractive stiffness. Every forecast was committed before the run that tested it. For two planar mass defects the forecast predicted held-out pair energies to 0.7% and forces to 0.75%. For two bound Skyrme knots the pull fell as d^-2.007, but the first amplitude forecast missed by 4.4%; after the data, we traced the miss to a difference between the charge a knot sources (active) and the charge it feels (passive). Forecasts that use both charges then passed two prospective tests: a force ratio between dissimilar knots (to 0.017%), and the absolute pull between two knots at a lattice spacing never used for a pair (to 0.24% and 0.02% at two separations), where the active-only forecast fell outside the 0.75% tolerance fixed in advance. As a labelled extension, a spinor Pauli-Villars spectrum gives tensor-sector ratios close to linearised general relativity, read from a subtracted response. This record contains the paper (LaTeX source and PDF), the archived run records, and a one-command numpy check that reconstructs the four static comparisons.",
@@ -10,7 +10,7 @@
     }
   ],
   "license": "cc-by-4.0",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "language": "eng",
   "keywords": [
     "induced gravity",

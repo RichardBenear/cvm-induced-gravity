@@ -1,4 +1,4 @@
-# Static interactions forecast from a counted lattice vacuum
+# Induced Gravity from a Counted-Vacuum Model
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24909222.svg)](https://doi.org/10.5281/zenodo.24909222)
 
@@ -72,7 +72,7 @@ failures is in the paper's Limits section.
 
 ## How to cite
 
-Benear, R. (2026). *Static interactions forecast from a counted lattice vacuum: an induced-gravity test* (v1.0.0).
+Benear, R. (2026). *Induced Gravity from a Counted-Vacuum Model*.
 Zenodo. https://doi.org/10.5281/zenodo.24909222
 
 ## License
