@@ -131,3 +131,14 @@ to 1e-12.
 
 The simulation codes that produced the records (Model-Gc `src/exgc90.py`, `exgc91.py`, `exgc92.py`, `exgc95.py`,
 `exgc75.py` and their dependencies) are not yet copied here. They will be added with a "rerun" path, traced per figure.
+
+Tensor-sector additions (2026-12-08), copied from Model-Gc commit `2726807527474b8fbcf0b7002ff29a3334f0beca`:
+
+| file here | Model-Gc path | SHA-256 |
+|---|---|---|
+| `data/tensor/gc124_results.json` | `results/EX-GC124/EX-GC124_results.json` | `f5fc14c8fb5c6a058cc38a5f00fc797f5880d7139737c96573357d7ec2879bd4` |
+| `docs/reviews/GC124_note.md` | `results/EX-GC124/EX-GC124_note.md` | `18c0f94a599c11104897aad468b57400b89e26f5cabe9299955362413604a20b` |
+| `data/tensor/gc125_results.json` | `results/EX-GC125/EX-GC125_results.json` | `bc868fab4f931092bd018ffca17d4ce33f7b21dddf36873fed1b1e8ed3bfbd34` |
+| `docs/reviews/GC125_note.md` | `results/EX-GC125/EX-GC125_note.md` | `02e28a0a92f29bc73585b81b893b267fb8965cd7125a8ba2bfa793b9b28d489b` |
+| `data/tensor/gc126_results.json` | `results/EX-GC126/EX-GC126_results.json` | `d8bf7c74cf690d0c7d953c994f7ebb1e6e8d3f14061dd1c5514a964223aba164` |
+| `docs/reviews/GC126_note.md` | `results/EX-GC126/EX-GC126_note.md` | `b7a9e7d8d8675c5a4f099a9d0992e16f9521718951c078c85535bf7fc7c08c29` |
