@@ -53,7 +53,7 @@ recomputation scripts, and exits non-zero on any mismatch.
 | `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `data/gc123/` | Absolute-amplitude test at h = 0.12: isolated-knot record, frozen forecast, pair records |
 | `data/gc98/` | Light under two counting rules: speed and bending records (figure 4) |
-| `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5; read from scored outputs, not from raw records) |
+| `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5, the GC124 mass scaling and the GC124–126 ghost tests; read from scored outputs, not from raw records) |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
 | `paper/` | LaTeX source (`main.tex`) and `make_figures.py`, which reads committed records only |
 | `PROVENANCE.md` | Source commit and SHA-256 of every copied file, and the freeze-before-run commit order |

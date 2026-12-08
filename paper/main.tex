@@ -27,7 +27,9 @@ after the data, we traced the miss to a difference between the charge a knot sou
 (to 0.017\%), and the absolute pull between two knots at a lattice spacing never used for a pair (to 0.24\% and
 0.02\% at two separations), where the active-only forecast fell outside the 0.75\% tolerance fixed in advance. As a
 labelled extension, a spinor Pauli--Villars spectrum gives tensor-sector ratios close to linearised general
-relativity, read from a subtracted response.
+relativity, read from a subtracted response. Its remaining raw graviton mass shrinks toward the continuum limit
+without tuning, and the physical fermions carry positive spectral weight, so there is no ghost below the
+regulator scale.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -329,15 +331,33 @@ ${\rm STr}\,M^4\ln M^2 = 0$, the subtracted two-derivative response at $q = 0.01
 speed ratios $1.0000 \pm 0.0002$, and gauge-identity residuals of 2.1\% and 0.6\% in the two tested channels. The
 alternative condition ${\rm STr}\,M^6 = 0$ gives 0.2468 and inferred speed ratios 0.989--0.992 (Fig.~\ref{fig:tensor}).
 
-\emph{What the subtraction hides.} The unsubtracted response keeps a uniform lattice tensor term, about 530 times the
-gradient term at $q = 0.01$ in the $M^4\ln M^2$ design. It is not of the covariant cosmological-constant form, which
-cannot enter the transverse-traceless channel along $g = \exp(h)$; it is a non-covariant lattice graviton mass. Its
-sign differs between the two designs, so a mixture tunes it to zero, at the cost of one tuning. A massless raw tensor
-spectrum is not shown.
+\emph{What the subtraction hides, and how it scales.} The unsubtracted response keeps a uniform lattice tensor term,
+about 530 times the gradient term at $q = 0.01$ in the $M^4\ln M^2$ design. It is not of the covariant
+cosmological-constant form, which cannot enter the transverse-traceless channel along $g = \exp(h)$; it is a
+non-covariant lattice graviton mass. In the three-field Pauli--Villars design (${\rm STr}\,M^{0,2,4} = 0$ only) it is
+tachyonic, $m_g \approx 2.98\mu$ at $\mu = 0.1$. Scaling every mass by $s$ at fixed ratios and fixed weights, a
+forecast frozen in advance, shrinks it: $m_g/\mu = 2.98$, 2.51 and 2.05 at $s = 1$, $1/\sqrt2$ and $1/2$. The log--log
+slope is 0.54 and rising (0.49, then 0.59), against 1 expected for an $O(Ma)$ artefact. Over the same range the
+stiffness scales as $s^2$ to 2.8\%, and covariance improves: at $s = 1/2$, $2K_+/K_N = 0.2490$ and the slowest speed
+ratio is 0.995. So the term is a lattice artefact that falls toward the continuum limit with no tuning. At the masses
+reached it is still about $2\mu$, so a massless raw tensor spectrum is a trend, not a lattice result.
 
-\emph{Ghost check.} The transverse-traceless response of the spinor spectrum was fitted along Euclidean frequency and
-continued below the first pair threshold $2\mu$; no zero with the ghost sign was found. The check covers one
-polarisation at zero spatial momentum, so it is not a ghost-free propagation result.
+\emph{Ghost check.} Three tests on the three-field spinor design.
+(i) At nonzero spatial momentum ($k = 0.5\mu$ along $[100]$ and $[111]$, both polarisations), the subtracted kernel
+continued to real frequency has its zero on the light cone (speed ratios 1.000 and 0.982). The residue there has the
+graviton's positive-norm sign, and there is no other zero below $1.8\mu$.
+(ii) On a lattice whose time direction is exactly periodic (64 slices, antiperiodic fermions), the single-flavour
+Euclidean-time correlator of the transverse-traceless operator was tested for reflection positivity. The
+Hodge-coupled control shows the negative weight it is known to carry.
+(iii) The spinor-coupled flavours ($m = 0.1$ in both polarisations, $m = 0.2$) keep one sign at every even time
+separation from 4 to 30, and every $4\times4$ Hankel matrix of the correlator is positive semidefinite. Their decay
+rates sit above the two-fermion threshold.
+Test (iii) uses the spin-connection term with the metric perturbation placed at cell centres, consistent with the
+Hodge vertex; the earlier placement agrees with it to $O(q^2)$ and changes the coefficients above by at most a few
+parts in $10^3$ of that term. Below the first Pauli--Villars threshold only these physical fermions carry spectral
+weight, so the induced tensor sector has no ghost below the regulator scale. Negative norm sits in the regulator
+fields, at $2M \geq 8\mu$, by construction. One resolution clause, set in advance, failed for $m = 0.2$ at the
+largest separations, where the correlator falls to $10^{-11}$ of its value at zero separation.
 \begin{figure}[!htbp]
   \centering\includegraphics[width=\textwidth]{figures/fig5_tensor.pdf}
   \caption{Extension. Left: deviation from 1 of tensor speed ratios inferred from the subtracted two-derivative
@@ -384,10 +404,12 @@ and moving or time-dependent sources.
 \item \textbf{One coupling is declared.} The unit conversion between the sea and the knot sets $\kappa_0$; $G$ in knot
   units is an input, not a prediction.
 \item \textbf{Subtractions.} Local normal ordering is chosen, not derived. The tensor coefficients are read from a
-  subtracted response; the raw response keeps a uniform term about 530 times the gradient term at $q = 0.01$.
-\item \textbf{The ghost check is narrow.} One polarisation at zero spatial momentum, continued below the first pair
-  threshold. A ghost-free propagation claim needs both polarisations at nonzero momentum, residues and spectral weight
-  below the first Pauli--Villars threshold, and its own convergence check.
+  subtracted response; the raw response keeps a uniform term about 530 times the gradient term at $q = 0.01$. That
+  term shrinks as the masses fall relative to the lattice (slope 0.54 over a factor 2), but it is still about $2\mu$
+  at the smallest masses reached.
+\item \textbf{The ghost check is linear and per flavour.} Positive spectral weight is shown for single physical
+  flavours on an exact lattice, and the graviton residue at one momentum; no propagating wave or back reaction is
+  simulated.
 \item \textbf{Regulator sector.} The Pauli--Villars fields have negative norm; their status is assumed.
 \item \textbf{Small stiffness.} The induced Einstein--Hilbert stiffness is small in lattice units,
   $1/(16\pi G) \approx 4\times10^{-4}$ per cell with the tested masses.
@@ -463,7 +485,11 @@ $\varepsilon = h/(K\kappa_0)$ is declared in advance.
 \gc{exgc95.py}{exgc95.py} (knot pairs and, with its gradient-check script, the passive charge), and
 \gc{exgc96.py}{exgc96.py} (dissimilar knots); and, at commit \texttt{b41caaf},
 \href{https://github.com/RichardBenear/Model-Gc/blob/b41caaf/src/exgc123.py}{\texttt{exgc123.py}} (absolute amplitude at
-$h = 0.12$).
+$h = 0.12$). The tensor scaling and ghost tests are in
+\href{https://github.com/RichardBenear/Model-Gc/blob/2726807/src/exgc124.py}{\texttt{exgc124.py}} (mass scaling and
+nonzero-momentum poles) and
+\href{https://github.com/RichardBenear/Model-Gc/blob/2726807/src/exgc126.py}{\texttt{exgc126.py}} (exact-lattice
+spectral weight, consistent spin-connection vertex), at commit \texttt{2726807}.
 
 \paragraph{Test protocol.} Every result in Section~\ref{sec:forecast} follows the same sequence. (i) A plan states
 the predictions, tolerances and the reading of each outcome. (ii) Calibrations on isolated sources, and the forecast
