@@ -18,89 +18,87 @@
 \maketitle
 
 \begin{abstract}
-In this study, we investigate whether static interactions between two sources can be predicted independently of
-their measured pair interaction. Using the Counted-Vacuum Model (CVM), we combine the computed response of a
-source-free vacuum with charges measured on isolated sources to predict their interaction without fitting model
-parameters to the pair-interaction data. The CVM is a lattice model in which matter terms are weighted by counting
-local tick rates, represented by the lapse. The zero-point response of counted Dirac--K\"ahler fermions gives the
-lapse a positive stiffness, which produces an attractive static interaction. We committed every forecast before
-running the test that evaluated it. For two planar mass defects, the forecast predicts held-out pair energies to 0.7\%
-and forces to 0.75\%. For two bound Skyrme knots, the pull falls as $d^{-2.007}$, but the first amplitude forecast
-misses by 4.4\%. We traced that miss to a difference between the charge a knot sources and the charge it feels. Using
-both charges, we then predicted the force ratio between dissimilar knots to 0.017\%, and the absolute pull between two
-knots at a lattice spacing not used for a pair run to 0.24\% and 0.02\% at two separations. The forecast using only the
-active charge falls outside the 0.75\% tolerance set in advance.
+With no gravity action put in, the vacuum of matter on a counted lattice (the Counted-Vacuum Model, CVM) produces gravity.
+In the CVM, each piece of matter is weighted by how fast the local clock ticks. Because the vacuum resists changes
+in that tick rate, two bodies pull toward each other. We test whether that pull can be predicted in advance. First we
+measure how the empty vacuum responds and how strongly each body, taken alone, affects the clock rate. Then we combine
+the two into a forecast of the pair's pull, with nothing fitted to the pair itself.
 
-We report two extensions separately from that claim. In the tensor sector, a spinor Pauli--Villars spectrum gives
-ratios close to linearised general relativity when read from a subtracted response; the remaining raw graviton-mass
-term shrinks toward the continuum limit without tuning, and the physical fermions carry positive spectral weight below
-the regulator scale. New in this version, we let the vacuum choose the metric itself. With clock rate and cell shapes
-left free and one event per unit proper volume imposed, the vacuum picks general relativity's clock-to-space relation
-($\gamma = 1.007$) with one Newton constant (to 0.4\%). One nonlinear spinor construction passes six of nine frozen
-forecasts, including the nonlinear growth of a static field (1.04524 against 1.04535); its three misses shrink as the
-grid is refined. At low frequency the vacuum radiates tensor waves at light speed with Newton's constant to 0.4\%, and
-the lapse acts as a constraint, but at finite spacing a small relabelling residual makes the constraint sectors grow
-slowly. On a random substrate built from the metric, relabelling costs nothing and the lattice's uniform
-graviton-mass-type term is absent ($-0.0015 \pm 0.0008$ against 0.0098 on the regular lattice in four dimensions).
-The origin of the frame, full dynamics and a random spinor substrate remain open.
+We also report two extensions, separately from that claim: whether the same vacuum gives gravitational waves the
+right properties, and what happens when the vacuum is left to choose the geometry itself.
+\smallskip\noindent\textbf{Findings.}
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item For flat sheets of extra mass, the forecast pull matches the measured pull to better than 1\%.
+\item Pairs of knotted particles always attract, with a pull that falls off as the inverse square of distance.
+\item The first knot forecast missed by 4.4\%: on a lattice, the pull a body gives differs slightly from the pull it
+  feels. Allowing for this, two later forecasts made in advance held, one to 0.017\% and one to within 0.24\%.
+\item In the extensions, gravitational waves come close to general relativity, apart from a lattice effect that fades
+  as particles span more sites.
+\item Left to choose the geometry itself, the vacuum picks general relativity's relation between clocks and space,
+  with one Newton constant to 0.4\%.
+\item On a random substrate in place of a regular grid, the two lattice effects we tested there are absent.
+\item Still open: where the local frame comes from, full dynamics, and a random substrate built for spinors.
+\end{itemize}
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
-In this study, we investigate whether static interactions between two sources can be predicted independently of their
-measured pair interaction. Using the Counted-Vacuum Model (CVM), we combine the computed response of a source-free
-vacuum with charges measured on isolated sources to predict their interaction without fitting model parameters to the
-pair-interaction data. The model and the tests are ours. We use ``counted vacuum'' to describe how the matter terms
-are weighted.
+This work grew out of one question: what is the mechanism of gravity? General relativity describes gravity as curved
+spacetime, but it does not say what, physically, does the curving. Curvature may be the large-scale description of
+some discrete physics we have not yet identified. Our approach has been to make spacetime and the fields that build
+particles discrete, on lattices or rule-based substrates, and ask whether gravity comes out. A discrete substrate also
+avoids the infinities of continuum fields, and we hoped it would point toward a link between quantum mechanics and
+gravity.
 
-Sakharov proposed that the Einstein--Hilbert action might arise from vacuum fluctuations of matter fields on a curved
-background, with Newton's constant set by the matter spectrum and the
-cutoff~\cite{Sakharov1967,Adler1982,Visser2002}. In the continuum, the coefficients diverge and a cutoff must be
-supplied. A lattice supplies a finite cutoff, so the proposal can be tested as a calculation: compute the vacuum
-response and compare its predictions with measurements made in the same model.
+The programme began with Paul LaViolette's Model G, a reaction--diffusion model in which soliton-like particles form as stable
+patterns in a chemical-like background. In that model a stationary particle leaves no net long-range field, so it
+cannot produce gravity. We then built our own conserved-carrier variant (Model Gc), which does give an inverse-square
+pull. Following that thread led us away from chemistry and toward clocks: treating the local tick rate as the thing
+that gravity changes, and counting events to set how matter is weighted. That brought us to an old idea of Sakharov's,
+that gravity's stiffness is not put in by hand but supplied by the vacuum of the matter fields
+themselves~\cite{Sakharov1967,Adler1982,Visser2002}. In the continuum that idea needs an arbitrary cutoff. A lattice
+supplies one, so the idea becomes a calculation that can be checked.
 
-The test follows four steps:
+The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
+the local clock ticks, and the vacuum of that matter resists changes in the tick rate. The question we test is whether
+that resistance, computed in empty space, predicts how two bodies pull on each other. The test has four steps:
 \begin{enumerate}
-\item Compute the vacuum's quadratic response to the lapse with no sources present.
-\item Measure the charge of each source separately.
-\item Combine the vacuum response and isolated-source measurements into a forecast, then commit it to the research
-  repository.
-\item Run the two-source system and compare the result with the forecast.
+\item Work out how the empty vacuum responds to a change in clock rate.
+\item Measure, for each body on its own, how strongly it affects the clock rate.
+\item Combine the two into a forecast of the pair's pull, and commit the forecast to the repository.
+\item Put the two bodies together and compare the measured pull with the forecast.
 \end{enumerate}
-We apply this method first to planar mass defects (Section~\ref{sec:planar}), then to bound Skyrme knots
-(Section~\ref{sec:knots}), dissimilar knots (Section~\ref{sec:ep}), and finally an absolute-pull test at a new lattice
-spacing (Section~\ref{sec:abs}). The first knot-amplitude forecast failed. We report that failure because it led to
-the next two prospective tests.
+Nothing in the forecast is fitted to the pair. We apply the test first to flat sheets of extra mass
+(Section~\ref{sec:planar}), then to pairs of knotted particles (Section~\ref{sec:knots}), to unlike pairs
+(Section~\ref{sec:ep}), and finally to the absolute pull at a new lattice spacing (Section~\ref{sec:abs}). The first
+forecast for the knots missed. We report the miss because it is what led to the next two forecasts, which were made in
+advance and held.
 
-The central claim is limited to the static, weak-field tests of Section~\ref{sec:forecast}: a specified counted
-Dirac--K\"ahler vacuum can predict source interactions from its independently computed response and measurements made
-on the isolated sources, without fitting to the pair-interaction data. In those tests the lapse~\cite{ADM1962} and
-metric are prescribed backgrounds on a fixed, labelled lattice.
+The central claim is narrow. It covers only the static, weak-field tests of Section~\ref{sec:forecast}: the counted
+vacuum, computed on its own, predicts how bodies attract from measurements on each body alone. In those tests the clock
+rate and geometry are set by us on a fixed, labelled lattice; the vacuum does not yet choose them.
 
-Two extensions follow, each with different matter or a different prescription, so neither is part of the central
-claim. Section~\ref{sec:tensor} reads the tensor sector of the vacuum response. Section~\ref{sec:metric}, new in this
-version, asks what the vacuum does when the clock rate, the cell shapes, the frame and the connection are left for it
-to choose, how it behaves at low frequency, and what changes when the regular lattice is replaced by a random one.
+Two extensions follow and are not part of that claim. Section~\ref{sec:tensor} asks whether the same vacuum gives
+gravitational waves the right properties. Section~\ref{sec:metric}, new in this version, lets the vacuum choose the
+geometry itself, looks at slowly changing fields, and replaces the regular lattice with a random one.
 Section~\ref{sec:discussion} discusses what the tests establish, Section~\ref{sec:limits} lists their limits, and
 Section~\ref{sec:open} lists the open questions. Appendix~\ref{app:changes} lists what changed from version 1.1.
 
 \subsection{Notable concepts}\label{sec:concepts}
 Three ideas carry most of the paper and may be useful beyond this model.
 \begin{itemize}
-\item \textbf{Active versus passive charge on a lattice.} We distinguish the charge a body sources ($Q_a$, the
-  integral of $\partial E/\partial N$) from the charge it feels in an imposed lapse gradient ($Q_p$), and measure both
-  on an isolated body. On the lattice they differ, by an amount that depends on the body's internal stress and shrinks
-  approximately as $h^2$ over the spacings tested. Using that split turned a 4.4\% amplitude miss into two prospective
-  tests (Sections~\ref{sec:ep} and~\ref{sec:abs}).
-\item \textbf{A counting rule for lapse weights, and where it comes from.} Weighting each term by local ticks,
-  crossed links and shared-cell densities, $N^{\,1+\ell+d(p-1)}$ (rule U), reproduces the covariant lapse dependence
-  of the first-order fermion, gauge and contact terms tested, with no rescaling of fields
-  (Appendix~\ref{app:counting}). The rule follows from one postulate: each event is one unit of proper four-volume,
-  and the rules are the same everywhere in proper units (Section~\ref{sec:derive}).
-\item \textbf{Lattice terms that are not gravity.} Several terms that would spoil general relativity (a raw
-  graviton mass, a cost for rotating the frame, a cost for relabelling points) turn out to be properties of the
-  regular, labelled lattice. They shrink without tuning as the masses fall relative to the lattice spacing, and the
-  two we tested on a random substrate built from the metric are absent there (Fig.~\ref{fig:artefacts}).
+\item \textbf{The pull a body gives and the pull it feels.} On a lattice, how strongly a body disturbs the clock rate
+  is not quite the same as how strongly it responds to a clock-rate slope. The difference depends on the body's
+  internal stress and shrinks as the lattice gets finer. Keeping the two apart turned a 4.4\% miss into two forecasts
+  that held (Sections~\ref{sec:ep} and~\ref{sec:abs}).
+\item \textbf{One counting rule for all the matter terms.} A single rule, based on counting ticks, links crossed and
+  shared cells, gives every tested matter term the same dependence on clock rate that general relativity requires
+  (Appendix~\ref{app:counting}). The rule follows from one assumption: each event is one unit of spacetime volume,
+  and the rules are the same everywhere when measured in local units (Section~\ref{sec:derive}).
+\item \textbf{Lattice effects that are not gravity.} Several effects that would spoil general relativity (a mass for
+  the graviton, a cost for rotating the local frame, a cost for relabelling points) turn out to come from the regular,
+  labelled lattice. They fade as particles span more sites, and the two we tested on a random substrate are absent
+  there (Fig.~\ref{fig:artefacts}).
 \end{itemize}
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -678,9 +676,11 @@ one four-dimensional calculation with the spinor design, a random substrate and 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Open questions}\label{sec:open}
 \begin{enumerate}
-\item \textbf{Where the frame comes from.} In the continuum limit the frame is the cell shape up to rotation; at
-  finite spacing a free frame would twist (Section~\ref{sec:frame}). Exact local rotations at finite spacing would need
-  a lattice fermion with an explicit spinor index and Spin(4) link transporters, a new discretisation.
+\item \textbf{Where the frame comes from.} When particles span many lattice sites, the frame is fixed by the cell's shape, apart from an
+  overall rotation that costs nothing. When they span only a few sites, the vacuum slightly prefers to rotate a free
+  frame (Section~\ref{sec:frame}). This happens because the Dirac--K\"ahler fermion spreads its spinor components over
+  each cell rather than keeping them at one point. Making local rotations exactly free would need a different lattice
+  fermion, one that keeps all spinor components at each site and carries a rotation matrix on each link.
 \item \textbf{The misses of the nonlinear construction.} The one-$G$ ratio, tensor-wave growth and grid check of
   Section~\ref{sec:onecon} improve on a finer grid, but that is one post hoc grid size, not a convergence study.
 \item \textbf{Full dynamics.} A moving or switched source, radiation emitted and absorbed in real time, and nonlinear
