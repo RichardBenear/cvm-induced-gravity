@@ -142,3 +142,76 @@ Tensor-sector additions (2026-12-08), copied from Model-Gc commit `2726807527474
 | `docs/reviews/GC125_note.md` | `results/EX-GC125/EX-GC125_note.md` | `02e28a0a92f29bc73585b81b893b267fb8965cd7125a8ba2bfa793b9b28d489b` |
 | `data/tensor/gc126_results.json` | `results/EX-GC126/EX-GC126_results.json` | `d8bf7c74cf690d0c7d953c994f7ebb1e6e8d3f14061dd1c5514a964223aba164` |
 | `docs/reviews/GC126_note.md` | `results/EX-GC126/EX-GC126_note.md` | `b7a9e7d8d8675c5a4f099a9d0992e16f9521718951c078c85535bf7fc7c08c29` |
+
+
+## Version 2 additions (2026-12-10): studies GC127–GC133
+
+Copied 2026-12-10 for Section 5 of the paper (version 2). The SHA-256 of each copy was checked against the source file
+at the commit shown:
+
+- `4bbb4e7` = `4bbb4e7c6d673d367162e2a28e39ebf6a4feb4cb`, Model-Gc `main` (2026-12-09, after the GC132 merge).
+  GC127–GC132.
+- `b63d6c6` = `b63d6c6d1dcfa9fabcc83ed62cb1c70ebf42197a`, Model-Gc branch `claude/project-thread-fyjzn9` (PR #178,
+  2026-12-10), the GC133 records and notes. That branch was not yet merged when these files were copied.
+
+All of GC127–GC133 are PI CLOSED (GC127 2026-12-08; GC128, GC129, GC130, GC131, GC132 2026-12-09; GC133
+2026-12-10). The study notes are verbatim copies at the commits above, so some still say "closure pending"; the
+closure markers were added to Model-Gc later.
+
+These are **scored and recomputed outputs**, not raw records. `reproduce/check_extension.py` checks every number
+quoted in Section 5 against them; it does not reconstruct them. The raw records, drivers, scorers and separate
+recomputation scripts stay in Model-Gc (`results/EX-GC127/` … `results/EX-GC133/`, `src/exgc127*.py` …
+`src/exgc133*.py`), and each study's plan, with its frozen forecasts, is in Model-Gc `spec/EX-GC1NN_plan.md`.
+Figure 6 also reads `data/tensor/gc124_results.json` (copied for version 1.1, above).
+
+### Forecasts were frozen before the runs (Section 5)
+
+In each row the first commit is an ancestor of the results commit (`git merge-base --is-ancestor`, checked
+2026-12-10).
+
+| Study | Forecasts / driver committed | Results committed |
+|---|---|---|
+| GC127 Stage 1 | `dcdbaf6` (plan), `7c738e9` (driver before production) | `78fc227` |
+| GC127 Stage 2c | `178060e` | `780088b` |
+| GC128 | `f308b4a` (plan), `1e81be2` (driver and amendments before production) | `4022fa6` |
+| GC129 | `fc0272c` (engine, gates, driver, scorer, recompute before production) | `47fd457` |
+| GC130 | `e2fdcb2` | `f113602` |
+| GC131 | `2613b59` (plan and driver before the run) | `6045ea2` |
+| GC132 | `f8adfed` (forecasts), `74c02e6` (driver before any record) | `c7afee7` |
+| GC133 A | `4bd01a3` (forecasts), `b55947f` (driver) | `0ec8d81` |
+| GC133 B | `d5e46d8` | `bf441c9` |
+| GC133 C | `4b70ec0` | `1a1ace5` |
+| GC133 D | `023e035` | `af51df8` |
+| GC133 E | `9b2859c` | `b63d6c6` |
+
+| This repository | Model-Gc path | Commit | SHA-256 |
+|---|---|---|---|
+| `data/metric/gc127_results.json` | `results/EX-GC127/EX-GC127_results.json` | `4bbb4e7` | `582c89503af0e2654034a0d508dd687bb4ae665651bf96da8261040a20a99e39` |
+| `data/metric/gc127_stage2c_results.json` | `results/EX-GC127/stage2c/results.json` | `4bbb4e7` | `69c81c0d44550780769154df0ab97000b37bcf55b92ae6a63c7d9fa9fb4e8f39` |
+| `docs/reviews/GC127_note.md` | `results/EX-GC127/EX-GC127_note.md` | `4bbb4e7` | `69e8d4eea46066d6e3819412e1f1361f244a0baab90d0a26d6496bfbd4e0a42f` |
+| `docs/reviews/GC127_stage2c_note.md` | `results/EX-GC127/stage2c/EX-GC127_stage2c_note.md` | `4bbb4e7` | `93ebddd7d38d12b1c16f3998078235b97050e374d7fc4e7f46d29475b344b39f` |
+| `data/metric/gc128_stage0.json` | `results/EX-GC128/EX-GC128_stage0.json` | `4bbb4e7` | `4632a78234d55b0eb2c2b100cf3f80a470ae2f43b14a8d11be1f5f22063769ee` |
+| `data/metric/gc128_stage2_scores.json` | `results/EX-GC128/stage2/EX-GC128_stage2_scores.json` | `4bbb4e7` | `ad8c48b494180aecc7ae7741ffe6bcb8c26061da08ece5d0d84983235ee2c227` |
+| `docs/reviews/GC128_note.md` | `results/EX-GC128/EX-GC128_note.md` | `4bbb4e7` | `22986c176633f23e8d7269527b6332a8f71979698d86c0b654022b4489d25a74` |
+| `data/metric/gc129_results.json` | `results/EX-GC129/EX-GC129_results.json` | `4bbb4e7` | `fd429749d5948af49cb45fc57a84740c27e1f4c7b874557f7555e6352bd8181b` |
+| `data/metric/gc129_recompute.json` | `results/EX-GC129/EX-GC129_recompute.json` | `4bbb4e7` | `11f04c5c6531f70ec9fa3310870d3ec70d6d4a652e25eb54eb14ebd7d5d2fe71` |
+| `data/metric/gc129_posthoc_Lt14.json` | `results/EX-GC129/posthoc_Lt14/summary.json` | `4bbb4e7` | `90046d92a131eb77ae9df4da129d174e73f9381dc733b60aed9f3f7eec31c37f` |
+| `docs/reviews/GC129_note.md` | `results/EX-GC129/EX-GC129_note.md` | `4bbb4e7` | `98da8a9c5eda214c80f7258dfe45f6ea6af04ccc99070180558ca0ac18e71928` |
+| `data/metric/gc130_results.json` | `results/EX-GC130/EX-GC130_results.json` | `4bbb4e7` | `78f88c4d7472fc6034de1eaba50cfc94deca35145dc2d5e9be9989be7f6a8788` |
+| `data/metric/gc130_posthoc_connection_mass.json` | `results/EX-GC130/posthoc_connection_mass.json` | `4bbb4e7` | `35028e4586a6a60be43120386c31f407a3cbea3c92e767fd6287967fe6621f09` |
+| `docs/reviews/GC130_note.md` | `results/EX-GC130/EX-GC130_note.md` | `4bbb4e7` | `0e9626501d6d712eb9ec5c6ebe329552ffba83e10d21a75bdd4b4005decf7e39` |
+| `data/metric/gc131_results.json` | `results/EX-GC131/EX-GC131_results.json` | `4bbb4e7` | `1858c153e895ad1a1673add87bd585323d242e72fb157e4b66153ba00e4d976e` |
+| `docs/reviews/GC131_note.md` | `results/EX-GC131/EX-GC131_note.md` | `4bbb4e7` | `e231aec259ad2b8377bbb06e4b1446444e786ba9ddc2626e964a62066ad3c406` |
+| `data/metric/gc132_results.json` | `results/EX-GC132/EX-GC132_results.json` | `4bbb4e7` | `f86371bd86e2687db57f6df16a55d80b30ecb10175b3f0e0ee39566455aeeb3e` |
+| `data/metric/gc132_recompute.json` | `results/EX-GC132/EX-GC132_recompute.json` | `4bbb4e7` | `5d10865b193b90526ee6395e335c03ef4348c1c8596bbaa00416d335d6716041` |
+| `docs/reviews/GC132_note.md` | `results/EX-GC132/EX-GC132_note.md` | `4bbb4e7` | `6608a6ced37ef09823b9ddbf2bfe0f91cf4817bcca78d6a038b1dd235c998ceb` |
+| `data/metric/gc133A_results.json` | `results/EX-GC133/EX-GC133_results.json` | `b63d6c6` | `df7f63f53bb4fd8ed05bb15e3dc996985b986be38f7228a4a76aed4e9961812c` |
+| `docs/reviews/GC133A_note.md` | `results/EX-GC133/EX-GC133_note.md` | `b63d6c6` | `517012d6dc00f11d226a6b12fbad3b09969b045cb7b826f3cb8894bad5d294ed` |
+| `data/metric/gc133B_results.json` | `results/EX-GC133/stageB/EX-GC133B_results.json` | `b63d6c6` | `0bc7d1640443e3abdd7edbf5fa77c6f2a3a1befdca90c618afbfac776838e8a0` |
+| `docs/reviews/GC133B_note.md` | `results/EX-GC133/stageB/EX-GC133B_note.md` | `b63d6c6` | `c3b2884f38d4d08bf9c862bb72f2dfded4483a66f1a0b0390cbba2c734f99b88` |
+| `data/metric/gc133C_results.json` | `results/EX-GC133/stageC/EX-GC133C_results.json` | `b63d6c6` | `31a31c4b6d5fa835dc1de127b7829de53e85b8468ec3eca4dbc8d7dc902680f6` |
+| `docs/reviews/GC133C_note.md` | `results/EX-GC133/stageC/EX-GC133C_note.md` | `b63d6c6` | `67375a54f51ca2c1960de6a05cb2a7199fcfa975ccdeb331f5f5b215dd06ca6e` |
+| `data/metric/gc133D_results.json` | `results/EX-GC133/stageD/EX-GC133D_results.json` | `b63d6c6` | `9a3d7dd766b4505e053a80c38212dd3711af108031a7848f06ccf909be673535` |
+| `docs/reviews/GC133D_note.md` | `results/EX-GC133/stageD/EX-GC133D_note.md` | `b63d6c6` | `02505724d72f3ec86ae91b356c28718a64aad0cfad92c6138b60b666f63dc034` |
+| `data/metric/gc133E_results.json` | `results/EX-GC133/stageE/EX-GC133E_results.json` | `b63d6c6` | `0357812e115d6614a6bb0e52a0e53bc79b18ccda8b4a4706041950aa7c276ff4` |
+| `docs/reviews/GC133E_note.md` | `results/EX-GC133/stageE/EX-GC133E_note.md` | `b63d6c6` | `f84714e546d05c52cabf7b6211c7614617080fe2a3d8918a166f8f44c672e7b7` |

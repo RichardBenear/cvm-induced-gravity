@@ -6,8 +6,9 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 1.0 (2026-12-06), reviewed (Codex). The prospective absolute-amplitude test of the knot result
-(GC123) was run and passed before release.
+**Status:** version 2.0 (2026-12-10). Version 1.1 (2026-12-07) is archived on Zenodo; version 2 rewrites the text in
+the author's style and adds Section 5 (the metric as the vacuum's own variable, studies GC127–GC133). Version 2 has not
+yet had an external (Codex) review.
 
 ## The claim, in one paragraph
 
@@ -42,6 +43,14 @@ This **reconstructs** three published comparisons from the archived run records.
 The script compares its output with `reproduce/expected.json` and with the archived outputs of the original
 recomputation scripts, and exits non-zero on any mismatch.
 
+```
+python reproduce/check_extension.py
+```
+
+This **checks** the numbers quoted in Section 5 (version 2) against the archived scored and recomputed outputs of
+studies GC127–GC133 in `data/metric/`. It reads those outputs; it does not reconstruct them from raw records, which
+stay in the research repository.
+
 ## Layout
 
 | Path | What it is |
@@ -53,6 +62,8 @@ recomputation scripts, and exits non-zero on any mismatch.
 | `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `data/gc123/` | Absolute-amplitude test at h = 0.12: isolated-knot record, frozen forecast, pair records |
 | `data/gc98/` | Light under two counting rules: speed and bending records (figure 4) |
+| `reproduce/check_extension.py` | Checks the Section 5 numbers against `data/metric/` |
+| `data/metric/` | Version 2 extension: scored outputs of GC127–GC133 (free clock and cell shapes, nonlinear spinor construction, frame and connection, low-frequency dynamics, random substrate) |
 | `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5, the GC124 mass scaling and the GC124–126 ghost tests; read from scored outputs, not from raw records) |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
 | `paper/` | LaTeX source (`main.tex`) and `make_figures.py`, which reads committed records only |
