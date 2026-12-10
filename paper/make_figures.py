@@ -1,5 +1,5 @@
 """Figures for the paper, computed from committed records only (data/). Run: python paper/make_figures.py
-Writes paper/figures/fig1_planar, fig2_knots and fig3_ep (.pdf and .png). Reuses the reconstruction in reproduce/check_static.py."""
+Writes paper/figures/fig1_planar ... fig6_artefacts (.pdf and .png). Reuses the reconstruction in reproduce/check_static.py."""
 import json, sys
 from pathlib import Path
 import numpy as np
@@ -142,5 +142,42 @@ def fig5():
     return ratio
 
 
+def fig6():
+    """Extension (v2): finite-spacing lattice terms against the mass scale s, and random against regular substrates.
+    Read from the scored outputs of GC124 (data/tensor) and GC128-GC133 (data/metric)."""
+    T, M = ROOT / 'data' / 'tensor', ROOT / 'data' / 'metric'; J = lambda p: json.loads(p.read_text())
+    a = J(T / 'gc124_results.json')['A']['designs']['A']
+    mg = [a['s=1 GC118']['mg_over_mu'], a['s=1/sqrt2 L24']['mg_over_mu'], a['s=1/2 L28']['mg_over_mu']]
+    g131 = J(M / 'gc131_results.json')['r']
+    rot = [0.5 * (g131[f'{k}_zx'] + g131[f'{k}_xy']) for k in ('s1.0000', 's0.7071', 's0.5000')]
+    g132 = J(M / 'gc132_results.json')['measures']
+    rho = [g132['1.0']['rho_g'], g132['0.5']['rho_g']]
+    grow = [max(abs(v[1]) for v in g132[k]['speeds']['S']['v']) for k in ('1.0', '0.5')]
+    s3, s2 = np.array([1, 2 ** -0.5, 0.5]), np.array([1, 0.5])
+    fig, ax = plt.subplots(1, 2, figsize=(6.6, 2.9))
+    ax[0].plot(s3, np.array(mg) / mg[0], 'o-', ms=4, lw=0.8, mfc='none', color='#1f4e79', label=r'raw graviton mass $m_g/\mu$ (GC124)')
+    ax[0].plot(s3, rot, 's-', ms=4, lw=0.8, mfc='none', color='#3a8f5c', label='frame-rotation term / tensor (GC131)')
+    ax[0].plot(s2, np.array(rho) / rho[0], '^-', ms=4.5, lw=0.8, mfc='none', color='#c2702b', label=r'relabelling residual $\rho_g$ (GC132)')
+    ax[0].plot(s2, np.array(grow) / grow[0], 'v-', ms=4.5, lw=0.8, mfc='none', color='#8c3b8c', label='constraint-sector growth rate (GC132)')
+    ss = np.array([0.5, 1])
+    for k, ls in ((1, ':'), (2, '--')):
+        ax[0].plot(ss, ss ** k, 'k' + ls, lw=0.6); ax[0].text(0.52, 0.5 ** k * 1.05, f'$s^{k}$', fontsize=7)
+    ax[0].set_xscale('log'); ax[0].set_yscale('log'); ax[0].set_xlabel('mass scale s (masses x lattice spacing)')
+    ax[0].set_ylabel('value / value at s = 1'); ax[0].legend(frameon=False, fontsize=5.6, loc='lower right')
+    from matplotlib.ticker import ScalarFormatter, NullFormatter
+    ax[0].xaxis.set_major_formatter(ScalarFormatter()); ax[0].xaxis.set_minor_formatter(NullFormatter())
+    ax[0].set_xticks([0.5, 0.71, 1])
+    g128 = J(M / 'gc128_stage2_scores.json')['scores']; d = J(M / 'gc133D_results.json')['table']; e = J(M / 'gc133E_results.json')
+    rows = [('2D Euclidean\nclock vs space\n(GC128)', g128['G2']['values'][0]['mean'], g128['G2']['values'][0]['sem'], g128['Q2']['KR0']),
+            ('3D Euclidean\nuniform shear\n(GC133 D)', d['10|off']['mean'], d['10|off']['sem'], d['10|off']['K_R_L']),
+            ('4D Euclidean\nuniform shear\n(GC133 E)', e['mean'], e['sem'], e['K_R_L4'])]
+    for i, (lab, m, se, kr) in enumerate(rows):
+        ax[1].plot(i - 0.12, 1, 's', ms=6, color='0.35', mfc='none', label='regular lattice' if i == 0 else None)
+        ax[1].errorbar(i + 0.12, m / kr, yerr=se / kr, fmt='o', ms=5, color='#c2702b', capsize=2, label='random substrate' if i == 0 else None)
+    ax[1].axhline(0, color='k', lw=0.5); ax[1].set_xticks(range(3), [r[0] for r in rows], fontsize=6.5); ax[1].set_xlim(-0.6, 2.6)
+    ax[1].set_ylabel('vacuum cost / regular-lattice value'); ax[1].legend(frameon=False, fontsize=6.5, loc='center right')
+    fig.tight_layout(); [fig.savefig(OUT / f'fig6_artefacts.{ext}') for ext in ('pdf', 'png')]; plt.close(fig)
+
+
 if __name__ == '__main__':
-    fig1(); fig2(); fig3(); fig4(); print('uniform/gradient', fig5()); print('wrote', *sorted(p.name for p in OUT.iterdir()))
+    fig1(); fig2(); fig3(); fig4(); print('uniform/gradient', fig5()); fig6(); print('wrote', *sorted(p.name for p in OUT.iterdir()))
