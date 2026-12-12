@@ -2,7 +2,7 @@
   "title": "Induced Gravity from a Counted-Vacuum Model",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "description": "Can a vacuum response computed without any sources, together with charges measured on isolated sources, predict the interaction between two sources with nothing fitted? We test this in the Counted-Vacuum Model (CVM), a lattice model in which matter terms are weighted by counting local tick rates (the lapse) and the zero-point response of counted Dirac-Kähler fermions gives the lapse a positive, attractive stiffness. Every forecast was committed before the run that tested it. For two planar mass defects the forecast predicted held-out pair energies to 0.7% and forces to 0.75%. For two bound Skyrme knots the pull fell as d^-2.007, but the first amplitude forecast missed by 4.4%; after the data, we traced the miss to a difference between the charge a knot sources (active) and the charge it feels (passive). Forecasts that use both charges then passed two prospective tests: a force ratio between dissimilar knots (to 0.017%), and the absolute pull between two knots at a lattice spacing never used for a pair (to 0.24% and 0.02% at two separations). Two extensions are reported separately. In the tensor sector, a spinor Pauli-Villars spectrum gives ratios close to linearised general relativity, read from a subtracted response. New in version 2, the vacuum is allowed to choose the metric: with clock rate and cell shapes free and one event per unit proper volume, it selects general relativity's clock-to-space relation (gamma = 1.007) with one Newton constant; one nonlinear spinor construction passes six of nine frozen forecasts; at low frequency it radiates tensor waves with Newton's constant to 0.4% and the lapse is a constraint, but at finite spacing a relabelling residual makes the constraint sectors grow slowly; and on a random substrate built from the metric, relabelling costs nothing and the lattice's uniform graviton-mass-type term is absent. This record contains the paper (LaTeX source and PDF), the archived run records and scored outputs, a one-command numpy check that reconstructs the four static comparisons, and a check of the version 2 extension numbers.",
+  "description": "<p>With no gravity action put in, the ground-state fluctuations of the matter fields on a counted lattice (the Counted-Vacuum Model, CVM) produce gravity. In the CVM, each piece of matter is weighted by how fast the local clock ticks, and these fluctuations resist changes in the tick rate and in the shape of space. From that resistance alone we forecast how bodies attract, and we find that the same fluctuations carry gravitational waves, choose the geometry of general relativity, and keep these properties when the regular lattice is replaced by a random scatter of events.</p><p><strong>Findings.</strong></p><ul><li><em>Static pull, forecast in advance.</em> Measuring the empty vacuum and each body on its own predicts the pull between two bodies with nothing fitted: to better than 1% for flat sheets of mass, and to a fraction of a per cent for bound knotted particles once the lattice difference between the pull a body gives and the pull it feels is included. Knots always attract, with an inverse-square fall-off.</li><li><em>One Newton constant.</em> The static pull, the slowing of clocks, gravitational waves and the radiation from a moving source all share one Newton constant, to within a few per cent.</li><li><em>Gravitational waves.</em> Waves in the shape of space travel at the speed of light and carry positive energy below the regulator scale.</li><li><em>The vacuum chooses the geometry.</em> Left free, the vacuum slows clocks near a mass, sets the relation between clocks and space that gives the full light bending of general relativity, and treats the clock rate as a constraint, as general relativity does.</li><li><em>Dynamics.</em> The vacuum's slowly varying response is general relativity's, with a lattice effect that fades as the lattice gets finer.</li><li><em>A random substrate.</em> On randomly placed events, the effects that belong to the regular lattice are absent: no subtraction is needed, the vacuum is exactly indifferent to how its points are labelled in four dimensions, and the curved-space response gives one Newton constant consistent with the continuum value at the present precision (tens of per cent).</li></ul><p>This record contains the paper (LaTeX source and PDF), the archived run records and scored outputs, a one-command numpy check that reconstructs the static comparisons, and a check of the numbers behind the extension sections (Sections 5 to 8).</p>",
   "creators": [
     {
       "name": "Benear, Richard",
@@ -10,7 +10,7 @@
     }
   ],
   "license": "cc-by-4.0",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "language": "eng",
   "keywords": [
     "induced gravity",
@@ -23,7 +23,8 @@
     "active and passive mass",
     "prospective forecast",
     "random substrate",
-    "relabelling invariance"
+    "relabelling invariance",
+    "gravitational waves"
   ],
   "notes": "AI assistance (Claude, Anthropic; ChatGPT/Codex, OpenAI) is disclosed in the paper's acknowledgements. Code and data are MIT-licensed (LICENSE); the paper and figures are CC BY 4.0 (paper/LICENSE.md).",
   "related_identifiers": [
