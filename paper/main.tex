@@ -48,6 +48,12 @@ these properties when the regular lattice is replaced by a random scatter of eve
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Introduction}\label{sec:intro}
+\paragraph{In brief.} This paper tests Sakharov's induced gravity on a discrete substrate, with no gravity action
+in the starting point. Space and time are made of events, and each event counts as one unit of proper four-volume. Local
+clock rates (the lapse $N_x$) set how much each piece of matter weighs, by counting the events it occupies. Integrating
+out the matter fields then gives the vacuum a stiffness against changes in clock rate and in the shape of space. That
+stiffness is gravity, and everything in the paper is a test of what it does.
+
 This work grew out of one question: what is the mechanism of gravity? General relativity describes gravity as curved
 spacetime, and curvature may be the large-scale description of discrete physics underneath. Our approach has been to
 make spacetime and the fields that build particles discrete, on lattices or rule-based substrates, and ask whether
@@ -61,6 +67,15 @@ is weighted. That brought us to an old idea of Sakharov's, that gravity's stiffn
 matter fields themselves~\cite{Sakharov1967,Adler1982,Visser2002}. In the continuum that idea needs an arbitrary
 cutoff. A lattice supplies one, so the idea becomes a calculation that can be checked.
 
+\paragraph{Where this fits.} Induced gravity has a long history. Sakharov proposed it in 1967; Adler and Visser
+developed the effective-action picture~\cite{Sakharov1967,Adler1982,Visser2002}; and work on vacuum entanglement
+showed that the entanglement entropy across a surface is renormalised in the same way as $1/G$, so that in induced
+gravity it comes out as one quarter of the area in Planck units~\cite{BKLS1986,Srednicki1993,Jacobson1994,SusskindUglum1994}. Lattice field theory supplies the tools for
+putting fermions, spinors and solitons on a discrete grid. This paper brings these together in one framework and adds
+four things of its own: a counting rule that ties matter's clock-rate weights to proper four-volume; the separation of
+the pull a body gives from the pull it feels; a side-by-side comparison of regular lattices with random substrates
+built from the geometry; and forecasts committed before every test.
+
 The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
 the local clock ticks, and the vacuum of that matter resists changes in the tick rate. The paper makes three claims,
 each tested by forecasts committed before the runs that tested them:
@@ -71,7 +86,9 @@ each tested by forecasts committed before the runs that tested them:
   speed of light with one Newton constant, chooses general relativity's static metric for itself, and responds to
   slowly changing sources as general relativity does (Sections~\ref{sec:tensor}--\ref{sec:dynamics}).
 \item \textbf{The lattice effects belong to the regular lattice.} The terms that spoil general relativity at finite
-  spacing are absent on a random substrate built from the geometry itself (Section~\ref{sec:random}).
+  spacing are absent on a random substrate built from the geometry itself. Relabelling invariance, the discrete form
+  of general relativity's freedom to choose coordinates, is the ingredient that keeps lattice artefacts out of
+  long-wavelength gravity (Section~\ref{sec:random}).
 \end{enumerate}
 The static forecasts follow four steps: work out how the empty vacuum responds to a change in clock rate; measure, for
 each body on its own, how strongly it affects the clock rate; combine the two into a forecast of the pair's pull and
@@ -88,8 +105,9 @@ which also hold the full detail behind each section.
 \subsection{Notable concepts}\label{sec:concepts}
 Four ideas carry most of the paper and may be useful beyond this model.
 \begin{itemize}
-\item \textbf{The pull a body gives and the pull it feels.} On a lattice, how strongly a body disturbs the clock rate
-  differs slightly from how strongly it responds to a clock-rate slope. The difference depends on the body's internal
+\item \textbf{The pull a body gives and the pull it feels.} A body's \emph{active} charge $Q_a$ measures how strongly
+  it disturbs the clock rate around it; its \emph{passive} charge $Q_p$ measures how strongly it responds to a
+  clock-rate slope imposed from outside. On a lattice the two differ slightly. The difference depends on the body's internal
   stress and shrinks as the lattice gets finer. Keeping the two apart turned a 4.4\% miss into two forecasts that held
   (Sections~\ref{sec:ep} and~\ref{sec:abs}).
 \item \textbf{One counting rule for all the matter terms.} A single rule, based on counting ticks, links crossed and
@@ -528,6 +546,25 @@ events supplies it exactly. This suggests a mechanism of the kind we set out to 
 matter vacuum on a substrate of events that carries no labels.
 
 % ---------------------------------------------------------------------------------------------------------------
+\section{Implications}\label{sec:implications}
+\begin{enumerate}
+\item \textbf{Induced gravity as a calculation.} An emergent metric, a spin-2 wave sector and a Newton constant all
+  arise from the fluctuations of the matter vacuum, with no bare Einstein--Hilbert term. On a lattice, Sakharov's
+  idea becomes a calculation with definite answers, and its forecasts can be checked in advance.
+\item \textbf{The regulator matters.} The sign of the induced stiffness and the health of the wave sector depend on
+  how the discretisation meets curvature, a lattice form of the $\xi R$ ambiguity. Dirac--K\"ahler fermions for the
+  static pull, and spinors with heavy Pauli--Villars partners for the waves, are choices that give general
+  relativity's signs, and the paper shows which choices do so.
+\item \textbf{The substrate needs no labels.} The comparison between regular and random substrates identifies
+  relabelling invariance as the key property a discrete substrate needs. A random scatter of events built from the
+  geometry supplies it exactly, and with it the lattice artefacts disappear. This is a concrete design rule for
+  discrete approaches to quantum gravity.
+\item \textbf{A research agenda.} The next steps (Section~\ref{sec:open}) carry the random substrate to full
+  four-dimensional curved space, real-time dynamics and the knot forecasts, which together decide whether the CVM
+  becomes a candidate theory of emergent gravity.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------------------------
 \section{Assumptions}\label{sec:assumptions}
 \begin{enumerate}
 \item \textbf{Counting.} Each event is one unit of proper four-volume, and the rules are the same everywhere in proper
@@ -725,6 +762,7 @@ the tuned mixture was added after the registered test. Read from the scored outp
   into passes (Section~\ref{sec:onecon}); the real-frequency response (Section~\ref{sec:dynamics}); spinors on random
   events in two and four dimensions, exact relabelling invariance in four dimensions, and Newton's constant on a
   curved random substrate in 2+1 dimensions (Section~\ref{sec:random}).
+\item New lead-in summary and ``Where this fits'' paragraph (Section~\ref{sec:intro}), plain definitions of active and passive charge, and an Implications section (Section~\ref{sec:implications}), drawing on an outside reader's review.
 \item Dynamics now has its own section; the former Limits section is replaced by a list of assumptions
   (Section~\ref{sec:assumptions}) and the open questions by next steps (Section~\ref{sec:open}).
 \item The text is shorter and plainer, with fewer quoted numbers; the per-study numbers remain in the research
