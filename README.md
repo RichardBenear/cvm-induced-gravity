@@ -6,17 +6,18 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 2.0 (2026-12-10). Version 1.1 (2026-12-07) is archived on Zenodo; version 2 rewrites the text in
-the author's style and adds Section 5 (the metric as the vacuum's own variable, studies GC127–GC133). Version 2 has not
-yet had an external (Codex) review.
+**Status:** version 3.0 draft (2026-12-12). The tensor sector, the metric studies, dynamics and the random substrate
+(studies GC108–GC141) are now part of the paper's claims, in plainer language with fewer quoted numbers. Version 2.0
+(2026-12-10) and version 1.1 (2026-12-07) precede it.
 
 ## The claim, in one paragraph
 
-On a fixed lattice, each matter term is weighted by counting local tick rates (the lapse N). The zero-point response
-of counted Dirac–Kähler fermions then gives the lapse a positive stiffness. No gravity action is put in. From that
-stiffness, and from charges measured on *isolated* sources, one can forecast the static interaction between two
-sources with no fitted parameter. Forecasts were frozen in the research repository before the runs that tested them.
-The paper reports where they held and where they missed.
+On a lattice, each matter term is weighted by counting local tick rates (the lapse N). No gravity action is put in.
+The zero-point response of the counted matter vacuum then (1) predicts the static pull between bodies from the empty
+vacuum and measurements on each body alone, with no fitted parameter; (2) carries gravitational waves at the speed of
+light with one Newton constant and chooses general relativity's static geometry for itself; and (3) keeps these
+properties on a random scatter of events, where the lattice effects of a regular grid are absent and relabelling the
+points changes nothing. Forecasts were frozen in the research repository before the runs that tested them.
 
 ## Check it yourself (seconds, numpy only)
 
@@ -47,8 +48,8 @@ recomputation scripts, and exits non-zero on any mismatch.
 python reproduce/check_extension.py
 ```
 
-This **checks** the numbers quoted in Section 5 (version 2) against the archived scored and recomputed outputs of
-studies GC127–GC133 in `data/metric/`. It reads those outputs; it does not reconstruct them from raw records, which
+This **checks** the numbers behind Sections 5–8 (version 3) against the archived scored and recomputed outputs of
+studies GC124–GC141 in `data/metric/` and `data/tensor/`. It reads those outputs; it does not reconstruct them from raw records, which
 stay in the research repository.
 
 ## Layout
@@ -62,7 +63,7 @@ stay in the research repository.
 | `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `data/gc123/` | Absolute-amplitude test at h = 0.12: isolated-knot record, frozen forecast, pair records |
 | `data/gc98/` | Light under two counting rules: speed and bending records (figure 4) |
-| `reproduce/check_extension.py` | Checks the Section 5 numbers against `data/metric/` |
+| `reproduce/check_extension.py` | Checks the Section 5–8 numbers against `data/metric/` |
 | `data/metric/` | Version 2 extension: scored outputs of GC127–GC133 (free clock and cell shapes, nonlinear spinor construction, frame and connection, low-frequency dynamics, random substrate) |
 | `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5, the GC124 mass scaling and the GC124–126 ghost tests; read from scored outputs, not from raw records) |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
