@@ -1,4 +1,5 @@
-"""Check the numbers quoted in Section 5 of the paper (version 2) against the archived outputs in data/metric/.
+"""Check the numbers behind Sections 5-8 of the paper (version 3) against the archived outputs in data/metric/.
+Version 3 quotes few numbers in the text; this script checks the per-study values that support each statement.
 
 Run: python reproduce/check_extension.py     (seconds, standard library only)
 
@@ -115,6 +116,29 @@ chk('GC133E separation (SE)', e133['z_vs_R'], 13.6, 0.05)
 # --- Figure 6: graviton-mass term against s (GC124, already in data/tensor) ---
 g124 = J(T / 'gc124_results.json')['A']['designs']['A']
 chk('GC124 m_g/mu, s = 1/2', g124['s=1/2 L28']['mg_over_mu'], 2.05, 5e-3)
+
+# --- Version 3: studies GC134-GC141 ---
+g134 = J(M / 'gc134_results.json')
+chk('GC134 one-G ratio r_G on the converged grid (paper: 0.4%)', g134['C3']['r_G'], 0.996, 5e-4)
+flag('GC134 grid-convergence checks C1-C5 pass (C6 linear cross-check failed)', all(g134[k]['passed'] for k in ('C1', 'C2', 'C3', 'C4', 'C5')) and not g134['C6']['passed'])
+g135 = J(M / 'gc135_results.json')
+r = g135['runs']['k0.1_L20']['blocks']
+chk('GC135 TT speed at k = mu, + polarisation (paper: within 0.1%)', r['P']['v'][0][0], 1.0007, 5e-5)
+chk('GC135 TT speed at k = mu, x polarisation', r['C']['v'][0][0], 1.0007, 5e-5)
+chk('GC135 G_rad / G_N at k = mu', g135['runs']['k0.1_L20']['G_rad_mean'], 1.026, 5e-4)
+chk('GC135 growth (max Im v) at k = mu', g135['growth']['k0.1_L20']['max_im_v'], 0.183, 5e-4)
+g136 = J(M / 'gc136_results.json')
+flag('GC136 all scored forecasts pass', all(v in (True, 'pass') for k, v in g136['scores'].items() if not k.endswith(('_points', '_ratio'))))
+g137 = J(M / 'gc137_results.json')
+flag('GC137 all gates and forecasts pass', all(g137['scores'].values()))
+chk('GC137 4D extensive shape term, random (consistent with 0)', g137['readings']['a']['z'], 0.43, 5e-3)
+g140 = J(M / 'gc140_results.json')
+flag('GC140 F1-F3 pass, gates G1/G2 failed', g140['scores'] == {'G1': False, 'G2': False, 'F1': True, 'F2': True, 'F3': True})
+chk('GC140 one covariant action fit p-value', g140['fit3']['p'], 0.99, 5e-3)
+chk('GC140 Newton shift / continuum (paper: within roughly 30-60%)', g140['readings']['dkappa_over_kappa_cont'], -0.59, 5e-3)
+g141 = J(M / 'gc141_results.json')
+flag('GC141 all gates, forecasts and control pass', all(g141['verdicts'].values()))
+chk('GC141 leftover / TT response (paper: below 1e-4)', g141['F4']['rho'], 5.2e-5, 5e-6)
 
 print('\nall quoted numbers match' if not fails else f'\n{len(fails)} mismatch(es): {fails}')
 sys.exit(1 if fails else 0)
