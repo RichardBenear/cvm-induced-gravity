@@ -13,7 +13,7 @@ spirit of Sakharov's induced gravity. The model is our own construction, the **C
 ## The claim, in one paragraph
 
 On a lattice, each matter term is weighted by counting local tick rates (the lapse N). No gravity action is put in.
-The zero-point response of the counted matter vacuum then (1) predicts the static pull between bodies from the empty
+The response of the ground-state fluctuations of the counted matter fields then (1) predicts the static pull between bodies from the empty
 vacuum and measurements on each body alone, with no fitted parameter; (2) carries gravitational waves at the speed of
 light with one Newton constant and chooses general relativity's static geometry for itself; and (3) keeps these
 properties on a random scatter of events, where the lattice effects of a regular grid are absent and relabelling the

@@ -139,6 +139,10 @@ chk('GC140 Newton shift / continuum (paper: within roughly 30-60%)', g140['readi
 g141 = J(M / 'gc141_results.json')
 flag('GC141 all gates, forecasts and control pass', all(g141['verdicts'].values()))
 chk('GC141 leftover / TT response (paper: below 1e-4)', g141['F4']['rho'], 5.2e-5, 5e-6)
+g142 = J(M / 'gc142_results.json')
+flag('GC142 all gates, recompute checks and forecasts pass', all(v == 'pass' for v in g142['scores'].values()))
+chk('GC142 photon K / Dirac-Kahler K, rule G, L64 (paper: about a quarter, opposite sign)', g142['table']['L64_G']['ratio_to_DK'], -0.246, 2e-3)
+chk('GC142 K_DK / (K_DK + K_photon), rule G, L64 (paper: G about a third larger)', 4.8585 / g142['table']['L64_G']['K_total'], 1.326, 2e-3)
 
 print('\nall quoted numbers match' if not fails else f'\n{len(fails)} mismatch(es): {fails}')
 sys.exit(1 if fails else 0)

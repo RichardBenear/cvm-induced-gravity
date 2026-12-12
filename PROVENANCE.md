@@ -225,6 +225,8 @@ In each row the first commit is an ancestor of the results commit (`git merge-ba
 | `data/metric/gc140_results.json` | `results/EX-GC140/EX-GC140_results.json` | `f147ec2` | `56e576b8c167a3ff125c69be8d334e25feb0c52aec8cc30f18c095c2246a6805` |
 | `data/metric/gc141_recompute.json` | `results/EX-GC141/EX-GC141_recompute.json` | `f147ec2` | `e32cd4aae34803d0f46ccd31e26f10a7c625b231ef000d2ae5f38aa0c3fccbb1` |
 | `data/metric/gc141_results.json` | `results/EX-GC141/EX-GC141_results.json` | `f147ec2` | `70ad23e22aa4c629bd8cebcd3b78ad7a5a233ba655617716ad398e2e3b0150af` |
+| `data/metric/gc142_recompute.json` | `results/EX-GC142/EX-GC142_recompute.json` | `7a32a5a` | `9eca34e4197968076a6de82db8df619ad0a547e2528a11bcee1f1cab0b6defef` |
+| `data/metric/gc142_results.json` | `results/EX-GC142/EX-GC142_results.json` | `7a32a5a` | `049c2f2de6cba85d16943f991d3f7c1e4179578c45a0a70c02f7617e7dbcd0e7` |
 | `docs/reviews/GC134_note.md` | `results/EX-GC134/EX-GC134_note.md` | `f147ec2` | `e4c052826b6d23a83e26bcac0be414aef63555f282341a1ae0f1032eabcee4e1` |
 | `docs/reviews/GC135_note.md` | `results/EX-GC135/EX-GC135_note.md` | `f147ec2` | `769b8efd90ae072bb4836da67a34de584907a5cab8e215a09191d538d8fde6c7` |
 | `docs/reviews/GC136_note.md` | `results/EX-GC136/EX-GC136_note.md` | `f147ec2` | `1e0ffbc214fc8c860b5a1c6bac99ca3db98a1802379a7af05b4d3cca6e006751` |

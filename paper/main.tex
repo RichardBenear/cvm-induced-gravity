@@ -9,6 +9,7 @@
 \newcommand{\gc}[2]{\href{https://github.com/RichardBenear/Model-Gc/blob/4f414d065e2999ebe07ff531ecf54c73a0285e14/src/#1}{\texttt{#2}}}
 \newcommand{\gcm}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/4bbb4e7c6d673d367162e2a28e39ebf6a4feb4cb/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcb}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/b63d6c6d1dcfa9fabcc83ed62cb1c70ebf42197a/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcd}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcc}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/f147ec2/src/#1}{\texttt{\detokenize{#1}}}}
 
 \title{Induced Gravity from a Counted-Vacuum Model}
@@ -19,10 +20,10 @@
 \maketitle
 
 \begin{abstract}
-With no gravity action put in, the vacuum of matter on a counted lattice (the Counted-Vacuum Model, CVM) produces
-gravity. In the CVM, each piece of matter is weighted by how fast the local clock ticks, and the vacuum of that matter
-resists changes in the tick rate and in the shape of space. From that resistance alone we forecast how bodies attract,
-and we find that the same vacuum carries gravitational waves, chooses the geometry of general relativity, and keeps
+With no gravity action put in, the ground-state fluctuations of the matter fields on a counted lattice (the
+Counted-Vacuum Model, CVM) produce gravity. In the CVM, each piece of matter is weighted by how fast the local clock
+ticks, and these fluctuations resist changes in the tick rate and in the shape of space. From that resistance alone we
+forecast how bodies attract, and we find that the same fluctuations carry gravitational waves, choose the geometry of general relativity, and keep
 these properties when the regular lattice is replaced by a random scatter of events.\par
 \smallskip\noindent\textbf{Findings.}
 \begin{itemize}\setlength{\itemsep}{0pt}
@@ -77,7 +78,8 @@ the pull a body gives from the pull it feels; a side-by-side comparison of regul
 built from the geometry; and forecasts committed before every test.
 
 The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
-the local clock ticks, and the vacuum of that matter resists changes in the tick rate. The paper makes three claims,
+the local clock ticks, and the ground-state fluctuations of the matter fields (the vacuum, for short) resist changes
+in the tick rate. The paper makes three claims,
 each tested by forecasts committed before the runs that tested them:
 \begin{enumerate}
 \item \textbf{Static gravity is predicted from the vacuum.} The vacuum's response, computed in empty space, together
@@ -187,6 +189,12 @@ For geometric-mean cell rates, we measure $K=+4.859$ at fermion mass 0.2 in a $3
 ($j = 1$--16) and the face-diagonal mode are positive. Arithmetic-mean cell rates give $K=2.471$; the alternate lapse
 ordering lowers the stiffness by 4\%. Both remain positive. In this construction, a positive stiffness gives the
 static field equation the attractive sign.
+
+Every field's ground-state fluctuations add to $K$, and the photon's add with the opposite sign. Counting the Maxwell
+field with the same rule and the same subtraction gives a negative lapse stiffness, set by the photon's own zero-point
+energy density and about a quarter of the Dirac--K\"ahler value. The vacuum becomes softer, so gravity becomes
+stronger: one fermion field plus one photon still has positive $K$, with Newton's constant about a third larger. This
+matches the continuum, where gauge fields also enter the induced Einstein term with the opposite sign to spinors.
 
 The subtraction matters. Without local normal ordering, the vacuum produces a tadpole and a lapse-mass term much
 larger than the gradient response. We subtract, at each site, the zero-point energy of a uniform lattice running at
@@ -543,13 +551,13 @@ relative to the lattice spacing, and on a random substrate built from the geomet
 relabelling invariance is exact. A pattern runs through these results: what general relativity needs from the
 substrate is relabelling invariance. A regular, labelled lattice supplies it approximately, and a random scatter of
 events supplies it exactly. This suggests a mechanism of the kind we set out to find: gravity as the response of the
-matter vacuum on a substrate of events that carries no labels.
+ground-state fluctuations of the matter fields on a substrate of events that carries no labels.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Implications}\label{sec:implications}
 \begin{enumerate}
 \item \textbf{Induced gravity as a calculation.} An emergent metric, a spin-2 wave sector and a Newton constant all
-  arise from the fluctuations of the matter vacuum, with no bare Einstein--Hilbert term. On a lattice, Sakharov's
+  arise from the ground-state fluctuations of the matter fields, with no bare Einstein--Hilbert term. On a lattice, Sakharov's
   idea becomes a calculation with definite answers, and its forecasts can be checked in advance.
 \item \textbf{The regulator matters.} The sign of the induced stiffness and the health of the wave sector depend on
   how the discretisation meets curvature, a lattice form of the $\xi R$ ambiguity. Dirac--K\"ahler fermions for the
@@ -678,7 +686,8 @@ and, at commit \texttt{b63d6c6}, \gcb{exgc133.py}, \gcb{exgc133b.py}, \gcb{exgc1
 \gcc{exgc134.py} (grid convergence of the nonlinear construction), \gcc{exgc135.py} (real-frequency response),
 \gcc{exgc136.py} and \gcc{exgc137.py} (random spinor substrate in two and four dimensions), \gcc{exgc139.py}
 (exact-geodesic cells), \gcc{exgc140_run.py} (curved random substrate, 2+1 dimensions) and \gcc{exgc141_run.py}
-(relabelling invariance in four dimensions).
+(relabelling invariance in four dimensions); and, at commit \texttt{7a32a5a}, \gcd{exgc142.py} (photon vacuum
+stiffness).
 
 \paragraph{Test protocol.} Each test follows the same protocol. The plan states the predictions, tolerances, and how
 each outcome will be read. Isolated-source calibrations and the forecast are committed before the test run. We score
@@ -761,7 +770,8 @@ the tuned mixture was added after the registered test. Read from the scored outp
 \item New results (studies GC134--GC141): grid convergence of the nonlinear construction, which turns its three misses
   into passes (Section~\ref{sec:onecon}); the real-frequency response (Section~\ref{sec:dynamics}); spinors on random
   events in two and four dimensions, exact relabelling invariance in four dimensions, and Newton's constant on a
-  curved random substrate in 2+1 dimensions (Section~\ref{sec:random}).
+  curved random substrate in 2+1 dimensions (Section~\ref{sec:random}); and (GC142) the photon's contribution to the
+  lapse stiffness (Section~\ref{sec:stiffness}).
 \item New lead-in summary and ``Where this fits'' paragraph (Section~\ref{sec:intro}), plain definitions of active and passive charge, and an Implications section (Section~\ref{sec:implications}), drawing on an outside reader's review.
 \item Dynamics now has its own section; the former Limits section is replaced by a list of assumptions
   (Section~\ref{sec:assumptions}) and the open questions by next steps (Section~\ref{sec:open}).
