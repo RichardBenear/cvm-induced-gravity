@@ -9,12 +9,12 @@
 \newcommand{\gc}[2]{\href{https://github.com/RichardBenear/Model-Gc/blob/4f414d065e2999ebe07ff531ecf54c73a0285e14/src/#1}{\texttt{#2}}}
 \newcommand{\gcm}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/4bbb4e7c6d673d367162e2a28e39ebf6a4feb4cb/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcb}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/b63d6c6d1dcfa9fabcc83ed62cb1c70ebf42197a/src/#1}{\texttt{\detokenize{#1}}}}
-\newcommand{\gcd}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcph}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcc}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/f147ec2/src/#1}{\texttt{\detokenize{#1}}}}
 
 \title{Induced Gravity from a Counted-Vacuum Model}
 \author{Richard Benear\\ \small ORCID: \href{https://orcid.org/0009-0000-2380-6822}{0009-0000-2380-6822}}
-\date{Version 3.0, 12 December 2026}
+\date{Version 3.1, 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -24,7 +24,8 @@ With no gravity action put in, the ground-state fluctuations of the matter field
 Counted-Vacuum Model, CVM) produce gravity. In the CVM, each piece of matter is weighted by how fast the local clock
 ticks, and these fluctuations resist changes in the tick rate and in the shape of space. From that resistance alone we
 forecast how bodies attract, and we find that the same fluctuations carry gravitational waves, choose the geometry of general relativity, and keep
-these properties when the regular lattice is replaced by a random scatter of events.\par
+these properties when the regular lattice is replaced by a random scatter of events joined by a Delaunay mesh, the
+kind of substrate causal set theory uses.\par
 \smallskip\noindent\textbf{Findings.}
 \begin{itemize}\setlength{\itemsep}{0pt}
 \item \emph{Static pull, forecast in advance.} Measuring the empty vacuum and each body on its own predicts the pull
@@ -78,6 +79,17 @@ four things of its own: a counting rule that ties matter's clock-rate weights to
 the pull a body gives from the pull it feels; a side-by-side comparison of regular lattices with random substrates
 built from the geometry; and forecasts committed before every test.
 
+\paragraph{Relation to causal set theory.} Causal set theory~\cite{BLMS1987,Surya2019} takes spacetime to be a
+random scatter of events, laid down by a Poisson process, and makes the number of events in a region its four-volume
+(``number = volume''). Random placement is what lets a discrete substrate respect Lorentz symmetry: a regular lattice
+picks out directions, a Poisson scatter does not~\cite{BHS2009}. We use the same two ingredients. Each event is one
+unit of proper four-volume (Section~\ref{sec:derive}), and Section~\ref{sec:random} moves from the regular lattice to
+Poisson events joined by a Delaunay mesh built from the geometry. Our random substrates are Euclidean: a Delaunay mesh
+of Poisson points is the Euclidean counterpart of a causal set's sprinkling, with neighbours set by distance rather than
+by causal order. What the CVM adds is the dynamics. In causal set theory the gravitational action is chosen; here it is
+induced by the ground-state fluctuations of the matter fields living on the events, and computed, and the comparison of the two substrates
+shows which lattice terms come from the labels of a regular lattice and vanish on random events.
+
 The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
 the local clock ticks, and the ground-state fluctuations of the matter fields (the vacuum, for short) resist changes
 in the tick rate. The paper makes three claims,
@@ -128,7 +140,17 @@ Four ideas carry most of the paper and may be useful beyond this model.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The counted lattice and the lapse response}\label{sec:model}
-The CVM uses a fixed lattice and a prescribed lapse $N_x$, which represents the local tick rate at site $x$. Each
+\paragraph{Two substrates.} The CVM's events sit on one of two substrates. Sections~\ref{sec:model}--\ref{sec:dynamics}
+use a regular cubic lattice: one event per cell, labelled by its integer coordinates. Its symmetry allows exact
+infinite-lattice sums, so the static forecasts and the tensor and metric results can be computed to a fraction of a per
+cent. Its labels also bring lattice terms that general relativity does not have (a raw graviton mass, a uniform cost
+that local normal ordering subtracts, and a residual cost for relabelling the sites), each shrinking as the lattice gets
+finer. Section~\ref{sec:random} therefore replaces the lattice by Poisson-random events at the same density, joined by
+a Delaunay mesh built in the metric itself, as in causal set theory (Section~\ref{sec:intro}). On that substrate those
+terms are absent and relabelling invariance is exact. The rule ``one event = one unit of proper four-volume'' holds on
+both.
+
+\paragraph{The lattice and the lapse.} On the regular lattice the CVM uses a prescribed lapse $N_x$, which represents the local tick rate at site $x$. Each
 lattice cell (site, link, plaquette, cube) is assigned a rate. A site uses its own lapse; larger cells use an average
 of the lapse values at their vertices. We use the geometric mean (rule G) as the primary rule and the arithmetic mean
 (rule A) as a comparison. The choice changes the size of the induced stiffness but not its sign in the tests reported
@@ -483,7 +505,7 @@ relabelling-invariant in four dimensions (Section~\ref{sec:random}), which remov
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{A random substrate}\label{sec:random}
-The lattice terms met so far (the uniform cost removed by local normal ordering, the raw graviton mass and the
+From here on the substrate is random. The lattice terms met so far (the uniform cost removed by local normal ordering, the raw graviton mass and the
 relabelling residual) belong to the regular, labelled lattice. We show this by replacing the lattice with
 Poisson-random events at fixed density, connected by a Delaunay triangulation built in the metric itself with exact
 proper lengths (Fig.~\ref{fig:artefacts}).
@@ -687,7 +709,7 @@ and, at commit \texttt{b63d6c6}, \gcb{exgc133.py}, \gcb{exgc133b.py}, \gcb{exgc1
 \gcc{exgc134.py} (grid convergence of the nonlinear construction), \gcc{exgc135.py} (real-frequency response),
 \gcc{exgc136.py} and \gcc{exgc137.py} (random spinor substrate in two and four dimensions), \gcc{exgc139.py}
 (exact-geodesic cells), \gcc{exgc140_run.py} (curved random substrate, 2+1 dimensions) and \gcc{exgc141_run.py}
-(relabelling invariance in four dimensions); and, at commit \texttt{7a32a5a}, \gcd{exgc142.py} (photon vacuum
+(relabelling invariance in four dimensions); and, at commit \texttt{7a32a5a}, \gcph{exgc142.py} (photon vacuum
 stiffness).
 
 \paragraph{Test protocol.} Each test follows the same protocol. The plan states the predictions, tolerances, and how
@@ -765,6 +787,9 @@ the tuned mixture was added after the registered test. Read from the scored outp
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Changes from version 2}\label{app:changes}
+Version 3.1 (13 December 2026) states the two substrates and the reason for the switch at the start of
+Section~\ref{sec:model}, adds a paragraph on the relation to causal set theory (Section~\ref{sec:intro}) with three
+references, and names the substrate in the abstract. No results change. Version 3.0 changed version 2 as follows.
 \begin{itemize}
 \item The tensor sector, the metric studies, dynamics and the random substrate are now part of the paper's claims
   (Section~\ref{sec:intro}); the abstract, introduction and discussion are rewritten around three claims.
