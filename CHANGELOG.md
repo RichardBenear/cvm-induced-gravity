@@ -1,0 +1,54 @@
+# Changelog
+
+Version history of the paper `paper/main.tex` (PDF: `paper/CVM_Induced_Gravity.pdf`). Until version 3.2 this list was
+Appendix D of the paper; it moved here in version 3.3.
+
+## Version 3.3 (13 December 2026)
+
+Revisions following an outside reader's review (ChatGPT). No results change.
+
+- Shorter abstract: one paragraph in place of the list of seven findings; the three claims stay in the introduction.
+- The introduction states early that the CVM is one counting framework applied to several matter sectors, and which
+  sector carries which result; claim 2 and the discussion now speak of the counted-vacuum framework rather than one
+  vacuum.
+- Broad statements scoped to the tested constructions and sectors (abstract; random substrate, Section 7).
+- Discussion: the chronology of the dissimilar-knot and absolute-amplitude tests is stated plainly (predictions
+  committed before the pair runs; results then confirmed the passive-charge explanation).
+- Plain definitions at first use: Delaunay mesh, relabelling invariance, frame and spin connection, torsion, taste.
+  The causal-set paragraph (Section 1) and the nonlinear-construction and frame paragraphs (Section 5) are rewritten
+  in shorter sentences.
+- Appendix D (this version history) removed from the paper and moved to this file.
+
+## Version 3.2 (13 December 2026)
+
+Adds the cosmological constant (Section 8; studies GC144 and GC145), with a finding in the abstract, a sentence in the
+introduction, a paragraph in the discussion, a next step and two references.
+
+## Version 3.1 (13 December 2026)
+
+States the two substrates and the reason for the switch at the start of Section 2, adds a paragraph on the relation to
+causal set theory (Section 1) with three references, and names the substrate in the abstract. No results change.
+
+## Version 3.0 (12 December 2026)
+
+- The tensor sector, the metric studies, dynamics and the random substrate are now part of the paper's claims; the
+  abstract, introduction and discussion are rewritten around three claims.
+- New results (studies GC134–GC141): grid convergence of the nonlinear construction, which turns its three misses into
+  passes; the real-frequency response; spinors on random events in two and four dimensions, exact relabelling
+  invariance in four dimensions, and Newton's constant on a curved random substrate in 2+1 dimensions; and (GC142)
+  the photon's contribution to the lapse stiffness, with a sentence in the introduction on how stiffness sets the
+  strength of gravity.
+- New lead-in summary and "Where this fits" paragraph, plain definitions of active and passive charge, and an
+  Implications section, drawing on an outside reader's review.
+- Dynamics now has its own section; the former Limits section is replaced by a list of assumptions and the open
+  questions by next steps.
+- The text is shorter and plainer, with fewer quoted numbers; the per-study numbers remain in the research repository
+  and in `data/metric/`.
+
+## Version 2.0 (10 December 2026)
+
+Adds the metric studies GC127–GC133 and rewrites the text in the author's style.
+
+## Version 1.1 (7 December 2026)
+
+First public version, archived on Zenodo.

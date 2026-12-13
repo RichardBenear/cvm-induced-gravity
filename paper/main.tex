@@ -15,43 +15,25 @@
 
 \title{Induced Gravity from a Counted-Vacuum Model}
 \author{Richard Benear\\ \small ORCID: \href{https://orcid.org/0009-0000-2380-6822}{0009-0000-2380-6822}}
-\date{Version 3.2, 13 December 2026}
+\date{Version 3.3, 13 December 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-With no gravity action put in, the ground-state fluctuations of the matter fields on a counted lattice (the
-Counted-Vacuum Model, CVM) produce gravity. In the CVM, each piece of matter is weighted by how fast the local clock
-ticks, and these fluctuations resist changes in the tick rate and in the shape of space. From that resistance alone we
-forecast how bodies attract, and we find that the same fluctuations carry gravitational waves, choose the geometry of general relativity, and keep
-these properties when the regular lattice is replaced by a random scatter of events joined by a Delaunay mesh, the
-kind of substrate causal set theory uses.\par
-\smallskip\noindent\textbf{Findings.}
-\begin{itemize}\setlength{\itemsep}{0pt}
-\item \emph{Static pull, forecast in advance.} Measuring the empty vacuum and each body on its own predicts the pull
-  between two bodies with nothing fitted: to better than 1\% for flat sheets of mass, and to a fraction of a per cent
-  for bound knotted particles once the lattice difference between the pull a body gives and the pull it feels is
-  included. Knots always attract, with an inverse-square fall-off.
-\item \emph{One Newton constant.} The static pull, the slowing of clocks, gravitational waves and the radiation from a
-  moving source all share one Newton constant, to within a few per cent.
-\item \emph{Gravitational waves.} Waves in the shape of space travel at the speed of light and carry positive energy
-  below the regulator scale.
-\item \emph{The vacuum chooses the geometry.} Left free, the vacuum slows clocks near a mass, sets the relation between
-  clocks and space that gives the full light bending of general relativity, and treats the clock rate as a constraint,
-  as general relativity does.
-\item \emph{Dynamics.} The vacuum's slowly varying response is general relativity's, with a lattice effect that
-  fades as the lattice gets finer.
-\item \emph{A random substrate.} On randomly placed events, the effects that belong to the regular lattice are absent:
-  no subtraction is needed, the vacuum is exactly indifferent to how its points are labelled in four dimensions, and
-  the curved-space response gives one Newton constant consistent with the continuum value at the present precision
-  (tens of per cent).
-\item \emph{The cosmological constant.} Because each event is one unit of volume, the mean vacuum energy drops out of
-  the geometry. What remains is a fluctuation that falls as one over the square root of the number of events, the form
-  of causal set theory's ``everpresent'' cosmological constant. Its size is set by the vacuum energy per event: with
-  the vacuum's fields as heavy as the cells it is about a hundred times too large, and it falls quickly as the fields
-  get lighter.
-\end{itemize}
+Sakharov proposed that gravity's stiffness is supplied by the vacuum of the matter fields. We test that idea on a
+discrete substrate with our construction, the Counted-Vacuum Model (CVM). Each piece of matter is weighted by how fast
+the local clock ticks, each event counts as one unit of spacetime volume, and no gravity action is put in. The
+ground-state fluctuations of the matter fields then resist changes in the tick rate and in the shape of space, and that
+resistance acts as gravity. Within the tested CVM constructions, measurements on the empty vacuum and on each body
+alone forecast the static pull between two bodies with nothing fitted: to better than 1\% for flat sheets of mass, and
+to a fraction of a per cent for bound knotted particles once the small lattice difference between the pull a body
+gives and the pull it feels is included. In the tested matter sectors the counted vacuum also carries gravitational
+waves at the speed of light with positive energy, uses one Newton constant for the static pull, clocks and radiation,
+and chooses the static geometry of general relativity. On a random scatter of events joined by a Delaunay mesh, the
+kind of substrate causal set theory uses, the lattice effects of a regular grid are absent and relabelling the events
+changes nothing. Counting events as volume also removes the mean vacuum energy and leaves a cosmological constant of
+causal set theory's ``everpresent'' form, whose size falls quickly as the matter fields get lighter than the cells.
 \end{abstract}
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -62,6 +44,12 @@ clock rates (the lapse $N_x$) set how much each piece of matter weighs, by count
 out the matter fields then gives the vacuum a stiffness against changes in clock rate and in the shape of space. That
 stiffness is gravity, and everything in the paper is a test of what it does. A stiffer vacuum means weaker gravity:
 matter bends a stiff vacuum less, and Newton's constant is inversely proportional to the stiffness.
+
+The CVM is a framework: one counting rule, applied to several matter sectors. Each test uses the sector best suited
+to it. The static forecasts use Dirac--K\"ahler fermions, with imposed mass defects or Skyrme knots as the bodies. The
+waves, the geometry and the dynamics use lattice spinors with heavy regulator partners. The random-substrate tests use
+Dirac--K\"ahler fermions, bosonic Hodge forms and spinors. The results below are results of the counted-vacuum framework in these
+sectors; Section~\ref{sec:assumptions} lists which sector carries which result.
 
 This work grew out of one question: what is the mechanism of gravity? General relativity describes gravity as curved
 spacetime, and curvature may be the large-scale description of discrete physics underneath. Our approach has been to
@@ -90,11 +78,13 @@ random scatter of events, laid down by a Poisson process, and makes the number o
 (``number = volume''). Random placement is what lets a discrete substrate respect Lorentz symmetry: a regular lattice
 picks out directions, a Poisson scatter does not~\cite{BHS2009}. We use the same two ingredients. Each event is one
 unit of proper four-volume (Section~\ref{sec:derive}), and Section~\ref{sec:random} moves from the regular lattice to
-Poisson events joined by a Delaunay mesh built from the geometry. Our random substrates are Euclidean: a Delaunay mesh
-of Poisson points is the Euclidean counterpart of a causal set's sprinkling, with neighbours set by distance rather than
-by causal order. What the CVM adds is the dynamics. In causal set theory the gravitational action is chosen; here it is
-induced by the ground-state fluctuations of the matter fields living on the events, and computed, and the comparison of the two substrates
-shows which lattice terms come from the labels of a regular lattice and vanish on random events. Number = volume also
+Poisson-random events joined by a Delaunay mesh. A Delaunay mesh joins scattered points into triangles (tetrahedra, and
+so on in higher dimensions) chosen so that no point lies inside the sphere through the corners of any one of them; it
+links each event to its natural nearest neighbours. Our random substrates are Euclidean, so neighbours are set by
+distance rather than by causal order; the mesh is the Euclidean counterpart of a causal set's sprinkling. What the CVM
+adds is the dynamics. In causal set theory the gravitational action is chosen. Here it is computed: it is induced by
+the ground-state fluctuations of the matter fields living on the events. Comparing the two substrates then shows which
+lattice terms come from the labels of a regular lattice and vanish on random events. Number = volume also
 underlies causal set theory's forecast of a small, fluctuating cosmological constant~\cite{Sorkin2007,ADGS2004};
 Section~\ref{sec:lambda} computes the CVM's version of it.
 
@@ -105,13 +95,15 @@ each tested by forecasts committed before the runs that tested them:
 \begin{enumerate}
 \item \textbf{Static gravity is predicted from the vacuum.} The vacuum's response, computed in empty space, together
   with measurements on each body alone, predicts how two bodies attract (Section~\ref{sec:forecast}).
-\item \textbf{The same vacuum gives general relativity's geometry and waves.} It carries gravitational waves at the
+\item \textbf{The same counted-vacuum framework gives general relativity's geometry and waves.} With spinor matter,
+  the counted vacuum carries gravitational waves at the
   speed of light with one Newton constant, chooses general relativity's static metric for itself, and responds to
   slowly changing sources as general relativity does (Sections~\ref{sec:tensor}--\ref{sec:dynamics}).
 \item \textbf{The lattice effects belong to the regular lattice.} The terms that spoil general relativity at finite
-  spacing are absent on a random substrate built from the geometry itself. Relabelling invariance, the discrete form
-  of general relativity's freedom to choose coordinates, is the ingredient that keeps lattice artefacts out of
-  long-wavelength gravity (Section~\ref{sec:random}).
+  spacing are absent on a random substrate built from the geometry itself. Relabelling invariance is the ingredient that keeps lattice artefacts out of
+  long-wavelength gravity (Section~\ref{sec:random}). Relabelling invariance means that describing the same geometry
+  with the events labelled differently, in other coordinates, leaves the vacuum unchanged; it is the discrete form of
+  general relativity's freedom to choose coordinates.
 \end{enumerate}
 The static forecasts follow four steps: work out how the empty vacuum responds to a change in clock rate; measure, for
 each body on its own, how strongly it affects the clock rate; combine the two into a forecast of the pair's pull and
@@ -462,17 +454,20 @@ lost and the cells stay isotropic, bending light only two-thirds as much. That u
 lattice (Section~\ref{sec:random}).
 
 \subsection{One nonlinear construction}\label{sec:onecon}
-To go beyond linear response, we gave the spinor coupling a nonlinear definition: each cell's frame (vierbein) is the
-square root of its metric, and the spin connection comes from differences of neighbouring frames. At first order this
-reproduces the vertex used in the positive-energy checks, and it leaves local normal ordering unchanged. An exact planar
-engine then compares the vacuum's cost with the exact Einstein--Hilbert cost at amplitudes up to 0.6.
+To go beyond linear response, the spinor coupling needs a definition that holds at any amplitude. A spinor sees the
+geometry through two things: a frame (vierbein), the set of local axes in each cell, and a spin connection, the
+rotation that carries one cell's axes into its neighbour's. We take each cell's frame to be the square root of its
+metric and build the connection from differences of neighbouring frames. At first order this reproduces the coupling
+used in the positive-energy checks, and local normal ordering is unchanged. For planar geometries we can compute the
+vacuum's cost exactly, and we compare it with the exact Einstein--Hilbert cost at amplitudes up to 0.6.
 
 On a converged grid the construction reproduces general relativity's static structure at nonlinear amplitude. Clocks
 slow near a mass, so dust attracts. The vacuum selects $\gamma\approx1$. One Newton constant serves the clock and the
-tensor sector, to 0.4\%. Trading clock rate against the normal link costs almost nothing at small and large amplitude,
-as the clock's constraint character requires. A pure coordinate change costs a small, fixed share of a tensor wave of
-the same amplitude, and the static mode that compares the normal link with the rest grows with amplitude exactly as
-Einstein--Hilbert predicts. The tensor wave's cost stays quadratic to within 1\%.
+tensor sector, to 0.4\%. Trading clock rate against the normal link costs almost nothing at small or large amplitude,
+as befits a constraint. Two further checks follow Einstein--Hilbert closely. A pure change of coordinates costs only a
+small, fixed share of a tensor wave of the same amplitude. The static mode that stretches the normal link against the
+others grows with amplitude exactly as Einstein--Hilbert predicts. The tensor wave's cost stays quadratic to within
+1\%.
 
 The first run of this test used a coarse transverse grid, and three of its nine forecasts missed: the one-$G$ ratio,
 the tensor wave's growth and a grid check. A registered grid-convergence study then showed all three to be grid error:
@@ -480,15 +475,18 @@ every tracked quantity settles as the grid is refined, and on the converged grid
 pass their original bounds.
 
 \subsection{The frame and the connection}\label{sec:frame}
-We then gave the substrate a free frame, $e = \Lambda g^{1/2}$ with a local rotation $\Lambda$, and a free connection.
+We then let the frame and the connection vary on their own. The frame becomes $e = \Lambda g^{1/2}$, where $\Lambda$
+is a local rotation of the axes in each cell. The connection is no longer fixed by the frames; its departure from that
+value is torsion.
 
 \emph{Torsion.} Only the axial part of a free connection couples to the spinors (4 of 24 components). The vacuum gives
 that part a positive cost, close to the continuum Pauli--Villars value, with a range under two lattice units. The
 vacuum therefore sets axial torsion to zero locally, as in Einstein--Cartan theory.
 
 \emph{Frame.} At finite spacing, a local rotation of the frame lowers the vacuum's cost by about a fifth of a tensor
-wave of the same amplitude, so a free frame would twist. The term is a mass for the connection on the lattice
-fermion's internal (``taste'') index, and it shrinks steadily relative to gravity as the masses fall relative to the
+wave of the same amplitude, so a free frame would twist. A lattice fermion of this kind carries several copies
+of the continuum fermion, told apart by an internal index called taste. The rotation term acts as a mass for the part
+of the connection that turns that index, and it shrinks steadily relative to gravity as the masses fall relative to the
 lattice spacing. In the continuum limit local frame rotations become pure gauge, and the vacuum sees the frame only
 through its metric.
 
@@ -522,7 +520,8 @@ proper lengths (Fig.~\ref{fig:artefacts}).
 cost of changing the clock-versus-space shape, or of a shear, is zero within errors on the random substrate, both
 uniformly and at long wavelength, while the regular lattice keeps a large cost. In three and four dimensions, with
 Hodge forms and a Pauli--Villars-balanced spectrum, the random substrate shows no extensive graviton-mass-type term,
-where the regular lattice in the same box has a clear one. Randomness does the job of local normal ordering.
+where the regular lattice in the same box has a clear one. In the tested sectors, the random substrate removes the
+uniform terms that local normal ordering subtracts on the regular lattice.
 
 \paragraph{Spinors on random events.} Spinors need a frame at each event and a rotation between neighbouring frames.
 We read both off the geometry, with an intrinsic Wilson-type term to remove fermion doublers. On a random sphere this
@@ -598,10 +597,12 @@ absolute pull at a new spacing agrees with the forecast to a fraction of a per c
 \paragraph{The pull a body gives and the pull it feels.} The first knot forecast assumed that the charge a body
 sources is the same as the charge it feels. At finite lattice spacing the two differ by a few per cent; the difference
 depends on internal stress and shrinks approximately as $h^2$, so the two charges approach each other as general
-relativity requires. The dissimilar-knot and absolute-amplitude tests confirmed this before their pair runs.
+relativity requires. For the dissimilar-knot and absolute-amplitude tests we committed the predictions before the
+pair runs; the results then confirmed the passive-charge explanation.
 
-\paragraph{General relativity from the same vacuum.} The vacuum that gives the static pull also gives general
-relativity's geometry. Given only one event per unit proper volume, it slows clocks, chooses the relation between
+\paragraph{General relativity from the same framework.} The counting framework that gives the static pull also gives
+general relativity's geometry. With spinor matter and only one event per unit proper volume, the counted vacuum slows
+clocks, chooses the relation between
 clock and space that gives the full light deflection, treats the clock rate as a constraint, carries gravitational
 waves at the speed of light with positive energy, and uses one Newton constant for the clock, the tensor sector and
 radiation.
@@ -828,33 +829,6 @@ ${\rm STr}\,m^2\ln m^2/(12\pi)$ at two masses. The registered criterion was agre
 the tuned mixture was added after the registered test. Read from the scored output of the original study.}
 \label{tab:entanglement}
 \end{table}
-
-% ---------------------------------------------------------------------------------------------------------------
-
-% ---------------------------------------------------------------------------------------------------------------
-\section{Changes from version 2}\label{app:changes}
-Version 3.2 (13 December 2026) adds the cosmological constant (Section~\ref{sec:lambda}; studies GC144 and
-GC145), with a finding in the abstract, a sentence in the introduction, a paragraph in the discussion, a next step and
-two references. Version 3.1 (13 December 2026) states the two substrates and the reason for the switch at the start of
-Section~\ref{sec:model}, adds a paragraph on the relation to causal set theory (Section~\ref{sec:intro}) with three
-references, and names the substrate in the abstract. No results change. Version 3.0 changed version 2 as follows.
-\begin{itemize}
-\item The tensor sector, the metric studies, dynamics and the random substrate are now part of the paper's claims
-  (Section~\ref{sec:intro}); the abstract, introduction and discussion are rewritten around three claims.
-\item New results (studies GC134--GC141): grid convergence of the nonlinear construction, which turns its three misses
-  into passes (Section~\ref{sec:onecon}); the real-frequency response (Section~\ref{sec:dynamics}); spinors on random
-  events in two and four dimensions, exact relabelling invariance in four dimensions, and Newton's constant on a
-  curved random substrate in 2+1 dimensions (Section~\ref{sec:random}); and (GC142) the photon's contribution to the
-  lapse stiffness (Section~\ref{sec:stiffness}), with a sentence in the introduction on how stiffness sets the
-  strength of gravity.
-\item New lead-in summary and ``Where this fits'' paragraph (Section~\ref{sec:intro}), plain definitions of active and passive charge, and an Implications section (Section~\ref{sec:implications}), drawing on an outside reader's review.
-\item Dynamics now has its own section; the former Limits section is replaced by a list of assumptions
-  (Section~\ref{sec:assumptions}) and the open questions by next steps (Section~\ref{sec:open}).
-\item The text is shorter and plainer, with fewer quoted numbers; the per-study numbers remain in the research
-  repository and in \texttt{data/metric/}.
-\end{itemize}
-Version 2 changed version 1.1 by adding the metric studies GC127--GC133 and rewriting the text in the author's style;
-version 1.1 is archived on Zenodo.
 
 \bibliographystyle{unsrtnat}
 \bibliography{refs}
