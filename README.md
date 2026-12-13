@@ -6,7 +6,7 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 3.1 draft (2026-12-13): substrate switch and causal-set relation stated explicitly; version 3.0 (2026-12-12). The tensor sector, the metric studies, dynamics and the random substrate
+**Status:** version 3.2 draft (2026-12-13): new section on the cosmological constant (GC144, GC145); version 3.1 (2026-12-13): substrate switch and causal-set relation stated explicitly; version 3.0 (2026-12-12). The tensor sector, the metric studies, dynamics and the random substrate
 (studies GC108–GC141) are now part of the paper's claims, in plainer language with fewer quoted numbers. Version 2.0
 (2026-12-10) and version 1.1 (2026-12-07) precede it.
 

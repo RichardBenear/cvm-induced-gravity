@@ -235,3 +235,25 @@ In each row the first commit is an ancestor of the results commit (`git merge-ba
 | `docs/reviews/GC139_note.md` | `results/EX-GC139/EX-GC139_note.md` | `f147ec2` | `ca01ecfb09fe30ec94a1b7c7dee85559dfe58910eaa6fa459fb84fcbf9364a16` |
 | `docs/reviews/GC140_note.md` | `results/EX-GC140/EX-GC140_note.md` | `f147ec2` | `0e77f08e5fd8900f219b5a9c7940f67a27fa5eb034aae8dbbf84140500cd2480` |
 | `docs/reviews/GC141_note.md` | `results/EX-GC141/EX-GC141_note.md` | `f147ec2` | `ba9073d8e863a6945161568633623d31bf04777b90d1f446712f01511269f3ce` |
+
+## Version 3.2 additions (2026-12-13): studies GC144 and GC145 (the cosmological constant)
+
+Copied from Model-Gc `main` at `a31a961`; scored and recomputed outputs plus the study notes, checked by
+`reproduce/check_extension.py`. Raw records, drivers, scorers and recomputation scripts stay in Model-Gc
+(`results/EX-GC144/`, `results/EX-GC145/`, `src/exgc144*.py`, `src/exgc145*.py`).
+
+| Study | Forecasts / driver committed | Results committed |
+|---|---|---|
+| GC144 | `0dc2cfe` (plan, driver, scorer, recompute) | `fee7316` |
+| GC145 | `9c90945` (plan, driver, scorer, recompute) | `89296bf` |
+
+In each row the first commit is an ancestor of the results commit (checked 2026-12-13).
+
+| This repository | Model-Gc path | Commit | SHA-256 |
+|---|---|---|---|
+| `data/metric/gc144_recompute.json` | `results/EX-GC144/EX-GC144_recompute.json` | `a31a961` | `3a8748d6c253816dac2b40746f3cb04ddd750888bef8369ac21fc5284be731cb` |
+| `data/metric/gc144_results.json` | `results/EX-GC144/EX-GC144_results.json` | `a31a961` | `00150dae93c9ca9e15161e8271af1d57a99ea48e58188c237912bd9acaef7a22` |
+| `data/metric/gc145_recompute.json` | `results/EX-GC145/EX-GC145_recompute.json` | `a31a961` | `333994e87b3c3956be9d800bb94b83f67843b750da3c39ab9e28f5e089fa54ae` |
+| `data/metric/gc145_results.json` | `results/EX-GC145/EX-GC145_results.json` | `a31a961` | `fa1fbb7b472bf5b784443f03f4d6f7ec742c2ab8e03205f17a1bca58462ab8ea` |
+| `docs/reviews/GC144_note.md` | `results/EX-GC144/EX-GC144_note.md` | `a31a961` | `0d9ac20eea90949da2f582041c816a0cd23777dae069b08f6ef9925be9582797` |
+| `docs/reviews/GC145_note.md` | `results/EX-GC145/EX-GC145_note.md` | `a31a961` | `14899017e68c55ffc0cee25a276c60679d22daaacf325a1e5c21f9bd5f654df4` |

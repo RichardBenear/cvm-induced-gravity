@@ -10,11 +10,12 @@
 \newcommand{\gcm}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/4bbb4e7c6d673d367162e2a28e39ebf6a4feb4cb/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcb}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/b63d6c6d1dcfa9fabcc83ed62cb1c70ebf42197a/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcph}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcl}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/a31a961/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcc}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/f147ec2/src/#1}{\texttt{\detokenize{#1}}}}
 
 \title{Induced Gravity from a Counted-Vacuum Model}
 \author{Richard Benear\\ \small ORCID: \href{https://orcid.org/0009-0000-2380-6822}{0009-0000-2380-6822}}
-\date{Version 3.1, 13 December 2026}
+\date{Version 3.2, 13 December 2026}
 
 \begin{document}
 \maketitle
@@ -45,6 +46,11 @@ kind of substrate causal set theory uses.\par
   no subtraction is needed, the vacuum is exactly indifferent to how its points are labelled in four dimensions, and
   the curved-space response gives one Newton constant consistent with the continuum value at the present precision
   (tens of per cent).
+\item \emph{The cosmological constant.} Because each event is one unit of volume, the mean vacuum energy drops out of
+  the geometry. What remains is a fluctuation that falls as one over the square root of the number of events, the form
+  of causal set theory's ``everpresent'' cosmological constant. Its size is set by the vacuum energy per event: with
+  the vacuum's fields as heavy as the cells it is about a hundred times too large, and it falls quickly as the fields
+  get lighter.
 \end{itemize}
 \end{abstract}
 
@@ -88,7 +94,9 @@ Poisson events joined by a Delaunay mesh built from the geometry. Our random sub
 of Poisson points is the Euclidean counterpart of a causal set's sprinkling, with neighbours set by distance rather than
 by causal order. What the CVM adds is the dynamics. In causal set theory the gravitational action is chosen; here it is
 induced by the ground-state fluctuations of the matter fields living on the events, and computed, and the comparison of the two substrates
-shows which lattice terms come from the labels of a regular lattice and vanish on random events.
+shows which lattice terms come from the labels of a regular lattice and vanish on random events. Number = volume also
+underlies causal set theory's forecast of a small, fluctuating cosmological constant~\cite{Sorkin2007,ADGS2004};
+Section~\ref{sec:lambda} computes the CVM's version of it.
 
 The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
 the local clock ticks, and the ground-state fluctuations of the matter fields (the vacuum, for short) resist changes
@@ -550,6 +558,36 @@ value; at the present statistical precision the agreement is to within roughly 3
 \end{figure}
 
 % ---------------------------------------------------------------------------------------------------------------
+\section{The cosmological constant}\label{sec:lambda}
+\paragraph{Number = volume removes the mean.} Each event is one unit of proper four-volume, so a cosmological constant
+multiplies the number of events. On a substrate with a fixed number of events the mean vacuum energy per event then
+adds a constant to the action and has no effect on the geometry, as in unimodular gravity. What remains is its
+fluctuation. In causal set theory the same rule leads to Sorkin's ``everpresent'' cosmological constant: the count in
+a region fluctuates by about the square root of the count, so $\Lambda$ fluctuates about zero with a size of order one
+over the square root of the four-volume in Planck units, which is the observed size today~\cite{Sorkin2007}.
+Cosmological models built on this idea fit the data when the fluctuation's amplitude $\alpha$ is about
+0.01--0.02~\cite{ADGS2004}.
+
+\paragraph{The noise on random events.} In the CVM the fluctuation can be computed. With the number of events fixed,
+the vacuum energy still depends on where the events fall. We computed the Hodge Dirac--K\"ahler vacuum, with its
+Pauli--Villars partners, on many random arrangements of the same number of events in three and four dimensions. All
+four forecasts held. The spread of the vacuum energy from one arrangement to the next grows as the square root of the
+number of events, so the induced cosmological constant has the everpresent form, $\Lambda \propto 1/\sqrt{N}$. With the
+induced Newton constant of the same vacuum, its amplitude is $\alpha \approx 2$ when the vacuum's fields are as heavy
+as the cells: the right form, about a hundred times too large.
+
+\paragraph{Where the size comes from.} The amplitude is the product of two factors: the noise relative to the vacuum
+energy per event, about one tenth, and the vacuum energy per event in units of the induced Planck scale, about
+seventeen. The second factor is the cosmological-constant problem in this setting: the induced vacuum energy is of
+order the cell scale. Number = volume removes the mean, and the fluctuation inherits the mean's scale. In three
+dimensions, making the vacuum's fields lighter than the cells shrinks both factors, so the amplitude falls faster than
+the vacuum energy alone (as about the square of the mass scale). Three of four forecasts held; the box-size check at
+the lightest mass missed its window, so that point is the least certain. Carried over to four dimensions, this trend
+reaches the cosmological range when the fields are roughly six to eight times lighter than the cells. The CVM's
+cosmological constant is therefore tied to the same ratio of particle masses to the cell scale that sets the size of
+the lattice terms of Sections~\ref{sec:tensor}--\ref{sec:dynamics}.
+
+% ---------------------------------------------------------------------------------------------------------------
 \section{Discussion}\label{sec:discussion}
 \paragraph{Static gravity from the vacuum.} Within the CVM, the source-free vacuum response and charges measured on
 isolated sources predict the static interaction between those sources without fitting to the pair data. For planar
@@ -575,6 +613,11 @@ relabelling invariance is exact. A pattern runs through these results: what gene
 substrate is relabelling invariance. A regular, labelled lattice supplies it approximately, and a random scatter of
 events supplies it exactly. This suggests a mechanism of the kind we set out to find: gravity as the response of the
 ground-state fluctuations of the matter fields on a substrate of events that carries no labels.
+
+\paragraph{The cosmological constant.} Counting events as volume removes the mean vacuum energy and leaves a
+fluctuation of causal set theory's everpresent form. Its size follows from the vacuum energy per event and falls
+quickly as the matter fields get lighter than the cells, so the observed size points to masses well below the cell
+scale.
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Implications}\label{sec:implications}
@@ -631,6 +674,8 @@ the misses that shaped the results are described in the text.
 \item \textbf{The rotation term as a cosmological lead.} The frame-rotation term is negative: twisting the frame lowers
   the vacuum energy, and the term shrinks relative to gravity as the lattice gets finer. A small residual term of this
   kind could act as a uniform vacuum-energy contribution.
+\item \textbf{The cosmological constant in four dimensions.} Measuring the fluctuation's amplitude directly in four
+  dimensions with fields several times lighter than the cells, which needs boxes larger than those used here.
 \item \textbf{Light on a count-only substrate.} A strong-lens test in which the metric enters only through the
   density of events.
 \end{enumerate}
@@ -644,7 +689,7 @@ recomputations. The forecasts, records, and reviews are archived in the accompan
 \section*{Data and code availability}
 {\sloppy
 Every number in Section~\ref{sec:forecast} is reconstructed from archived run records by
-\texttt{reproduce/check\_static.py}. The numbers in Sections~\ref{sec:tensor}--\ref{sec:random} are checked against
+\texttt{reproduce/check\_static.py}. The numbers in Sections~\ref{sec:tensor}--\ref{sec:lambda} are checked against
 the archived scored outputs of the original studies by \texttt{reproduce/check\_extension.py}; the raw records and the
 separate recomputation scripts of those studies are in the research repository, together with the full detail and
 the per-study numbers behind each section. \texttt{PROVENANCE.md} lists the source commits, the SHA-256 hash of each
@@ -710,7 +755,8 @@ and, at commit \texttt{b63d6c6}, \gcb{exgc133.py}, \gcb{exgc133b.py}, \gcb{exgc1
 \gcc{exgc136.py} and \gcc{exgc137.py} (random spinor substrate in two and four dimensions), \gcc{exgc139.py}
 (exact-geodesic cells), \gcc{exgc140_run.py} (curved random substrate, 2+1 dimensions) and \gcc{exgc141_run.py}
 (relabelling invariance in four dimensions); and, at commit \texttt{7a32a5a}, \gcph{exgc142.py} (photon vacuum
-stiffness).
+stiffness); and, at commit \texttt{a31a961}, \gcl{exgc144_run.py} and \gcl{exgc145_run.py} (vacuum-energy
+fluctuations on random events, with their scorers and recomputation scripts).
 
 \paragraph{Test protocol.} Each test follows the same protocol. The plan states the predictions, tolerances, and how
 each outcome will be read. Isolated-source calibrations and the forecast are committed before the test run. We score
@@ -787,7 +833,9 @@ the tuned mixture was added after the registered test. Read from the scored outp
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{Changes from version 2}\label{app:changes}
-Version 3.1 (13 December 2026) states the two substrates and the reason for the switch at the start of
+Version 3.2 (13 December 2026) adds the cosmological constant (Section~\ref{sec:lambda}; studies GC144 and
+GC145), with a finding in the abstract, a sentence in the introduction, a paragraph in the discussion, a next step and
+two references. Version 3.1 (13 December 2026) states the two substrates and the reason for the switch at the start of
 Section~\ref{sec:model}, adds a paragraph on the relation to causal set theory (Section~\ref{sec:intro}) with three
 references, and names the substrate in the abstract. No results change. Version 3.0 changed version 2 as follows.
 \begin{itemize}
