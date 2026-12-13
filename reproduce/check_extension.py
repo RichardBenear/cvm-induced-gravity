@@ -1,4 +1,4 @@
-"""Check the numbers behind Sections 5-8 of the paper (version 3) against the archived outputs in data/metric/.
+"""Check the numbers behind Sections 5-9 of the paper (version 3) against the archived outputs in data/metric/.
 Version 3 quotes few numbers in the text; this script checks the per-study values that support each statement.
 
 Run: python reproduce/check_extension.py     (seconds, standard library only)
@@ -143,6 +143,21 @@ g142 = J(M / 'gc142_results.json')
 flag('GC142 all gates, recompute checks and forecasts pass', all(v == 'pass' for v in g142['scores'].values()))
 chk('GC142 photon K / Dirac-Kahler K, rule G, L64 (paper: about a quarter, opposite sign)', g142['table']['L64_G']['ratio_to_DK'], -0.246, 2e-3)
 chk('GC142 K_DK / (K_DK + K_photon), rule G, L64 (paper: G about a third larger)', 4.8585 / g142['table']['L64_G']['K_total'], 1.326, 2e-3)
+
+g144 = J(M / 'gc144_results.json')
+flag('GC144 all four forecasts pass', all(g144['forecasts'][k]['score'] == 'pass' for k in ('F1_s0.5', 'F1_s1.0', 'F1_s2.0', 'F2_s2.0', 'F3', 'F4')))
+for sc in ('0.5', '1.0', '2.0'):
+    chk(f'GC144 3D noise slope vs N, s {sc} (paper: square-root law, -0.5)', g144['forecasts'][f'F1_s{sc}']['slope'], -0.5, 0.075)
+chk('GC144 4D amplitude alpha, s 1 (paper: about 2)', g144['forecasts']['F3']['alpha'], 2.0, 0.2)
+chk('GC144 alpha / 0.015 (paper: about a hundred times too large)', g144['forecasts']['F3']['alpha'] / 0.015, 140, 45)
+p4 = g144['points']['d4_L4_s1.0']
+chk('GC144 4D noise / vacuum energy per event (paper: about a tenth)', p4['sigma'] / p4['mean_density'], 0.13, 0.03)
+chk('GC144 4D vacuum energy per event x 8 pi G (paper: about seventeen)', p4['mean_density'] * g144['eight_pi_G']['1.0'], 17, 0.5)
+g145 = J(M / 'gc145_results.json')
+flag('GC145 H1-H3 pass, H4 box check fails', [g145['forecasts'][k]['score'] for k in ('H1', 'H2', 'H3', 'H4')] == ['pass', 'pass', 'pass', 'FAIL'])
+chk('GC145 3D amplitude exponent in s (paper: about the square)', g145['forecasts']['H3']['value'], 2.0, 0.15)
+s4 = (0.015 / g144['forecasts']['F3']['alpha']) ** (1 / (g145['forecasts']['H1']['slope'] + 2))
+chk('GC145 reading: 4D s for alpha 0.015 (paper: 6-8x lighter, 1/s)', 1 / s4, 7, 1)
 
 print('\nall quoted numbers match' if not fails else f'\n{len(fails)} mismatch(es): {fails}')
 sys.exit(1 if fails else 0)
