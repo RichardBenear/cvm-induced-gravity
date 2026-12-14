@@ -23,13 +23,13 @@
 
 \begin{abstract}
 Sakharov proposed that gravity's stiffness is supplied by the vacuum of the matter fields. We test that idea on a
-discrete substrate with our construction, the Counted-Vacuum Model (CVM). Each piece of matter is weighted by how fast
+discrete substrate with our construction, the Counted-Vacuum Model (CVM). Each piece of matter is assigned a weight by how fast
 the local clock ticks, each event counts as one unit of spacetime volume, and no gravity action is put in. The
 ground-state fluctuations of the matter fields then resist changes in the tick rate and in the shape of space, and that
 resistance acts as gravity. Within the tested CVM constructions, measurements on the empty vacuum and on each body
-alone forecast the static pull between two bodies with nothing fitted: to better than 1\% for flat sheets of mass, and
+alone forecasts the static pull between two bodies with nothing fitted: to better than 1\% for flat sheets of mass, and
 to a fraction of a per cent for bound knotted particles once the small lattice difference between the pull a body
-gives and the pull it feels is included. In the tested matter sectors the counted vacuum also carries gravitational
+gives and the pull it feels is included. In the tested matter sectors, the counted vacuum also carries gravitational
 waves at the speed of light with positive energy, uses one Newton constant for the static pull, clocks and radiation,
 and chooses the static geometry of general relativity. On a random scatter of events joined by a Delaunay mesh, the
 kind of substrate causal set theory uses, the lattice effects of a regular grid are absent and relabelling the events
@@ -47,8 +47,8 @@ stiffness is gravity, and everything in the paper is a test of what it does. A s
 matter bends a stiff vacuum less, and Newton's constant is inversely proportional to the stiffness.
 
 The CVM is a framework: one counting rule, applied to several matter sectors. Each test uses the sector best suited
-to it. The static forecasts use Dirac--K\"ahler fermions, with imposed mass defects or Skyrme knots as the bodies. The
-waves, the geometry and the dynamics use lattice spinors with heavy regulator partners. The random-substrate tests use
+to it. The static sector forecasts use Dirac--K\"ahler fermions, with imposed mass defects or Skyrme knots as the bodies. The
+waves, the geometry and the dynamics sector use lattice spinors with heavy regulator partners. The random-substrate tests use
 Dirac--K\"ahler fermions, bosonic Hodge forms and spinors. The results below are results of the counted-vacuum framework in these
 sectors; Section~\ref{sec:assumptions} lists which sector carries which result.
 
@@ -57,7 +57,7 @@ spacetime, and curvature may be the large-scale description of discrete physics 
 make spacetime and the fields that build particles discrete, on lattices or rule-based substrates, and ask whether
 gravity comes out. A discrete substrate also avoids the infinities of continuum fields.
 
-The programme began with Paul LaViolette's Model G, a reaction--diffusion model in which soliton-like particles form as
+The programme began with testing of Paul LaViolette's Model G, a reaction--diffusion model in which soliton-like particles form as
 stable patterns in a chemical-like background. A stationary Model G particle leaves no net long-range field, so we
 built our own conserved-carrier variant (Model Gc), which gives an inverse-square pull. Following that thread led us
 toward clocks: treating the local tick rate as the thing that gravity changes, and counting events to set how matter
@@ -89,7 +89,7 @@ lattice terms come from the labels of a regular lattice and vanish on random eve
 underlies causal set theory's forecast of a small, fluctuating cosmological constant~\cite{Sorkin2007,ADGS2004};
 Section~\ref{sec:lambda} computes the CVM's version of it.
 
-The Counted-Vacuum Model (CVM) is our construction for doing that check. Each piece of matter is weighted by how fast
+The Counted-Vacuum Model (CVM) is our construction for doing these checks. Each piece of matter is weighted by how fast
 the local clock ticks, and the ground-state fluctuations of the matter fields (the vacuum, for short) resist changes
 in the tick rate. The paper makes three claims,
 each tested by forecasts committed before the runs that tested them:
@@ -106,14 +106,14 @@ each tested by forecasts committed before the runs that tested them:
   with the events labelled differently, in other coordinates, leaves the vacuum unchanged; it is the discrete form of
   general relativity's freedom to choose coordinates.
 \end{enumerate}
-The static forecasts follow four steps: work out how the empty vacuum responds to a change in clock rate; measure, for
+The static sector forecasts follow four steps: work out how the empty vacuum responds to a change in clock rate; measure, for
 each body on its own, how strongly it affects the clock rate; combine the two into a forecast of the pair's pull and
 commit it; then put the bodies together and compare. We apply this to flat sheets of extra mass
 (Section~\ref{sec:planar}), pairs of knotted particles (Section~\ref{sec:knots}), unlike pairs (Section~\ref{sec:ep})
 and the absolute pull at a new lattice spacing (Section~\ref{sec:abs}). The first knot forecast missed; that miss led
 to the next two forecasts, which held.
 
-The accuracy varies across the paper. The static forecasts hold to a fraction of a per cent. The tensor and metric
+The accuracy varies across the paper. The static sector forecasts hold to a fraction of a per cent. The tensor and metric
 results on the regular lattice hold to a few per cent or better. The curved random-substrate results are early and
 hold to tens of per cent. Every number quoted can be traced to the run records in the accompanying repositories,
 which also hold the full detail behind each section.
@@ -135,13 +135,13 @@ Four ideas carry most of the paper and may be useful beyond this model.
   long-range field (Sections~\ref{sec:clock} and~\ref{sec:dynamics}).
 \item \textbf{Relabelling invariance.} What general relativity needs from the substrate is that relabelling its points
   changes nothing. A regular, labelled lattice supplies this only approximately, and that is the source of its graviton
-  mass, its subtraction and its slowly growing modes. A random substrate built from the geometry supplies it exactly
+  mass, its subtraction and its slowly growing modes. But a random substrate built from the geometry supplies it exactly
   (Section~\ref{sec:random}).
 \end{itemize}
 
 % ---------------------------------------------------------------------------------------------------------------
 \section{The counted lattice and the lapse response}\label{sec:model}
-\paragraph{Two substrates.} The CVM's events sit on one of two substrates. Sections~\ref{sec:model}--\ref{sec:dynamics}
+\paragraph{Two substrates.} The CVM's events sit on one of two substrates (regular or random). Sections~\ref{sec:model}--\ref{sec:dynamics}
 use a regular cubic lattice: one event per cell, labelled by its integer coordinates. Its symmetry allows exact
 infinite-lattice sums, so the static forecasts and the tensor and metric results can be computed to a fraction of a per
 cent. Its labels also bring lattice terms that general relativity does not have (a raw graviton mass, a uniform cost
@@ -224,7 +224,7 @@ The subtraction matters. Without local normal ordering, the vacuum produces a ta
 larger than the gradient response. We subtract, at each site, the zero-point energy of a uniform lattice running at
 that site's own rate. This prescription, local normal ordering, removes the uniform terms; the test is that the
 non-uniform response joins the uniform one at long wavelength. On a random substrate the uniform terms are absent
-and nothing is subtracted (Section~\ref{sec:random}).
+and there is no need for subtraction (Section~\ref{sec:random}).
 
 The same subtraction was first checked on a single free scalar species: a smooth localised source in a periodic box
 matched the periodic lattice Poisson solution to a few per cent, and a single quantum's lapse charge came out as
@@ -401,7 +401,7 @@ should. An earlier design that balanced Dirac--K\"ahler fermions against Hodge-c
 $G$, but its forms carry the wrong sign of that term, which is why the spinor design is used from here on.
 
 On the regular lattice, the raw response also contains a uniform tensor term, a lattice graviton mass. It shrinks as
-the masses fall relative to the lattice spacing, without tuning, while the gravitational part keeps its form. On a
+the masses fall relative to the lattice spacing, without tuning, while the gravitational part keeps its form. But on a
 random substrate this term is absent (Section~\ref{sec:random}).
 
 \paragraph{Positive energy.} A massless spin-2 field induced by a vacuum can come with a ghost, a state of negative
@@ -507,7 +507,7 @@ relabelling residual sits in the mixed time--space (shift) couplings and falls a
 units of the particle masses. General relativity's constraint sectors are sensitive to any such residual: it splits
 their light cone into slowly growing modes in the Newtonian and shift parts of the field, at a rate proportional to the
 lattice spacing and a fixed fraction of the frequency up to the mass scale. The regular lattice therefore reproduces
-general relativity's dynamics in the continuum limit. A random substrate built from the geometry is exactly
+general relativity's dynamics in the continuum limit. But a random substrate built from the geometry is exactly
 relabelling-invariant in four dimensions (Section~\ref{sec:random}), which removes the cause of the growth.
 
 % ---------------------------------------------------------------------------------------------------------------
@@ -598,7 +598,7 @@ absolute pull at a new spacing agrees with the forecast to a fraction of a per c
 \paragraph{The pull a body gives and the pull it feels.} The first knot forecast assumed that the charge a body
 sources is the same as the charge it feels. At finite lattice spacing the two differ by a few per cent; the difference
 depends on internal stress and shrinks approximately as $h^2$, so the two charges approach each other as general
-relativity requires. For the dissimilar-knot and absolute-amplitude tests we committed the predictions before the
+relativity requires. For the dissimilar-knot and absolute-amplitude tests, we committed the predictions before the
 pair runs; the results then confirmed the passive-charge explanation.
 
 \paragraph{General relativity from the same framework.} The counting framework that gives the static pull also gives
@@ -684,7 +684,7 @@ the misses that shaped the results are described in the text.
 
 \section*{Acknowledgements}
 The model, studies, and research direction are the author's. AI tools assisted with implementation, runs, analysis,
-and early drafts of the study notes. Claude (Anthropic) performed most of the implementation and analysis and
+and drafts of the study. Claude (Anthropic) performed most of the implementation and analysis and
 contributed suggestions. ChatGPT/Codex (OpenAI) contributed analysis, suggestions, independent reviews, and
 recomputations. The forecasts, records, and reviews are archived in the accompanying repositories.
 
