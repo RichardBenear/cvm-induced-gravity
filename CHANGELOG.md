@@ -3,7 +3,7 @@
 Version history of the paper `paper/main.tex` (PDF: `paper/CVM_Induced_Gravity.pdf`). Until version 3.2 this list was
 Appendix D of the paper; it moved here in version 3.3.
 
-## Since version 3.3 (14 December 2026)
+## Version 3.4 (14 December 2026)
 
 - Related work: Puthoff (1989), Carlip's comment (1993), Haisch, Rueda and Puthoff (1994) and Rueda and Haisch (1998)
   cited in the introduction, with one sentence on how the CVM differs; one sentence in the dissimilar-knots

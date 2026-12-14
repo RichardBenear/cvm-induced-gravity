@@ -6,7 +6,7 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 3.3 (2026-12-14). Version history is in [`CHANGELOG.md`](CHANGELOG.md).
+**Status:** version 3.4 (2026-12-14). Version history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## The claim, in one paragraph
 
@@ -48,7 +48,7 @@ recomputation scripts, and exits non-zero on any mismatch.
 python reproduce/check_extension.py
 ```
 
-This **checks** the numbers behind Sections 4–8 (version 3.3) against the archived scored and recomputed outputs of
+This **checks** the numbers behind Sections 4–8 (version 3.4) against the archived scored and recomputed outputs of
 studies GC124–GC145 in `data/metric/` and `data/tensor/`. It reads those outputs; it does not reconstruct them from raw records, which
 stay in the research repository.
 
