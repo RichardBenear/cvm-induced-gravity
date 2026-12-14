@@ -48,8 +48,8 @@ recomputation scripts, and exits non-zero on any mismatch.
 python reproduce/check_extension.py
 ```
 
-This **checks** the numbers behind Sections 5–8 (version 3) against the archived scored and recomputed outputs of
-studies GC124–GC141 in `data/metric/` and `data/tensor/`. It reads those outputs; it does not reconstruct them from raw records, which
+This **checks** the numbers behind Sections 4–8 (version 3.3) against the archived scored and recomputed outputs of
+studies GC124–GC145 in `data/metric/` and `data/tensor/`. It reads those outputs; it does not reconstruct them from raw records, which
 stay in the research repository.
 
 ## Layout
@@ -63,7 +63,7 @@ stay in the research repository.
 | `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `data/gc123/` | Absolute-amplitude test at h = 0.12: isolated-knot record, frozen forecast, pair records |
 | `data/gc98/` | Light under two counting rules: speed and bending records (figure 4) |
-| `reproduce/check_extension.py` | Checks the Section 5–8 numbers against `data/metric/` |
+| `reproduce/check_extension.py` | Checks the Section 4–8 numbers against `data/metric/` |
 | `data/metric/` | Version 2 extension: scored outputs of GC127–GC133 (free clock and cell shapes, nonlinear spinor construction, frame and connection, low-frequency dynamics, random substrate) |
 | `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5, the GC124 mass scaling and the GC124–126 ghost tests; read from scored outputs, not from raw records) |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
