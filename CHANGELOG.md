@@ -7,6 +7,8 @@ Appendix D of the paper; it moved here in version 3.3.
 
 Revisions following an outside reader's review (ChatGPT). No results change.
 
+- Formatting (14 December 2026): figure and table captions set smaller than the body text, with a bold
+  "Figure N." / "Table N." label. No text changes.
 - Shorter abstract: one paragraph in place of the list of seven findings; the three claims stay in the introduction.
 - The introduction states early that the CVM is one counting framework applied to several matter sectors, and which
   sector carries which result; claim 2 and the discussion now speak of the counted-vacuum framework rather than one
