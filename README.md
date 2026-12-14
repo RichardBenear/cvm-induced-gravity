@@ -6,9 +6,7 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 3.3 draft (2026-12-13): shorter abstract, scope of each result stated early, plain definitions; version history now in [`CHANGELOG.md`](CHANGELOG.md). Version 3.2 (2026-12-13) added the cosmological constant (GC144, GC145); version 3.0 (2026-12-12). The tensor sector, the metric studies, dynamics and the random substrate
-(studies GC108–GC141) are now part of the paper's claims, in plainer language with fewer quoted numbers. Version 2.0
-(2026-12-10) and version 1.1 (2026-12-07) precede it.
+**Status:** version 3.3 (2026-12-14). Version history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## The claim, in one paragraph
 
@@ -17,7 +15,9 @@ The response of the ground-state fluctuations of the counted matter fields then 
 vacuum and measurements on each body alone, with no fitted parameter; (2) carries gravitational waves at the speed of
 light with one Newton constant and chooses general relativity's static geometry for itself; and (3) keeps these
 properties on a random scatter of events, where the lattice effects of a regular grid are absent and relabelling the
-points changes nothing. Forecasts were frozen in the research repository before the runs that tested them.
+points changes nothing. Counting events as volume also removes the mean vacuum energy and leaves a small cosmological
+constant of causal set theory's "everpresent" form. Forecasts were frozen in the research repository before the runs
+that tested them.
 
 ## Check it yourself (seconds, numpy only)
 
@@ -62,10 +62,10 @@ stay in the research repository.
 | `data/gc95/` | Knot-pair test: frozen calibration and forecasts, per-pair records, passive-charge diagnostic |
 | `data/gc96/` | Dissimilar-knot test: single-body records, frozen pair forecast, pair records |
 | `data/gc123/` | Absolute-amplitude test at h = 0.12: isolated-knot record, frozen forecast, pair records |
-| `data/gc98/` | Light under two counting rules: speed and bending records (figure 4) |
-| `reproduce/check_extension.py` | Checks the Section 4–8 numbers against `data/metric/` |
-| `data/metric/` | Version 2 extension: scored outputs of GC127–GC133 (free clock and cell shapes, nonlinear spinor construction, frame and connection, low-frequency dynamics, random substrate) |
-| `data/tensor/` | Extension: scored outputs of the tensor-sector studies (figure 5, the GC124 mass scaling and the GC124–126 ghost tests; read from scored outputs, not from raw records) |
+| `data/gc98/` | Light under two counting rules: speed and bending records (Figure 7, Appendix B) |
+| `reproduce/check_extension.py` | Checks the Section 4–8 numbers against `data/metric/` and `data/tensor/` |
+| `data/metric/` | Scored and recomputed outputs of GC127–GC145: free clock and cell shapes, nonlinear spinor construction, frame and connection, dynamics (Sections 5–6); one Newton constant and real-time waves (GC134, GC135); random substrate in 2D and 4D (GC136–GC141, Section 7); photon contribution to the stiffness (GC142); cosmological constant (GC144, GC145, Section 8) |
+| `data/tensor/` | Scored outputs of the tensor-sector studies (Section 4, Figure 5, the GC124 mass scaling and the GC124–126 ghost tests) |
 | `docs/reviews/` | The original study notes and external reviews, verbatim, for context |
 | `paper/` | LaTeX source (`main.tex`) and `make_figures.py`, which reads committed records only |
 | `PROVENANCE.md` | Source commit and SHA-256 of every copied file, and the freeze-before-run commit order |
@@ -76,11 +76,13 @@ stay in the research repository.
 - **Reruns:** repeats the simulation. The simulation code will be added per figure, with run times; PC-scale runs
   will be marked.
 
-## What is not claimed
+## Assumptions
 
-The lapse and metric are prescribed backgrounds on a fixed, labelled lattice. The model shows how such a vacuum
-*responds*, not why local rates exist. Everything is static and weak-field. The full list of limits and recorded
-failures is in the paper's Limits section.
+The results rest on a short list of stated assumptions: each event counts as one unit of proper four-volume; the
+matter sectors used (Dirac–Kähler fermions and Skyrme knots for the static forecasts, lattice spinors with
+Pauli–Villars regulator partners for the tensor, metric and dynamics results); local normal ordering on the regular
+lattice; a declared coupling that sets Newton's constant in knot units; and Euclidean vacuum calculations with exact
+continuation to real frequency. The full list is in the paper's Assumptions section.
 
 ## How to cite
 
