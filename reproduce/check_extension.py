@@ -1,4 +1,4 @@
-"""Check the numbers behind Sections 4-8 of the paper (version 3.5) against the archived outputs in data/metric/.
+"""Check the numbers behind Sections 4-7 and 9 of the paper (version 3.5) against the archived outputs in data/metric/.
 Version 3 quotes few numbers in the text; this script checks the per-study values that support each statement.
 
 Run: python reproduce/check_extension.py     (seconds, standard library only)
