@@ -3,6 +3,23 @@
 Version history of the paper `paper/main.tex` (PDF: `paper/CVM_Induced_Gravity.pdf`). Until version 3.2 this list was
 Appendix D of the paper; it moved here in version 3.3.
 
+## Version 3.5 (29 December 2026)
+
+Adds Section 8, "Newton's constant on four-dimensional random events" (studies GC147-235 in the research repository).
+- Balanced-spectrum response in four dimensions: the opposite sign in small boxes, as the continuum in the same box;
+  the Einstein sign at longer waves and on more evenly spread events.
+- One field at a time, with the cell volumes divided out: a scalar attracts with one Newton constant; a Wilson
+  fermion repels; the photon-type sign depends on the link law.
+- The Lichnerowicz curvature term for the fermion regulator, read from the network's own frame rotations: one
+  fermion attracts, with one Newton constant.
+- The size of Newton's constant is set by the Wilson strength. Positivity, dropping the term and matched partners
+  do not fix it.
+- Kähler-Dirac fermions on equal-sided 2+1D triangulations: mode balance (one complex scalar per fermion) makes the
+  induced coupling independent of units; it still depends on the ensemble.
+- One sentence each added to the abstract, the discussion (new paragraph on the size of Newton's constant),
+  implication 2 and the data statement; next step 2 replaced. The cosmological-constant section is now Section 9. Three references added (Lichnerowicz; Frolov, Fursaev
+  and Zelnikov; Catterall, Laiho and Unmuth-Yockey).
+
 ## Version 3.4 (14 December 2026)
 
 - Related work: Puthoff (1989), Carlip's comment (1993), Haisch, Rueda and Puthoff (1994) and Rueda and Haisch (1998)
