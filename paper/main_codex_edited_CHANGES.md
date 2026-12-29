@@ -44,3 +44,11 @@ I checked every number in the draft against main.tex v3.5 or, for the GC202–23
 ## 5. Added 2026-12-29 at Richard's request
 
 Two sentences were added at the start of the abstract's second paragraph and as a new second paragraph of the Discussion: "The CVM shows that gravitational attraction can arise as the response of the matter vacuum to energy on a discrete spacetime of counted events, with no gravitational action assumed. The idea is Sakharov's; what is new is the demonstration that it works on a discrete substrate, with forecasts made in advance."
+
+## 6. Codex review corrections (2026-12-29)
+
+- The Planck-length sentence was removed from the appendix (G = 1/(4πK) = 0.0164 gives about 0.13 lattice spacings in the static vacuum).
+- Abstract: "the same vacuum carries tensor waves" is now "Extending the CVM to lattice spinors, we find that the vacuum carries…", since the static and tensor calculations use different matter.
+- Abstract: "required by the Lichnerowicz identity" is now "motivated by", because extending the identity to this Wilson regulator is a modeling choice.
+- Knot section: the 4.4% shortfall is now qualified as "nearly constant for d ≥ 8 and independent of coupling"; at d = 6 the ratio is 0.969–0.971.
+- Discussion: the passive charge is measured in "an independently imposed clock-rate gradient", not a gradient "imposed by the other" body.
