@@ -1,0 +1,475 @@
+% Edited copy of main_codex.tex (Codex review edition based on version 3.5), revised for tone and corrected.
+% main.tex (v3.5) is unchanged. Build: pdflatex main_codex_edited, bibtex main_codex_edited, then pdflatex twice.
+
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor,hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\hypersetup{colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black}
+\newcommand{\gc}[2]{\href{https://github.com/RichardBenear/Model-Gc/blob/4f414d065e2999ebe07ff531ecf54c73a0285e14/src/#1}{\texttt{#2}}}
+\newcommand{\gcm}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/4bbb4e7c6d673d367162e2a28e39ebf6a4feb4cb/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcb}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/b63d6c6d1dcfa9fabcc83ed62cb1c70ebf42197a/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcph}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcl}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/a31a961/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcc}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/f147ec2/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcn}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/2c8e3f7/#1}{\texttt{\detokenize{#1}}}}
+
+\setlength{\emergencystretch}{2em}
+\clubpenalty=8000
+\widowpenalty=8000
+\newcommand{\study}[1]{\href{https://github.com/RichardBenear/Model-Gc/tree/2c4755e413d8692cbca03f1080230b59bd999fae/results/EX-GC#1}{GC#1}}
+\hypersetup{pdftitle={Induced Gravity from a Counted-Vacuum Model},pdfauthor={Richard Benear}}
+
+\title{Induced Gravity from a Counted-Vacuum Model}
+\author{Richard Benear\\ \small ORCID: \href{https://orcid.org/0009-0000-2380-6822}{0009-0000-2380-6822}}
+
+\date{\small Draft based on Version 3.5, 29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If gravity is induced by the vacuum, as Sakharov suggested, it should be possible to predict the pull between two bodies from things measured on each body alone together with the response of the empty vacuum. We test this in the Counted-Vacuum Model (CVM), a lattice construction in which the number of events in a region is its proper spacetime volume, so that a change in the local clock rate changes the ground-state energy of the matter fields. The empty vacuum resists such changes, and that stiffness plays the role of gravity.
+
+For two planar mass defects, forecasts made from the isolated defects and the empty-vacuum response match the exact interaction energy to $0.70\%$ and the force to $0.75\%$. Two bound Skyrme knots attract with a force that falls as $d^{-2.007}$, but its size came out $4.4\%$ below the forecast. The miss is explained by a small lattice difference between the charge with which a knot sources the clock-rate field and the charge with which it responds to that field. Once both charges are measured on single knots, the absolute force at a new lattice spacing is predicted to within $0.24\%$.
+
+With lattice spinors as the matter, the same vacuum carries tensor waves at the speed of light to within $0.1\%$ over the frequencies tested. On four-dimensional random networks a Wilson fermion initially contributes with the wrong sign; adding the curvature term required by the Lichnerowicz identity to its regulator makes it attract. The size of the resulting Newton constant is set by the heavy regulator modes.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+General relativity tells us how matter curves spacetime but not what, if anything, lies underneath the curvature. This work started from that question. Our first approach was Paul LaViolette's Model G, a reaction--diffusion model in which particle-like patterns form spontaneously in a continuous medium. We put the model on a discrete lattice and found that the particles survive, which raised the obvious next question of whether two of them attract. A stationary Model G particle turns out to have no net long-range field, so we built a variant of our own, Model Gc, in which the reacting species is conserved and can only move between cells. That variant does give an inverse-square attraction. Working through what a particle must change in its surroundings in order to affect both the motion of another particle and the rate of a nearby clock led us, eventually, to the local clock rate itself as the quantity gravity acts on.
+
+Once the problem is framed that way, an old idea becomes useful. A quantum field has fluctuations even in its ground state, and the energy of those fluctuations depends on the geometry the field lives in. Sakharov proposed that this dependence is what gives spacetime its resistance to bending, and hence gravity~\cite{Sakharov1967,Adler1982,Visser2002}. In the continuum the calculation needs an arbitrary short-distance cutoff. A lattice provides one, and the idea becomes a calculation with definite answers.
+
+The Counted-Vacuum Model is the construction we use to do that calculation. Its one structural assumption is that each event stands for a unit of proper spacetime volume. Where a clock runs slowly, fewer local ticks happen in a given coordinate time, and the matter terms there carry correspondingly less weight. Computing the vacuum energy for a range of clock-rate profiles tells us how strongly the vacuum resists a spatial variation in clock rate, and we refer to that resistance as the vacuum's \emph{stiffness}. A stiffer vacuum gives weaker gravity, since Newton's constant is inversely proportional to the stiffness.
+
+\subsection{How the model is tested}\label{sec:concepts}
+The main test is a forecast. For a single body in an otherwise empty lattice we can measure two things: how strongly it changes the clock rate around it, and the force it feels when we impose a small clock-rate gradient by hand. These are its \emph{active} and \emph{passive} gravitational charges. In the continuum they are equal, but on the lattice they differ slightly, and that difference turned out to matter for bodies held together by internal stresses.
+
+In each test we first compute the stiffness of the empty lattice, then calibrate each source on its own, record the predicted interaction, and only then put the two sources together. The pair calculations are therefore an independent check rather than a fit. The static tests use a Dirac--K\"ahler field with imposed sources and contain no gravitational action of their own.
+
+These static results raise two further questions: whether the same vacuum also supports waves in the shape of space, and how much of the response depends on arranging the sites in a regular grid. For the first we use lattice spinors with heavy regulator fields, which also let us compute how clock rates and spatial lengths are related. For the second we build cells around randomly placed events and repeat the measurements there. Table~\ref{tab:guide} lists which construction is behind each result.
+
+\begin{table}[!htbp]\centering\small
+\begin{tabular}{@{}p{.22\linewidth}p{.34\linewidth}p{.37\linewidth}@{}}
+\toprule
+Question & Construction & Independent comparison\\ \midrule
+Static attraction & Dirac--K\"ahler vacuum on a cubic lattice & Pair energies and forces predicted from isolated sources (Sec.~\ref{sec:forecast})\\[4pt]
+Geometry and waves & Regular lattice with spinors and Pauli--Villars partners & Clock, shear and radiation responses (Secs.~\ref{sec:tensor}--\ref{sec:dynamics})\\[4pt]
+Spatial arrangement & Random cells constructed from distances & Uniform changes of shape and coordinate transformations (Sec.~\ref{sec:random})\\[4pt]
+Strength of gravity & Individual fields on random networks & Responses to changes in size and shape (Sec.~\ref{sec:random4d})\\[4pt]
+Vacuum fluctuations & Hodge forms with regulator fields & Energy spread at fixed event count (Sec.~\ref{sec:lambda})\\
+\bottomrule
+\end{tabular}
+\caption{All the calculations share the event-counting assumption. The matter fields and the representation of geometry change with the measurement.}
+\label{tab:guide}
+\end{table}
+
+\subsection{Relation to earlier work}
+Induced gravity has been developed mainly as an effective-action argument~\cite{Adler1982,Visser2002}. A related line of work by Puthoff, Haisch and Rueda looked for gravity and inertia in the zero-point fluctuations of the electromagnetic field, treated as a classical random field~\cite{Puthoff1989,HRP1994,RuedaHaisch1998}; Carlip pointed out an error in the derivation of the gravitational force in that approach~\cite{Carlip1993}. Our starting point is instead the change in the quantum ground-state energy of all the matter fields with geometry. The same microscopic degrees of freedom can also be probed through the entanglement entropy across a surface, which is renormalized in the same way as $1/G$~\cite{BKLS1986,Srednicki1993,Jacobson1994,SusskindUglum1994}; Appendix~\ref{app:entanglement} makes that comparison.
+
+The link to causal set theory is the identification of event count with volume~\cite{BLMS1987,Surya2019}. In a causal set the events are ordered by causal relations, and sprinkling them at random into a Lorentzian spacetime avoids picking out a preferred frame~\cite{BHS2009}. Our random substrates are Euclidean, so neighboring events are connected by distance rather than by causal order. This should be kept in mind when reading the coordinate tests in Section~\ref{sec:random} and the fluctuation results in Section~\ref{sec:lambda}.
+
+\section{The vacuum response}\label{sec:model}
+Let $N_x$ be the ratio of local proper time to coordinate time at site $x$. This is the lapse, and it equals one on the undisturbed lattice. In the stiffness calculation we prescribe a small variation of $N_x$ and compute its energy cost; in the pair calculations we let $N_x$ relax in the presence of the sources shown in Fig.~\ref{fig:schematic}.
+
+On a regular lattice each wavelength can be treated separately, which makes the calculation exact and cheap. Links, faces and cubes need a rate too, and we give them the geometric mean of the rates at their vertices (rule G). As a control we repeat the planar test with the arithmetic mean (rule A). The two rules give forces that differ by about a factor of two, so they test whether the forecast really follows the measured vacuum response.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.495\textwidth]{figures/schematic_planar.pdf}\hfill
+  \includegraphics[width=0.495\textwidth]{figures/schematic_knots.pdf}
+  \caption{The two test geometries (schematic). (a) Planar mass defects: a mass shift $\delta$ on two planes $d$ apart
+  in a periodic $32^3$ lattice, with the lapse $N_x$ varying from plane to plane. The lower panel is the measured
+  plane-integrated charge $q_x$ of one isolated defect at $N = 1$ (rule G, $\delta = 0.03$); it extends beyond the
+  defect plane, with a net charge of $-0.19$. (b) Two bound $B = 1$ Skyrme knots a distance $d$ apart (center to
+  center); the shading is a schematic of the active charge density that sources $\delta N = N - 1$, and the arrows
+  mark the lapse-mediated pull that is measured. $Q_a$ is the charge that sources the lapse; $Q_p$ is the charge
+  inferred from the knot's response to an imposed lapse gradient. In both geometries the forecast is built the same
+  way: compute the empty-vacuum response, calibrate each source in isolation, then forecast the pair interaction.}
+  \label{fig:schematic}
+\end{figure}
+
+The matter field for these tests is a Dirac--K\"ahler fermion of mass $m=0.2$ in lattice units, whose components live on sites, links, faces and cubes~\cite{Kahler1962,BecherJoos1982,Rabin1982}. Its operator $d+d^\dagger$ squares to the lattice Laplacian, so no Wilson term is needed to remove extra fermion modes. This matters, because, as we will see, the way a regulator couples to curvature can change the sign of the result.
+
+\subsection{Light propagation and the counting rule}\label{sec:light}
+Before computing any stiffness we need a rule for how much weight each term in the energy receives when the clock rate varies. The bending of light turned out to be a sensitive way to choose between the possibilities. If every site touched by a magnetic plaquette is counted, the coordinate speed of light varies as $N^{3.008}$ and light is deflected 2.99--3.12 times the Newtonian amount, well away from the factor of two of general relativity. If the magnetic energy is counted instead as a coincidence of two cells, the exponent is 2.005 and the deflection is 1.98--2.06 times the Newtonian value.
+
+We adopted the second prescription as part of a single counting rule, rule U, that covers all the matter terms (Appendix~\ref{app:counting}). In this light test the relation between spatial lengths and the clock rate was put in by hand; Section~\ref{sec:clock} shows that the vacuum selects the same relation on its own.
+
+\subsection{Binding energy and free fall}\label{sec:contact}
+Bodies with appreciable binding energy give a second check. If a contact interaction is counted with the wrong weight, bodies with different binding energies fall at different rates. For a two-dimensional solitary wave of total energy $E$ and contact energy $E_{\rm int}$, counting the contact over $s$ sites predicts a relative free-fall error of $-(3-s)E_{\rm int}/E$. The flat-space energies predicted the free-fall errors that were then measured, and the error vanishes at $s=3$, the number of vertices of a triangle.
+
+\subsection{From vacuum stiffness to attraction}\label{sec:stiffness}
+Write $\delta N_x=N_x-1$. We sum the energies of the occupied fermion levels and subtract, at each site, the energy per site of a uniform lattice running at that site's rate. This local normal ordering removes the large uniform contribution that a regular lattice otherwise carries; the prescription is given in Appendix~\ref{app:methods}. Expanding the remaining energy to second order gives
+\begin{equation}\label{eq:quad}
+  E_{\rm ren}[N] = E_0 + \sum_x q_x\,\delta N_x + \tfrac12\sum_{x,y}\delta N_x A_{xy}\,\delta N_y + O(\delta N^3).
+\end{equation}
+The first derivative $q_x$ is the local source strength, or charge density. We evaluate the second derivative $A_{xy}$ in the source-free vacuum. Sources can also modify $A$ at the same order, so comparing with the full pair calculation tells us how good the empty-vacuum approximation is.
+
+For a disturbance of wave vector $k$ the eigenvalue of $A$ per site approaches
+\[
+\Pi(k)\simeq K\hat k^2,\qquad \hat k^2=\sum_i4\sin^2(k_i/2),
+\]
+so a smooth variation costs a gradient energy $\frac{K}{2}\int |\nabla N|^2\,d^3x$. Minimizing the total energy with a source present gives $K\nabla^2\delta N=q$. An isolated compact source of total charge $Q$ then produces, and two such sources feel,
+\[
+1-N(r)=\frac{Q}{4\pi Kr},\qquad E_{\rm int}(d)=-\frac{Q_1Q_2}{4\pi Kd}.
+\]
+A positive stiffness therefore makes like charges attract, and with charge measured in mass units Newton's constant is $G=1/(4\pi K)$.
+
+In a $32^3$ box we find $K=4.859$ for rule G and $2.471$ for rule A. For rule G all 16 axial modes and the face-diagonal mode are positive, and changing the ordering of the lapse factors lowers the stiffness by $4\%$. The subtraction was first checked on a single free scalar, where a smooth source reproduced the periodic Poisson solution to within a few percent and a single quantum moving at speed $v$ carried a long-wave charge $E(1+v^2)$, the weight $T^{00}+\sum_i T^{ii}$ that general relativity requires.
+
+Different fields add their contributions to $K$, and not always with the same sign. Counted the same way and with the same subtraction, the Maxwell field contributes about $-1/4$ of the Dirac--K\"ahler value. Because $G$ is inversely proportional to $K$, adding the photon makes gravity about one third stronger. The sign is also sensitive to the discretization. A Wilson fermion~\cite{Wilson1974} with a componentwise curved regulator gives $K=-1.85$ at the same mass, and a cube-local Hodge construction gives a negative shear stiffness along the lattice axes. Both point to the coupling between the regulator and curvature, a question we return to in Section~\ref{sec:random4d}.
+
+\section{Predicting the interaction between two bodies}\label{sec:forecast}
+\subsection{Planar mass defects}\label{sec:planar}
+The simplest source is one in which everything depends on a single coordinate. We change the fermion mass by $\delta$ on one plane, which produces a charge distribution that spreads into the neighboring planes, and we measure the whole profile $q_x$ at $N=1$. Measuring it at the strength actually used is important. An earlier version of this test extrapolated the charge linearly from the weak-defect limit and missed, because the charge changes with $\delta$ at the $10\%$ level.
+
+For three new and weaker defect strengths we combined the measured profiles with the independently computed vacuum response $\Pi(k)$. In a periodic box of $L=32$ planes with $L_\perp^2=32^2$ sites each, the predicted interaction at separation $d$ is
+\begin{equation}\label{eq:planar}
+  E_N^{\rm pred}(d) = -\sum_{x,y} q_x\, G_{xy}\, q_{y+d}, \qquad
+  G_{xy} = \frac{1}{L L_\perp^2}\sum_{k=1}^{L-1}\frac{\cos\!\big(2\pi k(x-y)/L\big)}{\Pi(k)},
+\end{equation}
+where $G_{xy}$ is the Green function between planes and the zero mode is removed by holding the mean lapse fixed. We recorded these predictions for both cell-rate rules before running any pair. For each pair, and for a single defect, we then relaxed the lapse exactly. The interaction energy is the pair's relaxation energy minus twice that of one defect, which removes the direct interaction at fixed $N=1$ and leaves only the part carried by the lapse.
+
+The forces follow their own rule's prediction even though the two rules give forces that differ by about a factor of two (Fig.~\ref{fig:planar}). At $\delta=0.03$ and $d=4$--16 the largest errors in energy and force are $0.70\%$ and $0.75\%$ for rule G, and $0.57\%$ and $0.64\%$ for rule A. The force is attractive at every separation. For rule G the largest force error falls from $0.75\%$ to $0.52\%$ to $0.27\%$ as the defect strength is reduced, in proportion to $\delta$, as expected from the next order in the source.
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig1_planar.pdf}
+  \caption{Two equal static planar defects in a periodic box of 32 planes. Top: interaction energy $E_N$ from exact
+  relaxation of the lapse (points) and the forecast frozen before the pair runs (lines), for three held-out strengths
+  and two cell-rate rules. Bottom: relative miss of the energy (circles) and of the one-plane force (crosses); the
+  energy miss is largest near its zero crossing. No parameter is fitted. Reconstructed by
+  \texttt{reproduce/check\_static.py}.}
+  \label{fig:planar}
+\end{figure}
+
+\subsection{The force between two bound knots}\label{sec:knots}
+A plane of altered mass stays where it is put. A more demanding test uses a body that holds itself together, and for this we used a Skyrme knot of topological charge $B=1$~\cite{Skyrme1962}. With the Skyrme energy coupled to the lapse, its active charge is
+\[
+Q_a=\int q\,d^3x,\qquad q=\rho+\sum_i T_{ii}=\rho+3p,
+\]
+where $\rho$ is the energy density and $p$ the mean diagonal stress. At lattice spacing $h=0.2$ a knot at rest has $Q_a=1.064E$, with $E$ its energy.
+
+To avoid periodic images we forecast the lapse field with the infinite-lattice Poisson Green function divided by the measured stiffness, plus a short-range correction taken from the full fermion response. The conversion between the knot's and the vacuum's energy units has to be declared, and we fixed it through $\kappa_0=4\pi\times0.01$ before computing any forecast. The force is measured as the initial rate of change of a knot's momentum with the lapse interaction on, minus the same rate with it off. Both runs start from the same knots, so the direct Skyrme force between them cancels exactly.
+
+All twelve pairs attract. Along a lattice axis the force falls as $d^{-2.007}$ over $d=6$--20, and at equal separations the axial and face-diagonal forces agree to $3.4\times10^{-4}$ (Fig.~\ref{fig:knots}). The magnitude, however, misses. For $d\geq8$ the measured force is 0.953--0.957 of the forecast in both directions and at both coupling strengths, rising to 0.969--0.971 at $d=6$, where the two charge distributions overlap by about $1\%$. None of these meets the registered criterion of agreement within $2\%$ plus the stated uncertainty.
+
+A shortfall of about $4.4\%$ that does not change with distance or coupling suggested that something about the individual knots was being missed. After the pair data were in, we placed a single knot in a uniform imposed lapse gradient and measured the force on it, which gives its passive charge $Q_p$. At $h=0.2$ we found $Q_p/Q_a=0.9575$, almost exactly the shortfall seen in the pairs, and at $h=0.15$ the ratio rose to 0.9775. Dividing the measured pull by this ratio brings it to 0.996--0.999 of the forecast for $d\geq8$. Because this explanation was found after seeing the data, the next two tests check it on pairs that had not yet been run.
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig2_knots.pdf}
+  \caption{Two rest Skyrme knots in the counted Dirac--K\"ahler vacuum ($h = 0.2$). Left: lapse-mediated pull against
+  separation for the axis and face diagonal at coupling $\kappa_0$ and the axis at $\kappa_0/2$, with the
+  active-charge forecast frozen before any pair run (lines). Right: measured pull divided by the frozen forecast
+  (open symbols) with the registered tolerance band shaded; every point falls outside it. Filled symbols divide also
+  by the passive-to-active charge ratio 0.9575, a correction made after the data. Reconstructed by
+  \texttt{reproduce/check\_static.py}.}
+  \label{fig:knots}
+\end{figure}
+
+\subsection{The force ratio for dissimilar knots}\label{sec:ep}
+If the gap between the two charges comes from internal stress, then squeezing one knot and stretching another should change their gaps by different amounts, and the resulting force imbalance should be predictable from single-knot measurements. We prepared relaxed, squeezed and stretched knots at $h=0.2$, 0.15, 0.12 and 0.1, and for each isolated knot measured both charges and the inertial mass, the latter from the momentum of a boosted configuration.
+
+The force on the squeezed knot is proportional to its own passive charge times the stretched knot's active charge, and vice versa. The overall scale cancels in the ratio, leaving
+\begin{equation}
+\frac{F_{\rm squeezed}}{F_{\rm stretched}} = \frac{(Q_p/Q_a)_{\rm squeezed}}{(Q_p/Q_a)_{\rm stretched}}.
+\end{equation}
+At $h=0.2$ the prediction was 0.98122 and the measured ratio 0.98110; at $h=0.15$ they were 0.98991 and 0.98974 (Fig.~\ref{fig:ep}). The errors are $-0.013\%$ and $-0.017\%$. Between the two spacings the imbalance shrinks by a factor of 0.543, inside the range predicted from the measured spacing dependence.
+
+The gap $1-Q_p/Q_a$ itself falls from about $4\%$ at $h=0.2$ to about $1\%$ at $h=0.1$, roughly as $h^2$, and the stress and inertia comparisons converge at about the same rate. At $h=0.1$ the inertial mass agrees with Laue's expression $E+\int T_{xx}\,d^3x$~\cite{Laue1911} to $0.1\%$, and the response to stress relative to the stress the knot sources rises from 0.866 to 0.970. On the lattice, then, the two charges are distinct but converge toward each other as the spacing is refined, as general relativity requires.
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig3_ep.pdf}
+  \caption{Left: force ratio between a squeezed (lower) and a stretched (upper) knot, measured (circles) and forecast
+  from the single-body charges before the pair runs (bars). Right: active--passive gap $1 - Q_p/Q_a$ of single knots
+  against lattice spacing, with an $h^2$ guide. Reconstructed by \texttt{reproduce/check\_static.py}.}
+  \label{fig:ep}
+\end{figure}
+
+\subsection{The absolute force}\label{sec:abs}
+The ratio test cancels the common force scale, so it says nothing about that scale. To test it we went to $h=0.12$, a spacing at which single knots had been measured but no pair had been run, and placed two relaxed knots on a lattice axis at $d=10.08$ and $7.92$. A single knot at this spacing has $Q_p/Q_a=0.98601$. With the same coupling and Green function as before, the corrected forecast is
+\begin{equation}
+F_{\rm pred}(d) = \frac{Q_p}{Q_a}\,F_{aa}(d),
+\end{equation}
+where $F_{aa}$ is the forecast built from two active charges. Before running either pair we required the corrected forecast to agree with the measured force within $0.75\%$, and the uncorrected one to fall outside that band, so that the test could tell the two apart. Both conditions are met (Table~\ref{tab:abs}). The errors of $0.235\%$ and $0.023\%$ test the charge calibration, the Green function and the declared unit conversion together.
+
+\begin{table}[!htbp]
+  \centering
+  \begin{tabular}{cccc}
+  \toprule
+  $d$ & $F/F_{\rm pred}$ & $F/F_{aa}$ (no correction) & verdict \\
+  \midrule
+  10.08 & 0.99765 ($-0.235\%$) & 0.98369 ($-1.63\%$) & pass \\
+  7.92 & 0.99977 ($-0.023\%$) & 0.98578 ($-1.42\%$) & pass \\
+  \bottomrule
+  \end{tabular}
+  \caption{Absolute pull between two relaxed knots at $h = 0.12$, against the forecast frozen from one isolated knot's
+  active and passive charges, and against the forecast without the passive correction. Tolerance 0.75\%, fixed before
+  the run. Reconstructed by \texttt{reproduce/check\_static.py}.}
+  \label{tab:abs}
+\end{table}
+
+\section{Gravitational waves and a single Newton constant}\label{sec:tensor}
+The interaction between static bodies probes the vacuum's response to a change in clock rate. A gravitational wave is a change in the shape of space. If one Newton constant governs both, then, for a given matter content, the first response should predict the second.
+
+To study this we give each cell a metric $g=\exp(H)$, where $H$ is a small symmetric matrix. Let $K_N$ be the lapse stiffness and $K_+$ the stiffness of one tensor polarization in our normalization. General relativity requires $2K_+/K_N=1/4$ and requires both polarizations to travel at the speed of light. As in the static case, these coefficients are read after subtracting the uniform response of the regular lattice.
+
+We computed both stiffnesses for lattice spinors coupled through a spin connection, with heavy Pauli--Villars partners~\cite{PauliVillars1949} whose masses satisfy $\mathrm{STr}\,M^{0,2,4}=0$ so that the leading short-distance contributions cancel. The stiffness ratio and the wave speeds agree with the general-relativistic values to within a fraction of a percent (Fig.~\ref{fig:tensor}), and the stiffnesses themselves agree with the continuum induced-gravity calculation.
+
+Wave speed alone does not single out a matter content. An earlier design that balanced Dirac--K\"ahler fermions against Hodge-coupled bosonic forms also gave the right stiffness ratio, but it has the wrong sign for the term quadratic in the Weyl curvature. The spinor design has the sign expected for Dirac fermions, and we use it for the metric and frequency tests that follow.
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig5_tensor.pdf}
+  \caption{Gravitational waves from the counted vacuum on the regular lattice. Left: deviation from 1 of the tensor
+  speed ratios, for three polarization--direction channels, for the balanced Dirac--K\"ahler plus Hodge-boson spectrum
+  against its lightest mass (blue) and for the two spinor Pauli--Villars designs (orange). Right: the stiffness ratio
+  $2K_+/K_N$, whose general-relativistic value is 1/4. Read from the scored outputs of the original studies.}
+  \label{fig:tensor}
+\end{figure}
+
+\subsection{Energy carried by the wave}
+A wave can travel at the right speed and still carry negative energy, so we checked the sign separately. Continuing the Euclidean response to real frequency at nonzero momentum, for both polarizations along two lattice directions, the inverse propagator has a single zero on the light cone below the pair-production threshold, and the pole there has positive residue.
+
+We also computed the wave correlator on a lattice that is exactly periodic in Euclidean time. For the physical spinor species it keeps one sign at every separation, and every spectral matrix we tested is positive, while the same procedure does find negative weight in the Hodge control. The Pauli--Villars fields have negative norm by construction, but they sit at the regulator scale, several times the lightest physical mass, and these tests concern the physical spectrum below that scale.
+
+Before subtraction the regular lattice has an additional uniform tensor response that acts like a graviton mass. It shrinks as the masses become small in lattice units, and, as Section~\ref{sec:random} shows, it is absent when the cells are built from the geometry itself.
+
+\section{The static geometry chosen by the vacuum}\label{sec:metric}
+In the light-bending test the relation between clock rates and spatial lengths was supplied by hand. Here we let the cells change shape and ask the vacuum to choose. The calculations use the spinor spectrum of Section~\ref{sec:tensor}, Euclidean signature and uniform or planar geometries, with local normal ordering applied to the cell shape.
+
+\subsection{Where the counting rule comes from}\label{sec:derive}
+Rule U was found by trial, but it can also be derived. Suppose each event is one unit of proper four-volume and the same local laws hold everywhere when written in proper units. A local term summed over events is then weighted by the proper volume it occupies, which in continuum notation is the familiar density $\sqrt{|g|}\,\mathcal L$, with $|g|$ the absolute value of the metric determinant. The assumption that local laws are the same in proper units is a discrete form of the equivalence principle.
+
+Written out for the individual lattice cells, this weighting reproduces the factors we had found empirically for fermion masses and hops, contact interactions, electric flux and magnetic circulation in one to three spatial dimensions. Each derivative brings an inverse proper length, which also gives the second-order Klein--Gordon field its covariant weight. Appendix~\ref{app:counting} gives the comparisons.
+
+\subsection{Clock rates and spatial lengths}\label{sec:clock}
+For a plane of matter we let the clock rate, the length of the link normal to the plane and the transverse lengths vary freely, subject only to the proper-volume condition. The outcome is summarized by the spatial curvature parameter $\gamma$, in terms of which light is deflected by $(1+\gamma)/2$ of the general-relativistic amount.
+
+All five registered predictions held. Clocks slow near the source, the normal link follows the clock rate, and $\gamma$ comes out close to one, which gives the full general-relativistic deflection. The Newton constant read from the clock response agrees with the one read from the tensor response to better than $1\%$. Without the subtraction of the uniform lattice term the picture is quite different: the cells stay nearly isotropic, the long-range field is lost and light is bent only about two thirds as much.
+
+\subsection{Finite changes in geometry}\label{sec:onecon}
+To go beyond small disturbances the spinor coupling needs a definition that holds at any amplitude. We give each cell a set of local axes, or frame, taken as the square root of its metric, and build the spin connection, which tells a spinor how to rotate from one cell to the next, from differences between neighboring frames. At first order this reproduces the coupling used in the wave tests.
+
+For planar disturbances with amplitudes up to 0.6 we compared the computed vacuum energy with the Einstein--Hilbert action of the same geometry. On the converged grid the clock and tensor values of $G$ agree to $0.4\%$, $\gamma$ stays close to one and the tensor energy remains quadratic to within $1\%$. Trading a change in clock rate for a change in the normal link costs very little, as expected for a constraint, and the mode that stretches that link against the others follows the nonlinear Einstein--Hilbert dependence on amplitude. A pure change of coordinates leaves only a small residual compared with a tensor disturbance of the same amplitude.
+
+On the first transverse grid three of the nine predictions missed: the stiffness ratio, the growth of the tensor energy and a grid comparison. A separately registered convergence study traced all three to resolution, and on the refined grid the ratio and the tensor growth are within their original bounds.
+
+\subsection{Frame rotations and torsion}\label{sec:frame}
+Finally we let the frame rotate, $e=\Lambda g^{1/2}$, and allowed the connection to vary independently of the frames. Only the four axial components of the torsion, out of 24, couple to the spinors in this construction. Their energy cost is positive, close to the continuum Pauli--Villars value and of range less than two lattice units, so in the absence of a source the vacuum sets the axial torsion to zero.
+
+A local rotation of the frame, on the other hand, lowers the energy by about one fifth of the cost of a tensor wave of equal amplitude at finite spacing. The reason is that a lattice fermion of this kind carries several copies of the continuum fermion, labeled by an internal index called taste, and the rotation gives a mass to the part of the connection that mixes them. This term shrinks relative to the tensor stiffness as the masses become small in lattice units (Fig.~\ref{fig:artefacts}).
+
+\section{Time-dependent sources}\label{sec:dynamics}
+We computed the two-derivative terms of the four-dimensional vacuum response and continued them to real frequency up to the vacuum's own mass scale. This lets us compare the radiation from an oscillating source with the static response of the same spinor vacuum.
+
+Gravitational waves travel at the speed of light to within $0.1\%$. The coupling inferred from radiation agrees with the static one to within a few percent at every frequency tested, and to better than $1\%$ on the finer lattice. The time-derivative term for the lapse is a negligible fraction of the tensor stiffness, so the lapse behaves as a constraint rather than a propagating field, as in general relativity.
+
+The mixed time--space components, the shift, are more sensitive to the lattice. On the regular lattice a change of coordinates leaves a residual that scales as the square of the spacing at fixed physical mass. This residual splits the constraint modes near the light cone and produces slowly growing disturbances in the Newtonian and shift components, with a growth rate at fixed frequency roughly proportional to the spacing. The effect comes from the labeled grid rather than from the fields, which suggests building the cells from physical distances so that a change of coordinates changes nothing.
+
+\section{Cells built from randomly placed events}\label{sec:random}
+We sample points at a fixed mean density and connect them with a Delaunay mesh. In two dimensions this joins the points into triangles whose circumcircles contain no other point; spheres and hyperspheres play the same role in three and four dimensions. The positions are random, but once they and the metric are given, the geometry fixes the neighbors and the cell volumes.
+
+\subsection{Uniform deformations}
+The simplest check is a uniform deformation. For the two-dimensional Dirac--K\"ahler field on random cells, the cost of a uniform shear, or of a uniform change in the relative scale of time and space, is zero within errors, whereas on the regular lattice it is large. Neither calculation uses local normal ordering. In three and four dimensions the random Hodge construction with a balanced Pauli--Villars spectrum likewise shows no mass-like term proportional to the volume (Fig.~\ref{fig:artefacts}).
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig6_artefacts.pdf}
+  \caption{Left: lattice terms that would spoil general relativity on the regular lattice, against the mass scale $s$
+  (all masses times the lattice spacing), each divided by its value at $s = 1$: the raw graviton mass
+  (Section~\ref{sec:tensor}), the frame-rotation term relative to the tensor stiffness (Section~\ref{sec:frame}), and
+  the relabeling residual and constraint-sector growth rate (Section~\ref{sec:dynamics}). Right: vacuum cost of a
+  uniform deformation on a random substrate built from the metric (circles, mean and standard error), divided by the
+  regular lattice's value in the same box (squares). Read from the scored outputs of the original studies.}
+  \label{fig:artefacts}
+\end{figure}
+
+\subsection{Changing coordinates at fixed geometry}
+For spinors we build the local frames, and the rotations between neighboring frames, from the geometry, and use an intrinsic Wilson term to suppress the extra fermion modes. On a random sphere the low-lying spectrum approaches the exact Dirac spectrum as events are added. On a flat torus the response to a change of shape is that of a single massless Dirac fermion, and in four dimensions the flat-space response matches the one-loop continuum result within the precision of the boxes we could reach.
+
+We then wrote the same flat space in straight and in distorted coordinates, computing distances along geodesics. In four dimensions we tested a shift of one coordinate by a function of another and, separately, a change of spacing along one axis. After the regulator sums, the residual for the same set of events is below $10^{-4}$ of the tensor response at equal amplitude, and it shrinks as the geodesic integration step is refined. The regular lattice leaves a residual of a few percent. On this substrate, then, the property whose breaking caused the slowly growing modes of Section~\ref{sec:dynamics} holds to the accuracy of the integrator.
+
+\subsection{Curvature in 2+1 dimensions}
+Curvature is easiest to study first in $2+1$ dimensions, where fairly long waves fit in the boxes we can afford. We computed the spinor response on a curved random torus and compared it with the continuum one-loop result on the same torus. Both channels have the predicted sign and are consistent with a single covariant action with no graviton mass, although the statistical precision on the coupling is only about 30--60\%. To understand where the sign comes from in four dimensions we next measured the matter fields one at a time.
+
+\section{Newton's constant on four-dimensional random networks}\label{sec:random4d}
+A small region can be sheared, or it can be made larger or smaller. At long wavelength the Einstein term fixes the relation between the energy costs of these two changes, so measuring both on the same events gives two independent determinations of the same coefficient, which we call $\kappa$. A positive $\kappa$ means attraction. Agreement between the two tells us whether the response has the Einstein form, and the value of $\kappa$ sets the strength of gravity for the fields included.
+
+\subsection{Field-by-field contributions}
+In our first four-dimensional boxes the wavelengths were shorter than the Compton wavelengths of the fields in the balanced spinor spectrum, and the response had the opposite sign to Einstein's. A continuum calculation in a box of the same size shows the same reversal. With longer wavelengths and more evenly spread events the response turns toward the Einstein sign and grows.
+
+To see which fields drive this we computed their contributions separately. One subtlety appeared in the determinant of the fermion matrix: each row carries a cell volume, and the product of those volumes alone produces an apparent attraction. We therefore divide that factor out so that every field is scored in the same convention (\study{202}).
+
+In that convention a real scalar gives a positive coefficient, and its shear value, $0.00582(4)$ at mass 0.6, agrees with the value $0.0060(8)$ measured on curved random four-spheres (\study{203}, \study{205}). The Wilson fermion, by contrast, gives a negative coefficient; with exactly curved cells one fermion outweighs about six scalars (\study{206}). For a gauge field the sign depends on whether the link variables are treated as angles or as fluxes. This pointed us back to the part of the fermion operator that removes the extra lattice modes.
+
+\subsection{The curvature term in the regulator}
+The Wilson term raises the energy of unwanted fermion modes, and in the original calculation it was built from the spinor Laplacian. In curved space, however, the square of the continuum Dirac operator is not just the covariant Laplacian. The Lichnerowicz identity~\cite{Lichnerowicz1963} adds a scalar-curvature term; in the positive-Laplacian convention,
+\[
+D^2=\nabla^\ast\nabla+\tfrac14 R.
+\]
+We therefore built the Wilson term to follow the same combination. With Wilson strength $r$, local spacing $a_i$ and cell volume $V_i$, this adds $r a_i R_i V_i/8$ to the diagonal of the assembled matrix. The extra term vanishes on a flat background, so it changes how the regulated modes respond to curvature without changing their flat-space spectrum.
+
+With this correction the fermion contribution is attractive on every network tested (\study{227}). It also makes a second, independent prediction: if the response has the Einstein form, the size change and the shear should give the same coefficient. On the first twelve networks the size-to-shear ratio was $1.05\pm0.14$, not yet precise enough to pass the agreement criterion. We fixed the pooling procedure in advance and added nine more networks. The combined sample gives
+\[
+ \kappa_{\rm shear}=0.1077(5),\qquad
+ \kappa_{\rm size}=0.120(10),\qquad
+ \frac{\kappa_{\rm size}}{\kappa_{\rm shear}}=1.12\pm0.10,
+\]
+with a 95\% half-width of 0.20, which meets the criterion specified beforehand (\study{228}, \study{229}). This comparison concerns the corrected fermion alone; the scalar and the fermion contribute with different magnitudes.
+
+\subsection{Curvature from the network itself}
+The added term used the curvature of the prescribed metric. The fermion can in principle obtain the same information from its own connections: carrying a local frame around a triangle and comparing its final and initial orientations gives a net rotation, the holonomy, which measures the curvature averaged over the triangle.
+
+We repeated the shear measurement with the curvature taken from these rotations. In the long-wavelength comparison of \study{230}, on a $4\times4\times32\times4$ box, the network and metric versions give 0.1072 and 0.1073. The transport data the fermion already carries are therefore enough to supply the curvature term.
+
+\subsection{What sets the magnitude}
+The corrected stiffness depends on $r$: halving $r$ lowers it by roughly a quarter to a third, depending on the box and the networks. To see why, we looked at the spectrum with the Wilson term switched off. Of the 5,120 eigenvalues of the massless random-network operator, 1,604 lie below $|\lambda|=0.6$, where the continuum has eight. The Wilson term lifts this large population of spurious modes to an energy set by $r$, and their coupling to curvature supplies essentially all of the attraction. This is a lattice example of the familiar result that an induced Newton constant is controlled by the heaviest fields and how they couple to curvature~\cite{Visser2002,FrolovFursaevZelnikov1997}.
+
+Table~\ref{tab:sequence} summarizes how the origin of the sign was separated from the origin of the magnitude; each study number links to its research record.
+\begin{table}[!htbp]\centering\small
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}p{.19\linewidth}p{.31\linewidth}p{.43\linewidth}@{}}
+\toprule
+Study & Change in the calculation & Result\\ \midrule
+\study{227} & Add the curvature term & Fermion response became attractive.\\
+\study{228}, \study{229} & Measure size and shear separately & The pooled ratio met the agreement criterion on 21 networks.\\
+\study{230} & Infer curvature from frame rotations & Long-wave stiffness agreed with the metric calculation to about $0.1\%$.\\
+\study{231} & Test a positivity condition & The regular-grid criterion selected $r=1$ there but left $r$ undetermined on random events.\\
+\study{232} & Remove the Wilson term & About $31\%$ of all modes fell below the cutoff.\\
+\study{233} & Use partners with the spin connection turned off & The flat response canceled. The curvature contribution retained its dependence on $r$.\\
+\study{234}, \study{235} & Count modes on equal-sided cells in $2+1$ dimensions & Balancing the modes removed the dependence on the units used to count them.\\
+\bottomrule
+\end{tabular}
+\caption{From the sign of the fermion response to the microscopic origin of its strength. The last comparison uses a different geometry and dimension.}
+\label{tab:sequence}
+\end{table}
+
+\subsection{A vertex-counting test in 2+1 dimensions}
+One way to remove the Wilson parameter altogether is to use a geometry in which the curvature response can be read off by counting vertices. On a closed triangulation of equal-sided tetrahedra at fixed volume, the Regge form of the Einstein action depends linearly on the number of vertices, so the change in vacuum action per added vertex measures a field's contribution to $1/G$. We used a Dirac--K\"ahler fermion on such triangulations~\cite{Catterall2018}, which needs no Wilson parameter.
+
+Adding a vertex also adds modes, and when the modes are counted in units $s$ times larger each log-eigenvalue shifts by $\ln s$, so a single field's contribution depends on that choice of units. One complex scalar per Dirac--K\"ahler fermion cancels this dependence exactly. The alternating sum over form sectors then reduces the balanced determinant to the two-form sector, which has two modes per tetrahedron and none per added vertex at fixed volume.
+
+The balanced combination attracts, and its coupling depends only weakly on the common mass. It does differ, however, between ensembles with different mean curvature, so the Einstein term still has to be separated from contributions of higher order in the curvature.
+
+\section{Vacuum-energy fluctuations and the cosmological constant}\label{sec:lambda}
+Counting events has a simple consequence for the cosmological constant. Any constant energy per event adds the same amount to every configuration with the same number of events, so it drops out when geometries are compared at fixed total volume. What remains is the question of how much the vacuum energy changes when the events are rearranged.
+
+In causal set cosmology, fluctuations in the number of events in a given volume motivate a cosmological term whose typical size falls as the inverse square root of that volume~\cite{Sorkin2007,ADGS2004}. Our calculation holds the count fixed and varies the arrangement instead, which gives an independent handle on how these fluctuations scale.
+
+We computed the Hodge Dirac--K\"ahler vacuum with Pauli--Villars partners on random arrangements in three and four dimensions, and all four initial forecasts held. For $n$ events the spread in total vacuum energy grows as $\sqrt n$. Dividing by the volume, which is proportional to $n$, gives an energy-density fluctuation proportional to $1/\sqrt n$, and at fixed gravitational coupling the induced cosmological term scales the same way.
+
+The coefficient depends strongly on the mass scale. With field masses near the inverse cell spacing, the noise relative to the vacuum energy per event is about 0.1 and the energy per event in induced Planck units is about 17. Together these give an amplitude $\alpha\approx2$, some 100--200 times larger than the range 0.01--0.02 used in the cosmological models of Ref.~\cite{ADGS2004}.
+
+In three dimensions, making the fields lighter lowers both factors, and the amplitude falls roughly as the square of the mass scale. Three of the four forecasts in this series held; the box-size check at the lightest mass fell outside its tolerance, so that point is the least certain. Carried over to four dimensions, the trend reaches the cosmological range when the masses are about one sixth to one eighth of the inverse cell spacing, which marks out where a direct four-dimensional calculation should look.
+
+\section{Discussion and conclusions}\label{sec:discussion}
+We set out to see whether the force between two bodies could be predicted from separate measurements. Within the static model, at the declared coupling, three measurements are enough: how the empty vacuum responds to a change in clock rate, how each body changes that rate, and how each body responds to a gradient imposed by the other. With these in hand, the same calculation predicted both the force ratio for dissimilar knots and the absolute force between equal knots at a new lattice spacing.
+
+The difference between active and passive charge is a lattice effect that disappears as the spacing is refined, but it was useful all the same. The inverse-square dependence alone would never have revealed it; the magnitude of the force did, and changing the internal stress of the bodies gave a way to test the explanation.
+
+The spinor calculations look at the same physics from a different direction. The response to a change in clock rate predicts the stiffness against a change in the shape of space, and the coupling measured with an oscillating source approaches the static value as the spacing is reduced. Building the cells from distances rather than from a fixed grid removes most of the sensitivity to the choice of coordinates. The random fermion spectrum also shows that the treatment of short-distance modes matters, even for a long-wavelength quantity such as Newton's constant.
+
+\subsection{Next steps}\label{sec:open}
+The most direct extension is to do the isolated-source calibration, the knot-pair force and the response to a moving source all in the same random spinor vacuum. A coupling inferred from one of these could then predict both a static force and the radiation from a changing source, including the evolution of the constraint modes and the absorption of radiation.
+
+The vertex-counting test suggests a second line. Varying the mean curvature at fixed volume would separate the linear curvature response from higher-order terms. Extending the mode balance to four dimensions brings in the zero-, two- and four-form sectors, and measuring the vacuum-energy spread on the same ensembles would tie the size of the fluctuations to the gravitational coupling of the same fields.
+
+Two further comparisons follow from the geometry tests. Keeping all spinor components at each site and transporting them with the link rotations would isolate the contribution of local frame rotations and show whether any remnant enters the uniform vacuum energy. A strong-lensing calculation in which geometry enters only through the density of events would show how much of the light deflection follows from counting alone.
+
+In all of these calculations the arrangement of events determines how the fields propagate, and the ground-state energy of the fields in turn depends on the geometry. The force measurements show that a definite, predictable attraction can arise from that dependence without adding a separate gravitational action.
+
+\section*{Acknowledgments}
+Richard Benear developed the model and directed the investigation. Claude (Anthropic) assisted with most of the implementation and analysis, contributed suggestions and earlier drafts, and edited this version of the text. ChatGPT/Codex (OpenAI) contributed analysis, suggestions, independent reviews and recomputations, and prepared the revision on which this version is based.
+
+\section*{Data and code availability}
+The \href{https://github.com/RichardBenear/cvm-induced-gravity}{paper repository} contains the data and scripts for the numerical comparisons. In the \texttt{reproduce} directory, \texttt{check\_static.py} verifies the static results and \texttt{check\_extension.py} compares archived study outputs for the wave, geometry, random-substrate and fluctuation calculations. Section~\ref{sec:random4d} draws directly on the \href{https://github.com/RichardBenear/Model-Gc/tree/2c4755e413d8692cbca03f1080230b59bd999fae}{Model Gc research records} through GC235, and its numbers are not covered by those scripts. The file \texttt{PROVENANCE.md} lists the source revisions, file hashes and forecast history for the archived data.
+
+\appendix
+\section{Methods and normalization}\label{app:methods}
+\paragraph{Energy at fixed lapse.} The fermion components are grouped by the dimension $k$ of the cell they occupy. A step from a $k$-cell of rate $N_l$ to a $(k+1)$-cell of rate $N_u$ carries the factor $N_u^kN_l^{2-k}$, and the mass term on a cell of rate $N_c$ is $(-1)^k mN_c$. Cells lying in plane $x$ have rate $N_x$; a cell spanning two planes has $\sqrt{N_xN_{x+1}}$ under rule G or $(N_x+N_{x+1})/2$ under rule A. Translation symmetry within a plane lets us diagonalize the Hamiltonian separately for each transverse momentum, and the sea energy is the sum of the occupied levels,
+\begin{equation}
+  E_{\rm sea}[N] = \sum_{k_y,k_z}\ \sum_{\varepsilon_n(k_y,k_z) < 0} \varepsilon_n .
+\end{equation}
+Local normal ordering subtracts, for each plane, $L_\perp^2$ times the zero-point energy per site of a uniform
+lattice at rate $N_x$, $\epsilon(N) = -\frac{4}{L^3}\sum_{p}\sqrt{N^4\hat p^2 + N^2 m^2}$, so that
+$E_{\rm ren}[N] = E_{\rm sea}[N] - L_\perp^2\sum_x \epsilon(N_x)$.
+
+\paragraph{Charge calibration.} With the defect present we evaluate $q_x=\partial E_{\rm ren}/\partial N_x$ at unit lapse from the occupied-state projector, using the Hellmann--Feynman relation, and sum over planes to obtain $Q$. In the weak-defect limit the analytic value is
+\[
+Q/\delta=-4L_\perp^2\left\langle m^3/(\hat p^2+m^2)^{3/2}\right\rangle=-5.55906 ,
+\]
+which the numerical calibration reproduces to $4\times10^{-7}$.
+
+\paragraph{Green function.} With $\delta N_k=\sum_x e^{-2\pi ikx/L}\delta N_x$, the eigenvalues of the plane response matrix are $L_\perp^2\Pi(k)$. Holding the mean lapse fixed restricts the inverse to $k\neq0$. Minimizing Eq.~\eqref{eq:quad} on this subspace gives $\delta N=-A^{-1}q$ and an energy change of $-q^{\rm T}A^{-1}q/2$. The interaction of two sources is the cross term $-(q^{(1)})^{\rm T}A^{-1}q^{(2)}$, with
+\begin{equation}
+  (A^{-1})_{xy} = \frac{1}{L}\sum_{k \ne 0}\frac{e^{2\pi i k(x-y)/L}}{L_\perp^2\,\Pi(k)}.
+\end{equation}
+Its real part gives Eq.~\eqref{eq:planar}. We use $\hbar=c=a=1$ on the vacuum lattice, where $a$ is its spacing. For a knot we solve for its charge in its own lapse field and use the free-space kernel of Section~\ref{sec:knots}, with the energy-unit conversion $\varepsilon=h/(K\kappa_0)$. At the masses used here the induced Planck length is several lattice spacings.
+
+\paragraph{Forecast procedure.} For each registered comparison the prediction, tolerance and interpretation were recorded before the test was run. When a discrepancy prompted a revised prediction, the revision was tested on new data, and the archived record keeps the original score. Separate recomputations use the stored run records and, for the extensions in Sections~\ref{sec:tensor}--\ref{sec:random}, the underlying calculation engine.
+
+\paragraph{Code.} The static runs used, at research-repository commit \texttt{4f414d0},
+\gc{exgc90.py}{exgc90.py} (Dirac--K\"ahler sea and kernels), \gc{exgc91.py}{exgc91.py} (planar energy, charges and
+minimization), \gc{exgc92.py}{exgc92.py} (planar test), \gc{exgc75.py}{exgc75.py} (Skyrme knot),
+\gc{exgc95.py}{exgc95.py} (knot pairs and the passive-charge gradient check) and \gc{exgc96.py}{exgc96.py}
+(dissimilar knots); and, at commit \texttt{b41caaf},
+\href{https://github.com/RichardBenear/Model-Gc/blob/b41caaf/src/exgc123.py}{\texttt{exgc123.py}} (absolute
+amplitude). The tensor mass-scaling and nonzero-momentum pole tests used
+\href{https://github.com/RichardBenear/Model-Gc/blob/2726807/src/exgc124.py}{\texttt{exgc124.py}}, and the
+exact-lattice spectral-weight tests used
+\href{https://github.com/RichardBenear/Model-Gc/blob/2726807/src/exgc126.py}{\texttt{exgc126.py}}, at commit
+\texttt{2726807}. The studies of Section~\ref{sec:metric} used, at commit \texttt{4bbb4e7}, \gcm{exgc127.py} and
+\gcm{exgc127s2c.py} (free clock and cell shapes; nonlinear Hodge engine), \gcm{exgc128.py} with \gcm{exgc128_vac.py}
+and \gcm{exgc128_stage0.py} (derivation and two-dimensional substrate), \gcm{exgc129.py} (nonlinear spinor
+construction), \gcm{exgc130.py} and \gcm{exgc131.py} (frame and connection) and \gcm{exgc132.py} (dynamic kernel);
+and, at commit \texttt{b63d6c6}, \gcb{exgc133.py}, \gcb{exgc133b.py}, \gcb{exgc133c.py}, \gcb{exgc133d.py} and
+\gcb{exgc133e.py} (random substrate; the last is dimension-general); and, at commit \texttt{f147ec2},
+\gcc{exgc134.py} (grid convergence of the nonlinear construction), \gcc{exgc135.py} (real-frequency response),
+\gcc{exgc136.py} and \gcc{exgc137.py} (random spinor substrate in two and four dimensions), \gcc{exgc139.py}
+(exact-geodesic cells), \gcc{exgc140_run.py} (curved random substrate, 2+1 dimensions) and \gcc{exgc141_run.py}
+(relabeling invariance in four dimensions); and, at commit \texttt{7a32a5a}, \gcph{exgc142.py} (photon vacuum
+stiffness); and, at commit \texttt{a31a961}, \gcl{exgc144_run.py} and \gcl{exgc145_run.py} (vacuum-energy
+fluctuations on random events, with their scorers and recomputation scripts).
+
+\section{Checks on the counting rule}\label{app:counting}
+For $p$ densities sharing a cell, $\ell$ crossed links and $d$ spatial dimensions, rule U gives a term the factor $N^{1+\ell+d(p-1)}$: one power for the local tick, one for each crossed link and $d$ for each additional density. With the cell geometry included, this reproduces the tested weights for masses, fermion hops, link phases and four- and six-fermion interactions, and it weights the electric and magnetic energies as $E^2N^{d-1}$ and $B^2N^{5-d}$.
+
+In three spatial dimensions, counting the four sites of a plaquette separately gives the magnetic term a factor $N^4$, while counting the two-cell coincidence gives $N^2$. Figure~\ref{fig:light} compares the resulting light propagation.
+
+\begin{figure}[!htbp]
+  \centering\includegraphics[width=\textwidth]{figures/fig4_light.pdf}
+  \caption{Light packets in a static lapse well under three weightings of the Maxwell energy. Left: speed exponent
+  $k$ in $c \propto N^k$ at two lattice spacings. Right: deflection relative to the Newtonian value against impact
+  parameter ($h = 0.125$). The two-cell rule and the covariant weighting coincide. Plotted from the stored records.}
+  \label{fig:light}
+\end{figure}
+
+For a second-order Klein--Gordon field, counting only the crossed links gives a speed proportional to $N^{3/2}$ and a deflection of 1.5 times the Newtonian value. Counting the derivatives as inverse proper lengths gives the covariant scalar weight instead. For contact-bound waves, the free-fall errors at $s=1,2,4$ agree with the expression of Section~\ref{sec:contact} to within $0.04\%$, and the measured E\"otv\"os parameter crosses zero at $s=2.9997$.
+
+\section{Entanglement across a plane}\label{app:entanglement}
+We computed the entanglement entropy per unit area of the same spinor spectra using a staggered Hamiltonian~\cite{KogutSusskind1975}, a discretization independent of the one used for the stiffness, and compared it with $1/(4G)$. For the two designs that satisfy the logarithmic fourth-moment condition the differences are $+3.7\%$ and $-1.6\%$ (Table~\ref{tab:entanglement}). The design built on the sixth-moment condition gives $+12.8\%$, outside the registered $10\%$ interval; halving the mass brings its difference from the continuum down to $3.1\%$, which suggests a lattice $m^4\ln m^2$ contribution. The coefficient per field agrees with the continuum value to $1\%$.
+
+\begin{table}[!htbp]
+\centering\small
+\setlength{\tabcolsep}{2.6pt}\begin{tabular}{lccccc}
+\toprule
+ & & & \multicolumn{3}{c}{deviation (\%)}\\
+\cmidrule(l){4-6}
+Design & $S/A$ & $4\pi F(0)$ & vs $4\pi F(0)$ & vs cont., $\mu = 0.1$ & vs cont., $\mu = 0.05$\\
+\midrule
+  ${\rm STr}\,M^4\ln M^2 = 0$ & $1.852\times10^{-3}$ & $1.785\times10^{-3}$ & $+3.7$ & $+3.0$ & $-0.4$ \\
+  both conditions & $1.184\times10^{-3}$ & $1.203\times10^{-3}$ & $-1.6$ & $-2.1$ & $-0.4$ \\
+  ${\rm STr}\,M^6 = 0$ & $2.980\times10^{-3}$ & $2.643\times10^{-3}$ & $+12.8$ & $+14.8$ & $+3.1$ \\
+  tuned mixture (post hoc) & $2.448\times10^{-3}$ & $2.238\times10^{-3}$ & $+9.4$ & $+10.3$ & $+1.8$ \\
+\bottomrule
+\end{tabular}
+\caption{Entanglement entropy per unit area $S/A$ of the staggered lattice vacuum across a plane ($\mu = 0.1$),
+against $4\pi F(0) = 1/(4G)$ from the induced stiffness, and against the continuum value
+${\rm STr}\,m^2\ln m^2/(12\pi)$ at two masses. The registered criterion was agreement with $4\pi F(0)$ within 10\%;
+the tuned mixture was added after the registered test. Read from the scored output of the original study.}
+\label{tab:entanglement}
+\end{table}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
