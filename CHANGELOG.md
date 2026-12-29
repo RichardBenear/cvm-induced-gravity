@@ -3,6 +3,24 @@
 Version history of the paper `paper/main.tex` (PDF: `paper/CVM_Induced_Gravity.pdf`). Until version 3.2 this list was
 Appendix D of the paper; it moved here in version 3.3.
 
+## Version 3.6 (29 December 2026)
+
+A rewrite for readability, with no new studies. Codex restructured version 3.5; Claude then revised the text for tone
+and corrected errors; Codex reviewed the result.
+- Prose rewritten throughout to read as a conventional paper: fewer short one-fact sentences, no rhetorical questions,
+  past tense for methods and present tense for results. Section titles name their topics.
+- New statement of the contribution in the abstract and the Discussion: gravity's attraction can arise as the response
+  of the matter vacuum on a discrete spacetime of counted events, with no gravitational action assumed; the idea is
+  Sakharov's, and what is new is the demonstration on a discrete substrate with forecasts made in advance.
+- Corrections: the corrected fermion's stiffness depends on the Wilson strength r but is not proportional to it
+  (halving r multiplies it by 0.66-0.78; GC227, GC231, GC233); "one fermion outweighs about six scalars" holds with
+  exactly curved cells (GC206); Carlip (1993) is cited as a critique of the zero-point-field approach; the claim that
+  the induced Planck length is several lattice spacings is removed (the static vacuum gives about 0.13 spacings); the
+  curvature term is "motivated by" rather than "required by" the Lichnerowicz identity; the 4.4% knot shortfall is
+  stated for d >= 8; the passive charge is measured in an independently imposed gradient.
+- The Assumptions list of version 3.5 is no longer a separate section; its content appears where each assumption is
+  used. The metric perturbation is written H to avoid a clash with the lattice spacing h.
+
 ## Version 3.5 (29 December 2026)
 
 Adds Section 8, "Newton's constant on four-dimensional random events" (studies GC147-235 in the research repository).

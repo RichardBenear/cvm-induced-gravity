@@ -6,7 +6,7 @@ This repository holds the paper and the reproducibility material for an induced-
 spirit of Sakharov's induced gravity. The model is our own construction, the **Counted-Vacuum Model (CVM)**.
 
 **Author:** Richard Benear (ORCID [0009-0000-2380-6822](https://orcid.org/0009-0000-2380-6822)). AI assistance (Claude, Codex) is disclosed in the paper.
-**Status:** version 3.5 (2026-12-29). Version history is in [`CHANGELOG.md`](CHANGELOG.md).
+**Status:** version 3.6 (2026-12-29). Version history is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## The claim, in one paragraph
 
@@ -16,8 +16,10 @@ vacuum and measurements on each body alone, with no fitted parameter; (2) carrie
 light with one Newton constant and chooses general relativity's static geometry for itself; and (3) keeps these
 properties on a random scatter of events, where the lattice effects of a regular grid are absent and relabelling the
 points changes nothing. Counting events as volume also removes the mean vacuum energy and leaves a small cosmological
-constant of causal set theory's "everpresent" form. Forecasts were frozen in the research repository before the runs
-that tested them.
+constant of causal set theory's "everpresent" form. On four-dimensional random events, a fermion attracts once its
+regulator carries the curvature term motivated by the Lichnerowicz identity, and the size of Newton's constant is then
+set by the heavy regulator modes. The idea is Sakharov's; what is new is the demonstration that it works on a discrete
+substrate, with forecasts frozen in the research repository before the runs that tested them.
 
 ## Check it yourself (seconds, numpy only)
 
@@ -48,7 +50,7 @@ recomputation scripts, and exits non-zero on any mismatch.
 python reproduce/check_extension.py
 ```
 
-This **checks** the numbers behind Sections 4–7 and 9 (version 3.5) against the archived scored and recomputed outputs of
+This **checks** the numbers behind Sections 4–7 and 9 (versions 3.5 and 3.6) against the archived scored and recomputed outputs of
 studies GC124–GC145 in `data/metric/` and `data/tensor/`. It reads those outputs; it does not reconstruct them from raw records, which
 stay in the research repository.
 
