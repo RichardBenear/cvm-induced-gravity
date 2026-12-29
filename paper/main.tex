@@ -13,10 +13,11 @@
 \newcommand{\gcph}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/7a32a5a/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcl}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/a31a961/src/#1}{\texttt{\detokenize{#1}}}}
 \newcommand{\gcc}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/f147ec2/src/#1}{\texttt{\detokenize{#1}}}}
+\newcommand{\gcn}[1]{\href{https://github.com/RichardBenear/Model-Gc/blob/2c8e3f7/#1}{\texttt{\detokenize{#1}}}}
 
 \title{Induced Gravity from a Counted-Vacuum Model}
 \author{Richard Benear\\ \small ORCID: \href{https://orcid.org/0009-0000-2380-6822}{0009-0000-2380-6822}}
-\date{Version 3.4, 14 December 2026}
+\date{Version 3.5, 29 December 2026}
 
 \begin{document}
 \maketitle
@@ -33,7 +34,7 @@ gives and the pull it feels is included. In the tested matter sectors, the count
 waves at the speed of light with positive energy, uses one Newton constant for the static pull, clocks and radiation,
 and chooses the static geometry of general relativity. On a random scatter of events joined by a Delaunay mesh, the
 kind of substrate causal set theory uses, the lattice effects of a regular grid are absent and relabelling the events
-changes nothing. Counting events as volume also removes the mean vacuum energy and leaves a cosmological constant of
+changes nothing. On four-dimensional random events a scalar and a fermion with the curvature term required by the Lichnerowicz identity both attract, with one Newton constant. The size of that constant is set by the fermion regulator. Counting events as volume also removes the mean vacuum energy and leaves a cosmological constant of
 causal set theory's ``everpresent'' form, whose size falls quickly as the matter fields get lighter than the cells.
 \end{abstract}
 
@@ -568,6 +569,57 @@ value; at the present statistical precision the agreement is to within roughly 3
 \end{figure}
 
 % ---------------------------------------------------------------------------------------------------------------
+\section{Newton's constant on four-dimensional random events}\label{sec:random4d}
+This section measures the induced Newton constant directly on random events in four dimensions, one matter field at a
+time. The observable is the vacuum's response to a long-wavelength ripple of the metric. A shear ripple and a size
+ripple are measured on the same events, and a positive Einstein coefficient means attraction. The two ripples
+give the same coefficient when there is one Newton constant. The study records are in the research repository
+(\gcn{explore/LOG.md}, studies GC147--235).
+
+\paragraph{Balanced spectrum at short wavelengths.} With the Pauli--Villars-balanced spinor spectrum of
+Section~\ref{sec:random}, the response in the boxes we reach first has the opposite sign to Einstein's. The continuum
+calculation in a box of the same size has that sign too, because the ripples are shorter than the fields' Compton
+wavelengths. At longer wavelengths and with more evenly spread events, the response turns to the Einstein sign and
+grows toward the Einstein size.
+
+\paragraph{One field at a time.} Each field's share of the stiffness can be read off separately. The share must be
+scored with the cell volumes divided out, because the product of cell volumes that the assembled matrix carries
+attracts on its own. Scored this way, a real scalar attracts, with the same Newton constant from the shear ripple and
+from curved random four-spheres. A Wilson fermion repels, about as strongly as six scalars attract. For a photon-type
+field, the sign depends on whether its link variables count angles or fluxes.
+
+\paragraph{The curvature term the fermion needs.} A Wilson fermion repels because its regulator term meets curvature
+in the wrong way. The square of the continuum Dirac operator is the spinor Laplacian plus one quarter of the scalar
+curvature (the Lichnerowicz identity \cite{Lichnerowicz1963}). The Wilson term has the Laplacian but not that
+curvature term. Adding it, with the Wilson strength $r$ as prefactor, makes one fermion attract. The size ripple then
+gives the same Newton constant as the shear ripple, within errors. The curvature that the term needs can be read
+from the network itself: the fermion's own frame rotations around the network's triangles. In a long box this
+holonomy curvature gives the same long-wave stiffness as the exact metric curvature, to 0.1\%.
+
+\paragraph{The size of Newton's constant.} With the corrected fermion, the induced stiffness is proportional to the
+Wilson strength $r$. On random events the naive fermion, $r = 0$, has a large band of spurious low modes, and the
+Wilson term lifts that band to a scale set by $r$. The curvature term acting on this heavy band supplies essentially
+all of the attraction. Three ways of fixing $r$ were tested, and none does so on random events:
+\begin{enumerate}
+\item real-time positivity, which fixes $r = 1$ on a regular lattice;
+\item dropping the Wilson term, which leaves the spurious band in place;
+\item matched partner fields built by the same rule with the spin connection switched off. They cancel the spurious
+  band exactly, but they do not carry the fermion's curvature term.
+\end{enumerate}
+This is the lattice form of a continuum result: an induced Newton constant is set by how the heaviest sector couples to
+curvature \cite{Visser2002,FrolovFursaevZelnikov1997}.
+
+\paragraph{Equal-sided cells and mode balance.} The Kähler--Dirac fermion on a random triangulation with equal sides
+has no Wilson strength \cite{Catterall2018}. We tested it on 2+1-dimensional triangulations of this kind. There the
+Einstein action is a count of vertices at fixed volume, so a field's share of $1/G$ is how much its vacuum energy
+changes per added vertex. For a single field that change is dominated by the one mode each vertex adds. It shifts by
+$\ln s$ when the field's modes are counted in units $s$ times larger. The share becomes independent of the units when
+bosons and fermions bring the same number of modes per vertex. In 2+1 dimensions this requires one complex substrate
+scalar per Kähler--Dirac fermion, an exact identity among the form Laplacians. The balanced set attracts, and its
+coupling depends only weakly on the common mass. It differs between triangulation ensembles of different mean
+curvature, so the Einstein term still has to be separated from curvature-squared terms.
+
+% ---------------------------------------------------------------------------------------------------------------
 \section{The cosmological constant}\label{sec:lambda}
 \paragraph{Number = volume removes the mean.} Each event is one unit of proper four-volume, so a cosmological constant
 multiplies the number of events. On a substrate with a fixed number of events the mean vacuum energy per event then
@@ -626,6 +678,13 @@ substrate is relabelling invariance. A regular, labelled lattice supplies it app
 events supplies it exactly. This suggests a mechanism of the kind we set out to find: gravity as the response of the
 ground-state fluctuations of the matter fields on a substrate of events that carries no labels.
 
+\paragraph{The size of Newton's constant.} On four-dimensional random events the sign of the induced stiffness and
+the equality of the two Newton constants now hold field by field, once the fermion regulator meets curvature as the
+Lichnerowicz identity requires. The size of the constant is set by the regulator's heavy sector, as in every induced-gravity
+calculation. Requiring each field's share to be independent of the units in which its modes are counted forces
+boson--fermion mode balance per cell. In the first test, in 2+1 dimensions (Section~\ref{sec:random4d}), the balanced
+set attracts with a coupling fixed by the substrate, which still varies with the mean curvature of the ensemble.
+
 \paragraph{The cosmological constant.} Counting events as volume removes the mean vacuum energy and leaves a
 fluctuation of causal set theory's everpresent form. Its size follows from the vacuum energy per event and falls
 quickly as the matter fields get lighter than the cells, so the observed size points to masses well below the cell
@@ -640,7 +699,8 @@ scale.
 \item \textbf{The regulator matters.} The sign of the induced stiffness and the health of the wave sector depend on
   how the discretisation meets curvature, a lattice form of the $\xi R$ ambiguity. Dirac--K\"ahler fermions for the
   static pull, and spinors with heavy Pauli--Villars partners for the waves, are choices that give general
-  relativity's signs, and the paper shows which choices do so.
+  relativity's signs, and the paper shows which choices do so. For a lattice fermion the Lichnerowicz identity fixes the choice: the regulator must carry its curvature
+  term, which the network supplies from the fermion's own frame rotations.
 \item \textbf{The substrate needs no labels.} The comparison between regular and random substrates identifies
   relabelling invariance as the key property a discrete substrate needs. A random scatter of events built from the
   geometry supplies it exactly, and with it the lattice artefacts disappear. This is a concrete design rule for
@@ -677,8 +737,9 @@ the misses that shaped the results are described in the text.
 \begin{enumerate}
 \item \textbf{Dynamics on the random substrate.} Computing the dynamic response directly on random events, including
   moving and switched sources, radiation emitted and absorbed in real time, and nonlinear evolution.
-\item \textbf{Newton's constant in four dimensions on curved random events.} This needs boxes of about twelve lattice
-  units or more, which calls for stochastic or multigrid methods for the vacuum determinant.
+\item \textbf{The size of Newton's constant.} Separating the Einstein term from curvature-squared terms in the
+  mode-balanced sector over a range of curvatures, then the four-dimensional balance, where the alternating sum of form
+  Laplacians gives the fermion a 0-form, 2-form and 4-form sector.
 \item \textbf{Static forecasts on the random substrate.} Repeating the knot forecasts of Section~\ref{sec:forecast}
   with the spinor vacuum on random events, so that all three claims rest on one construction.
 \item \textbf{The frame.} A lattice fermion that keeps all spinor components at each site, with a rotation matrix on
@@ -704,7 +765,8 @@ Every number in Section~\ref{sec:forecast} is reconstructed from archived run re
 \texttt{reproduce/check\_static.py}. The numbers in Sections~\ref{sec:tensor}--\ref{sec:lambda} are checked against
 the archived scored outputs of the original studies by \texttt{reproduce/check\_extension.py}; the raw records and the
 separate recomputation scripts of those studies are in the research repository, together with the full detail and
-the per-study numbers behind each section. \texttt{PROVENANCE.md} lists the source commits, the SHA-256 hash of each
+the per-study numbers behind each section. The results of Section~\ref{sec:random4d} are taken from the
+study notes in the research repository (studies GC147--235) and are not yet covered by the check scripts. \texttt{PROVENANCE.md} lists the source commits, the SHA-256 hash of each
 copied file, and the commits that show each forecast was frozen before its test. The simulation codes are listed in
 Appendix~\ref{app:methods}.\par}
 
